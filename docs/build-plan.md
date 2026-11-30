@@ -1,8 +1,68 @@
 # Loveth build plan
 
-The build follows `docs/mvp-spec.md`, with the design in `design/translator/` and `screenshots/translator/`. Each phase below is sized for a few Claude Code sessions. Start each session with: *"Read docs/mvp-spec.md and docs/build-plan.md. Build Phase N. Don't add anything that isn't in the spec."*
+The build follows `docs/mvp-spec.md`, with the design in `design/translator/` and `screenshots/translator/`. Loveth is built entirely with Claude: Claude writes all the code, and you test on your phone and make the calls.
 
 The order is deliberate. **Test demand first, then build the riskiest part (the AI translation), then the money, then everything else.**
+
+## How we build it together
+
+**The stack: Expo (React Native) with native building blocks, launching on iOS first.**
+- One codebase gives iOS now and Android later.
+- No Mac needed: builds run in Expo's cloud (EAS), and you install them on your iPhone.
+- It feels native because every screen sits on real iOS parts (see "Native standard" below), not web-style imitations.
+- **The alternative:** SwiftUI would be the most native possible. But it needs a Mac with Xcode for every build, a second codebase for Android, and it rules out building from this workspace. Not worth it for one person aiming at 20,000 paying users.
+
+**The loop, every session:**
+1. You say which phase (or which fix).
+2. Claude reads the spec, writes the code in the LovethApp repo, runs type checks and tests, and pushes to a branch.
+3. Claude triggers a development build or an over-the-air update (EAS), and tells you what to try.
+4. You try it on your iPhone and reply with what feels wrong, a screenshot or a screen recording. "Feels off" is enough to go on.
+5. Claude fixes it, then merges once you say it's right.
+
+**Only you can do these** (Claude will tell you exactly what to click):
+- Create and pay for accounts (Apple, Supabase, RevenueCat, Anthropic, Expo, domain).
+- Put API keys into Expo and Supabase secrets. Never paste keys into chat.
+- Install builds on your phone and test with a real partner.
+- Agree to Apple's terms, set up banking and tax in App Store Connect, and press Submit.
+
+**What Claude can't do from here:** run the iOS simulator, or feel the app in your hand. That's why every phase ends with you testing on a real phone. Nothing counts as done until it feels right there.
+
+## Native standard (every screen, every phase)
+
+| iOS expects | How Loveth does it |
+|---|---|
+| Real navigation | expo-router on native stacks: system swipe-back, native push and pop transitions, and large titles only where iOS uses them |
+| Real tab bar | Native tabs (UITabBarController) for Home / Loops / You, with the JS tab bar as a fallback if native tabs misbehave on the current Expo SDK |
+| Sheets, not pop-ups | Native form sheets with detents for editing the agreement, notes and settings. The paywall is a full-screen modal. |
+| System icons | SF Symbols on iOS (expo-symbols), Material Symbols on Android |
+| Touch that feels physical | Haptics on every meaningful tap (light on select, success on Lock in, warning on Bad day); Reanimated springs; press states on every button |
+| No waiting | Skeletons instead of spinners; actions saved instantly offline and synced later; FlashList for lists |
+| The keyboard behaves | react-native-keyboard-controller, so inputs never hide behind the keyboard |
+| Lock-screen actions | The nightly check answered **from the notification** (Yes, Mark did / No, Mark didn't) without opening the app |
+| System sharing | The native share sheet sends the translation straight into iMessage or WhatsApp |
+| Native payments | StoreKit 2 through RevenueCat, the system purchase sheet, and Sign in with Apple |
+| Accessibility | Dynamic Type up to the largest sizes without breaking layouts, VoiceOver labels, Reduce Motion respected |
+| Permission asks | A short explainer screen before the system mic and notification prompts, asked at the moment they're needed |
+| Polish | App icon, launch screen and a short, crisp first animation; 120Hz-smooth on ProMotion iPhones |
+| Later (v1.1) | Dark mode; a home-screen widget showing "Days without the mess fight" |
+
+A screen is only done when it passes the old spec's **Definition of done** and you've used it on your phone without anything feeling web-like.
+
+## Rough timeline
+
+This assumes 3–5 working sessions a week.
+
+| Weeks | What you'll have |
+|---|---|
+| 1 | Phase 0 test live; accounts set up; Phase 1 app installed on your phone |
+| 2–3 | The AI translation working on real vents (Phase 2), then onboarding through translation on your phone (Phase 3) |
+| 4 | Paywall, trial, Free tier and sign-in in sandbox (Phase 4) |
+| 5–6 | The partner link end to end (Phase 5), Home and loops (Phase 6) |
+| 7–8 | Pro: agreement, nightly check, warnings, Stopped (Phase 7) |
+| 9 | Notifications, privacy and safety polish (Phase 8) |
+| 10–12 | Beta with 5–10 couples, App Store review, launch (Phase 9) |
+
+Expect slippage around App Store review and payments. Those two always take longer than the code.
 
 ## Before you start: accounts to set up
 
