@@ -4,6 +4,7 @@
 
 The first build is **the post-fight translator**. Read in this order:
 
+0. [CLAUDE.md](CLAUDE.md): the rules every build session follows (separation of concerns, testing, native feel).
 1. [docs/mvp-spec.md](docs/mvp-spec.md): what to build, including the AI component, safety, data model and pricing.
 2. [docs/build-plan.md](docs/build-plan.md): the build order, phase by phase, with a "done when" check for each.
 3. [screenshots/translator/](screenshots/translator/): every screen, numbered in flow order. Source files are in [design/translator/](design/translator/).

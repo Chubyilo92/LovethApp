@@ -48,6 +48,17 @@ The order is deliberate. **Test demand first, then build the riskiest part (the 
 
 A screen is only done when it passes the old spec's **Definition of done** and you've used it on your phone without anything feeling web-like.
 
+## Architecture: separation of concerns
+
+The full rules are in `CLAUDE.md` at the root of the repo, which Claude reads at the start of every session. In short:
+- **Each feature lives in its own folder** (vent, translation, paywall, nightly check…). Other code can only reach it through its front door (`index.ts`).
+- **Every business rule lives once, in `domain/`, as pure code with full tests:** the free limit, the loop threshold, the counter reset, the warning and the "stopped" rule.
+- **The database changes only through migrations, and AI outputs are checked against schemas** before anything uses them.
+- **Each fix is made in one place, with a test that proves it.** CI blocks any merge that breaks the folder boundaries or any test, including end-to-end tests of the key flows on a real build.
+- **Risky changes go behind feature flags,** so they can be switched off in seconds without a new release.
+
+These are set up in Phase 1, before any feature exists. Retrofitting them later is where most "fix one thing, break another" bugs come from.
+
 ## Rough timeline
 
 This assumes 3–5 working sessions a week.
@@ -86,6 +97,8 @@ Check `loveth.app` is available and run the trademark check before paying for an
 - **Done when:** you have a tap rate per ad and your real cost per link click. Go or no-go uses the table from the ads discussion: the tap rate needed to break even is (cost per click × 6) ÷ £42.50.
 
 ## Phase 1: foundation
+
+- The structure and guardrails from `CLAUDE.md`: folder layout, import-boundary lint, dependency-cruiser, zod contracts, generated database types, GitHub Actions CI (typecheck, lint, unit), Maestro set up with one smoke test, and PostHog feature flags. **Nothing else starts until CI blocks a deliberate boundary violation.**
 
 - Expo (latest SDK, TypeScript, expo-router), plus the old spec's Build standard: tokens, fonts bundled locally, haptics, Reanimated, TanStack Query and MMKV.
 - Supabase project, anonymous sign-in on first open, every table from spec section 7 as migrations, and row-level security so each person can only read their own couple.
