@@ -14,6 +14,20 @@ One job: **stop couples having the same fight.**
 4. Every vent is tagged by topic. When the same topic comes up 3 times, Loveth names the **loop**.
 5. **Pro** is one **area of growth**: the loop, one daily thing each that both agree, a 10-second nightly check where each person says whether the other kept to it, an early warning, and a days-without-it counter. It runs until the fight has stopped.
 
+## 1b. Naming fights (works for any topic)
+
+- **Full form:** "the fight about ___". Examples: the fight about the house, the fight about his ex, the fight about coming home late, the fight about money. Used in headings, the counter and the Day 12 pick.
+- **Short form:** the topic alone, capitalised ("The house", "His ex", "Coming home late"). Used in tags, Home, the Pro label and anywhere space is tight.
+- **Generic word:** "fight loop" ("Your fight loop is ready", the Fight loops tab). Never jargon like "mess loop".
+- **TOPIC prompt rules, checked in code:**
+  - 1–4 words and 25 characters at most, lower case, in the couple's everyday words;
+  - no blame or judgement ("coming home late", never "his selfishness");
+  - no names of third parties ("his ex", never a name);
+  - sensitive subjects get a neutral label (infidelity becomes "trust");
+  - on failure, the app uses the fallback "this fight" and the prompt runs again.
+- **The lock screen never shows the topic.** Pushes say "Your fight loop…" and the topic only appears inside the app.
+- **Every screen that shows a topic is checked** against the stress-test board (`design/translator/TopicStress.dc.html`): "the house", "his ex" and "coming home late at night" must all fit without breaking the layout.
+
 ## 2. Screens (design file → what it does)
 
 | # | File | Screen | Key rules |
@@ -29,10 +43,10 @@ One job: **stop couples having the same fight.**
 | — | (account) | Sign in with Apple or Google | Straight after purchase (old spec 6.1b). |
 | 9 | Send | Share sheet pre-filled into Messages or WhatsApp | Text = the approved translation, a short line, and the partner link. |
 | 10 | PartnerWeb | Partner's web page | Shows the translation. "Say your side · 60 seconds" (web recorder, same pipeline) or "Just reply 'I hear you'". "Get the app" for full access. |
-| 12 | Home (trial) | Vent button, partner status, "Spotted so far" topic counts, locked agreement card, trial days left | |
+| 12 | Home (trial) | Vent button, partner status, "Spotted so far" topic counts, locked "one thing each" card, trial days left | |
 | 13 | Growth | Day 12: pick your area of growth | Built from their own vents. You keep / You get panel. |
 | 11 | Loop | The loop map | Pro. The steps of the loop, colour-coded by person, plus where it breaks. |
-| 14 | Agreement | One daily thing each | Pro. The AI proposes 3 pairs (one daily action per person, each breaking the loop at a named step), or "Write our own". Sent to the partner to accept or change his part. |
+| 14 | Agreement | Pick one thing for your partner (blind) | Pro. Each partner picks one daily thing **for the other**, at the same time, without seeing the other's pick (the old Loveth pick, kept so it feels equal: everyone has something). AI suggests 3 options per person from both vents, or "Write my own". Each person sees their own one thing only once both have picked. |
 | 15 | AreaHome | Pro home | Days-without counter, progress to "stopped", both actions, the last 7 nights, loop status, vent button. |
 | 16 | Checkin | Tonight's check (old nightly check style) | Pro. 21:30 by default, open until 04:00. "You asked Mark: '…'. Did Mark keep to it today?" Yes, Mark did (good day) / No, Mark didn't (bad day). "We argued today" box. Optional note. "Lock in night N". Each person checks the other. 10 seconds. |
 | 17 | Warning | The loop might be starting | Pro. Sent to both. At most one a week. |
@@ -57,10 +71,12 @@ One job: **stop couples having the same fight.**
 - **No pick by Day 14:** the top loop is chosen automatically. They can change it any time.
 - Pro starts on Day 14 when the store converts the trial.
 
-**Agreement: one daily thing each.**
-- Each person gets one specific daily action: who does what, and when. "Communicate better" is not allowed (section 5, the AGREE prompt).
-- It starts only when both have accepted. Either person can propose a change from AreaHome; the change needs the other's yes.
-- **Partner hasn't joined:** a one-sided agreement (only her own action, self-checked) is allowed, labelled as such, until he joins.
+**One thing each, picked by each other (blind).**
+- Each partner picks one daily action for the other at the same time. Picks are hidden until both have chosen, then revealed together: "Your one thing (Mark picked it)".
+- The AI suggests 3 options for each person, built from **both** partners' vents. The partner's suggestions come from his own vent too, never only from hers. Suggestions are always specific and checkable daily (the AGREE prompt).
+- Each pick is one action, said as a request in the picker's voice ("Ask me what you can take off me tonight").
+- **Changing it:** either person can ask to change the one thing they picked, from AreaHome. The other person sees the new pick at the next reveal.
+- **Partner hasn't joined:** she picks her own one thing for herself (labelled "until Mark joins") and the nightly check is self-checked. When he joins, both pick blind as normal.
 
 **Nightly check (the old Loveth check, kept because it builds a daily habit).**
 - **When:** opens at their chosen time (default 21:30) and stays open until 04:00, with a push: "How did Mark do today? 10 seconds."
@@ -70,7 +86,7 @@ One job: **stop couples having the same fight.**
 
 **Days-without counter.** It resets when:
 - a vent is tagged with this area's topic, or
-- either person ticks "We argued today" and the argument was about this topic (one tap: "Was it about the house?").
+- either person ticks "We argued today" and the argument was about this topic (one tap: "Was it about [short topic]?").
 
 **Early warning.**
 - **Signals:** a "No" night from either person; a missed check; a vent on a related topic.
@@ -86,16 +102,16 @@ One job: **stop couples having the same fight.**
 |---|---|---|
 | Partner opened the link | He read what you meant 💬 | [Partner] read your message. |
 | Partner vented back | [Partner] sent his side | Tap to read what he meant. |
-| 3rd vent on one topic | Found your loop 🔁 | This is your 3rd '[topic]' fight. Here's why it keeps happening. |
+| 3rd vent on one topic | Found your fight loop 🔁 | The same fight, 3 times. Tap to see why it keeps happening. |
 | Day 12 of trial | Pick your area of growth | You've translated [n] fights. One keeps coming back. |
-| Agreement accepted | It's agreed 🤝 | You and [Partner] agreed: [agreement]. |
+| Both picked | Your one thing is ready | [Partner] picked one thing for you. Tap to see it. |
 | Nightly check (21:30) | Loveth | How did [Partner] do today? 10 seconds. |
 | Sunday | Your week | [AI weekly note, one line] |
-| Early warning | The [topic] loop might be starting | You both agreed: [agreement]. Tonight's a good night for it. |
-| 7 / 21 days without | [n] days, no [topic] fight 🎉 | Your longest stretch yet. |
+| Early warning | Your fight loop might be starting | Tonight's a good night for your one thing each. |
+| 7 / 21 days without | [n] days, no same fight 🎉 | Your longest stretch yet. |
 | Stopped | Congratulations 🎉 | You and [Partner] have stopped having the same fight. |
 
-Never name the topic on the lock screen if the user has turned on **Private notifications** in You. The body then reads "You have something new in Loveth."
+The topic is never named on the lock screen (section 1b). With **Private notifications** on in You, every push reads "You have something new in Loveth."
 
 ## 5. The AI component
 
@@ -108,7 +124,7 @@ All AI runs on the server (Supabase Edge Functions). No API keys in the app.
 4. **Translate:** the TRANSLATE prompt on Claude Sonnet. Returns JSON: `meant`, `heard`, `topic`, `need`, `partner_feeling`.
 5. **Tag and count:** match `topic` to the couple's existing topics (the TOPIC prompt with their topic list, so "dishes" and "kitchen mess" become one topic). Update counts; check the loop threshold.
 6. **Loop map:** when a topic reaches 3 vents, the LOOP prompt over all vents on that topic from both people. It returns 4–5 steps, who each belongs to, and where it breaks. Re-run on each new vent on that topic.
-7. **Agreements:** the AGREE prompt on the loop map plus vents. It returns 3 options, each with `who`, `what`, `when` and `fixes`.
+7. **Pick suggestions:** the AGREE prompt on the loop map plus both partners' vents. It returns 3 suggestions **for each person**, phrased as daily requests from the other, each with `what`, `when` and `why` (which step of the loop it breaks).
 8. **Weekly note:** every Sunday, the WEEKLY prompt on the week's nights plus the last 4 weeks. It returns a one-line note and suggests whether to keep or change the actions.
 
 **Prompt rules (written into every prompt):**
@@ -151,7 +167,7 @@ All AI runs on the server (Supabase Edge Functions). No API keys in the app.
 | topics | id, couple_id, name, vent_count, loop_unlocked_at |
 | loops | topic_id, steps (json), break_point, updated_at |
 | areas | id, couple_id, topic_id, state (active/watching/stopped), started_at, stopped_at, days_without_reset_at |
-| agreements | id, area_id, initiator_action, partner_action, proposed_by, accepted_by_initiator_at, accepted_by_partner_at, one_sided |
+| picks | id, area_id, picked_by, picked_for, action_text, picked_at, revealed_at, replaced_by |
 | nights | area_id, date, checker_id, about_id, result (good/bad/missed), argued_today, argued_about_topic, note |
 | warnings | area_id, sent_at, signals (json) |
 
@@ -164,11 +180,11 @@ All AI runs on the server (Supabase Edge Functions). No API keys in the app.
 | Translations | **2 a month** (calendar month), sending included | Unlimited |
 | Partner link, partner's web reply | Yes | Yes |
 | Topic counts on Home | Yes | Yes |
-| Loop map, agreement, nightly check, early warning, days-without counter, Stopped | Locked (shown as "Ready. Unlocks with Pro") | Yes |
+| Loop map, one thing each (blind picks), nightly check, early warning, days-without counter, Stopped | Locked (shown as "Ready. Unlocks with Pro") | Yes |
 
 **Where free users see the paywall again:**
 - tapping Translate when both free translations are used ("You've used your 2 free translations this month");
-- the "Found your loop" moment;
+- the "Found your fight loop" moment;
 - tapping any locked Pro card.
 
 The same paywall is used every time, with the 14-day trial still available to anyone who hasn't had one.
@@ -188,7 +204,7 @@ The partner's web vents never count towards anyone's free limit, so the partner 
 
 ## 9. Analytics (PostHog)
 
-**Funnel events:** app_open, about_done, vent_started, vent_done, translation_shown, send_tapped, paywall_shown, trial_started, gift_shown, gift_taken, free_started, free_limit_hit, link_sent, link_opened (web), partner_vented, partner_joined, loop_unlocked, growth_shown, area_picked, agreement_accepted, night_locked, night_missed, warning_sent, stopped, trial_converted, cancelled.
+**Funnel events:** app_open, about_done, vent_started, vent_done, translation_shown, send_tapped, paywall_shown, trial_started, gift_shown, gift_taken, free_started, free_limit_hit, link_sent, link_opened (web), partner_vented, partner_joined, loop_unlocked, growth_shown, area_picked, both_picked, night_locked, night_missed, warning_sent, stopped, trial_converted, cancelled.
 
 **The 4 numbers that matter:**
 - install → translation shown

@@ -67,6 +67,10 @@ supabase/
 
 Follow the "Native standard" table in `docs/build-plan.md`. Native stacks and tabs, SF Symbols, sheets, haptics, skeletons, Dynamic Type. Nothing may feel like a web page in a box.
 
+## Copy that must survive any topic
+
+Any screen that shows an AI-generated topic must pass the stress-test board (`design/translator/TopicStress.dc.html`) with "the house", "his ex" and "coming home late at night". Topics never appear on the lock screen. Naming rules are in the spec, section 1b.
+
 ## Secrets
 
 Keys live only in EAS secrets and Supabase secrets. Never in code, never in chat, and never in the app bundle (all AI calls go through Edge Functions).

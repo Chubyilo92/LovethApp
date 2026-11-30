@@ -44,7 +44,7 @@ The order is deliberate. **Test demand first, then build the riskiest part (the 
 | Accessibility | Dynamic Type up to the largest sizes without breaking layouts, VoiceOver labels, Reduce Motion respected |
 | Permission asks | A short explainer screen before the system mic and notification prompts, asked at the moment they're needed |
 | Polish | App icon, launch screen and a short, crisp first animation; 120Hz-smooth on ProMotion iPhones |
-| Later (v1.1) | Dark mode; a home-screen widget showing "Days without the house fight" |
+| Later (v1.1) | Dark mode; a home-screen widget showing "Days without the same fight" |
 
 A screen is only done when it passes the old spec's **Definition of done** and you've used it on your phone without anything feeling web-like.
 
@@ -172,7 +172,7 @@ This is the riskiest part, so it comes before most of the UI.
 ## Phase 7: Pro, the area of growth (screens 13–18)
 
 - **Growth on Day 12**, with the fallback list when there are no loops, and an auto-pick on Day 14.
-- **Agreement:** 3 AI options, or write your own; partner accept or edit (in the app or on the web); one-sided until he joins.
+- **Blind picks:** each partner picks one daily thing for the other (3 AI suggestions each, from both vents, or write your own), hidden until both have picked, then revealed together. Self-pick until the partner joins.
 - **AreaHome:** the counter and its reset rules; progress to 42 days.
 - **Nightly check:** the old Loveth nightly check (21:30, open until 04:00, Yes/No about the partner, "We argued today", note, "Lock in night N"), with an actionable push. Sunday AI weekly note.
 - **Early warning:** a Supabase cron job applies the 2-signals-in-7-days rule, max one a week.
