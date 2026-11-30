@@ -75,6 +75,26 @@ This assumes 3–5 working sessions a week.
 
 Expect slippage around App Store review and payments. Those two always take longer than the code.
 
+## Lean: spend only when the previous step proves itself
+
+Each gate must pass before money goes into the next stage.
+
+| Stage | Spend | Gate to pass before moving on |
+|---|---|---|
+| Phase 0: fake-door test | Ads £150–300. The page runs free on Cloudflare Pages (free tier allows commercial use; a `pages.dev` address is fine for a test). Pixels and the email list are free. | Tap rate at or above break-even for your real cost per link click |
+| Phases 1–3: AI and the first 5 screens | About £0. Supabase free tier, Expo Go on your phone (no Apple account needed yet), Anthropic pay-as-you-go (pennies), CI on GitHub's free Linux minutes | You and 5 friends would send the translations it writes |
+| Phase 4 onwards: payments and builds | Apple Developer £79/yr (needed for dev builds and sandbox purchases). EAS stays on the free tier, and most changes go out as free over-the-air updates. | Sandbox trial works end to end |
+| Phase 9: beta | Supabase Pro ($25/mo), ICO fee (about £50/yr), domain (about £15/yr) | Beta couples vent again in week 2, and at least one partner replies by link |
+| Launch | Trademark filing (about £170). Run a free UK IPO search now, file only at launch. | |
+
+**Cut from the first release (added once paying users ask for them):**
+- Android
+- the early warning and the Sunday AI note
+- dark mode and the widget
+- cloud end-to-end tests (run the Maestro flows by hand on your phone until beta)
+
+**Pro at launch:** the loop, one daily thing each, the nightly check, and the days-without counter with Stopped.
+
 ## Before you start: accounts to set up
 
 | Account | Why |
@@ -85,7 +105,7 @@ Expect slippage around App Store review and payments. Those two always take long
 | Speech-to-text: Deepgram and/or OpenAI | Transcribing vents (test both in Phase 2) |
 | RevenueCat (free until revenue) | Trials, subscriptions, webhooks |
 | PostHog (you already use it) | Funnel analytics |
-| Domain `loveth.app` + Vercel | Partner web page and the fake-door test page |
+| Domain `loveth.app` + Cloudflare Pages (free) | Partner web page and the fake-door test page |
 | Expo / EAS | Builds and TestFlight |
 
 Check `loveth.app` is available and run the trademark check before paying for anything that prints the name.
@@ -136,7 +156,7 @@ This is the riskiest part, so it comes before most of the UI.
 ## Phase 5: the partner link (screens 9–10)
 
 - **Send:** the share sheet pre-filled with the translation and link (Messages, WhatsApp, anything).
-- **Web page:** `loveth.app/m/<code>` on Vercel. It shows the translation, records a web vent through the same pipeline, offers "I hear you", and links to the stores.
+- **Web page:** `loveth.app/m/<code>` on Cloudflare Pages. It shows the translation, records a web vent through the same pipeline, offers "I hear you", and links to the stores.
 - **Links into the app:**
   - universal links / app links open the app if it's installed;
   - a deferred deep link joins the couple after install. Reuse CoupleIn's invite deep link code here.
