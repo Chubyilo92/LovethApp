@@ -80,10 +80,10 @@ This is the riskiest part, so it comes before most of the UI.
 - **Growth on Day 12**, with the fallback list when there are no loops, and an auto-pick on Day 14.
 - **Agreement:** 3 AI options, or write your own; partner accept or edit (in the app or on the web); one-sided until he joins.
 - **AreaHome:** the counter and its reset rules; progress to 42 days.
-- **Sunday check-in:** answers hidden until both are in, or 24 hours pass, plus the AI note.
+- **Nightly check:** the old Loveth nightly check (21:30, open until 04:00, Yes/No about the partner, "We argued today", note, "Lock in night N"), with an actionable push. Sunday AI weekly note.
 - **Early warning:** a Supabase cron job applies the 2-signals-in-7-days rule, max one a week.
-- **Stopped:** 42 days + 4 of 6 kept check-ins → both get Congratulations, the area moves to Watching, and the next area is offered.
-- **Done when:** a test couple can be fast-forwarded with a date override through a full area: pick, agree, check-ins, a warning, a reset and Stopped.
+- **Stopped:** 42 days + each action kept on at least 80% of nights → both get Congratulations, the area moves to Watching, and the next area is offered.
+- **Done when:** a test couple can be fast-forwarded with a date override through a full area: pick, agree, nightly checks, a warning, a reset and Stopped.
 
 ## Phase 8: notifications, privacy and safety polish
 
@@ -104,7 +104,7 @@ This is the riskiest part, so it comes before most of the UI.
 
 ## What is deliberately not in this build
 
-- The daily blind-pick action and nightly check
+- The blind pick (actions now come from the agreement) and the 90-day test
 - The 36–42 question questionnaire
 - The solo route
 - The old Resolve
