@@ -70,7 +70,7 @@ One job: **stop couples having the same fight.**
 
 **Days-without counter.** It resets when:
 - a vent is tagged with this area's topic, or
-- either person ticks "We argued today" and the argument was about this topic (one tap: "Was it about the mess?").
+- either person ticks "We argued today" and the argument was about this topic (one tap: "Was it about the house?").
 
 **Early warning.**
 - **Signals:** a "No" night from either person; a missed check; a vent on a related topic.

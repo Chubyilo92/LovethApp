@@ -44,7 +44,7 @@ The order is deliberate. **Test demand first, then build the riskiest part (the 
 | Accessibility | Dynamic Type up to the largest sizes without breaking layouts, VoiceOver labels, Reduce Motion respected |
 | Permission asks | A short explainer screen before the system mic and notification prompts, asked at the moment they're needed |
 | Polish | App icon, launch screen and a short, crisp first animation; 120Hz-smooth on ProMotion iPhones |
-| Later (v1.1) | Dark mode; a home-screen widget showing "Days without the mess fight" |
+| Later (v1.1) | Dark mode; a home-screen widget showing "Days without the house fight" |
 
 A screen is only done when it passes the old spec's **Definition of done** and you've used it on your phone without anything feeling web-like.
 
