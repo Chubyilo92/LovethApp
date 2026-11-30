@@ -17,13 +17,16 @@
 "AreaHome.dc.html":{"x":470,"y":3900,"w":390,"h":844,"title":"15 · Pro: your area of growth"},
 "Checkin.dc.html":{"x":940,"y":3900,"w":390,"h":844,"title":"16 · Pro: nightly check (21:30)"},
 "Warning.dc.html":{"x":1410,"y":3900,"w":390,"h":844,"title":"17 · Pro: the loop is starting"},
-"Stopped.dc.html":{"x":1880,"y":3900,"w":390,"h":844,"title":"18 · Pro: you've stopped the same fight"}
+"Stopped.dc.html":{"x":1880,"y":3900,"w":390,"h":844,"title":"18 · Pro: you've stopped the same fight"},
+"Landing.dc.html":{"x":0,"y":5200,"w":390,"h":2420,"title":"L1 · Landing page (fake-door test, loveth.app/try)"},
+"LandingThanks.dc.html":{"x":470,"y":5200,"w":390,"h":844,"title":"L2 · After tapping Start my 14 days free"}
 },
-"order":["Main.dc.html","About.dc.html","Vent.dc.html","Translating.dc.html","Translation.dc.html","Pledge.dc.html","Paywall.dc.html","Gift.dc.html","Send.dc.html","PartnerWeb.dc.html","Loop.dc.html","Home.dc.html","Growth.dc.html","Agreement.dc.html","AreaHome.dc.html","Checkin.dc.html","Warning.dc.html","Stopped.dc.html"],
+"order":["Main.dc.html","About.dc.html","Vent.dc.html","Translating.dc.html","Translation.dc.html","Pledge.dc.html","Paywall.dc.html","Gift.dc.html","Send.dc.html","PartnerWeb.dc.html","Loop.dc.html","Home.dc.html","Growth.dc.html","Agreement.dc.html","AreaHome.dc.html","Checkin.dc.html","Warning.dc.html","Stopped.dc.html","Landing.dc.html","LandingThanks.dc.html"],
 "notes":{
 "t1":{"x":0,"y":-300,"text":"Onboarding is the first vent","kind":"title1","maxW":1800},
 "t2":{"x":0,"y":1000,"text":"Show the value, then ask for money","kind":"title1","maxW":1800},
 "t3":{"x":0,"y":2300,"text":"Bring him in, then break the loop","kind":"title1","maxW":2270},
-"t4":{"x":0,"y":3600,"text":"Pro: one area of growth, until the fight stops","kind":"title1","maxW":2270}
+"t4":{"x":0,"y":3600,"text":"Pro: one area of growth, until the fight stops","kind":"title1","maxW":2270},
+"t5":{"x":0,"y":4900,"text":"Landing page for the ad test","kind":"title1","maxW":1800}
 },
 "designSystems":[]}
