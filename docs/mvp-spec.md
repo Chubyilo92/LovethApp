@@ -25,7 +25,7 @@ One job: **stop couples having the same fight.**
 | 5 | Translation | What you said → What you meant → What Mark probably heard | **Free, before any paywall.** Options: Send to Mark (goes to the paywall), Change the wording, Keep it just for me. |
 | 6 | Pledge | Hold to commit | Press and hold for 1.5s with a haptic ramp. Shown once. |
 | 7 | Paywall | Translate every fight free for 14 days | Pro yearly £49.99 with a 14-day free trial, pre-selected. "More plans" reveals monthly £9.99 with no trial. Timeline: Today, Day 12, Day 14. |
-| 8 | Gift | One-time offer on closing the paywall | Shown once per user. £29.99 a year, still 14 days free. "No thanks" goes back to the unsent translation. |
+| 8 | Gift | One-time offer on closing the paywall | Shown once per user. £29.99 a year, still 14 days free. "No thanks, continue free" puts them on Loveth Free and lets them send this translation (it counts as 1 of 2). |
 | — | (account) | Sign in with Apple or Google | Straight after purchase (old spec 6.1b). |
 | 9 | Send | Share sheet pre-filled into Messages or WhatsApp | Text = the approved translation, a short line, and the partner link. |
 | 10 | PartnerWeb | Partner's web page | Shows the translation. "Say your side · 60 seconds" (web recorder, same pipeline) or "Just reply 'I hear you'". "Get the app" for full access. |
@@ -146,7 +146,7 @@ All AI runs on the server (Supabase Edge Functions). No API keys in the app.
 | users | id, name, photo, couple_id, role (initiator/partner), auth_provider, private_notifications, checkin_time |
 | couples | id, initiator_id, partner_id, invite_code, invite_status (sent/opened/joined/expired) + dates, created_at |
 | subscriptions | couple_id, payer_id, product (yearly/monthly/gift), state (trial/active/lapsed/cancelled), trial_end, renews_at. Updated only from RevenueCat webhooks |
-| vents | id, couple_id, author_id, created_at, transcript (encrypted), safety_flag, topic_id, status (draft/kept/sent) |
+| vents | id, couple_id, author_id, created_at, transcript (encrypted), safety_flag, topic_id, status (draft/kept/sent), counts_to_free_limit |
 | translations | vent_id, meant, heard, need, partner_feeling, edited_text, sent_at, read_at |
 | topics | id, couple_id, name, vent_count, loop_unlocked_at |
 | loops | topic_id, steps (json), break_point, updated_at |
@@ -156,6 +156,25 @@ All AI runs on the server (Supabase Edge Functions). No API keys in the app.
 | warnings | area_id, sent_at, signals (json) |
 
 ## 8. Pricing and RevenueCat
+
+**Model: Flo-style.** A paywall with a 14-day trial in onboarding, right after the first translation. Anyone who declines it (and the gift) lands in **Loveth Free**, not a dead end.
+
+| | Loveth Free | Pro |
+|---|---|---|
+| Translations | **2 a month** (calendar month), sending included | Unlimited |
+| Partner link, partner's web reply | Yes | Yes |
+| Topic counts on Home | Yes | Yes |
+| Loop map, agreement, nightly check, early warning, days-without counter, Stopped | Locked (shown as "Ready. Unlocks with Pro") | Yes |
+
+**Where free users see the paywall again:**
+- tapping Translate when both free translations are used ("You've used your 2 free translations this month");
+- the "Found your loop" moment;
+- tapping any locked Pro card.
+
+The same paywall is used every time, with the 14-day trial still available to anyone who hasn't had one.
+
+The partner's web vents never count towards anyone's free limit, so the partner link always works.
+
 
 | Product | Price | Trial | Shown |
 |---|---|---|---|
@@ -169,7 +188,7 @@ All AI runs on the server (Supabase Edge Functions). No API keys in the app.
 
 ## 9. Analytics (PostHog)
 
-**Funnel events:** app_open, about_done, vent_started, vent_done, translation_shown, send_tapped, paywall_shown, trial_started, gift_shown, gift_taken, link_sent, link_opened (web), partner_vented, partner_joined, loop_unlocked, growth_shown, area_picked, agreement_accepted, night_locked, night_missed, warning_sent, stopped, trial_converted, cancelled.
+**Funnel events:** app_open, about_done, vent_started, vent_done, translation_shown, send_tapped, paywall_shown, trial_started, gift_shown, gift_taken, free_started, free_limit_hit, link_sent, link_opened (web), partner_vented, partner_joined, loop_unlocked, growth_shown, area_picked, agreement_accepted, night_locked, night_missed, warning_sent, stopped, trial_converted, cancelled.
 
 **The 4 numbers that matter:**
 - install → translation shown

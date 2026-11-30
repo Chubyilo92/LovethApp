@@ -57,7 +57,8 @@ This is the riskiest part, so it comes before most of the UI.
 - RevenueCat with the 3 products from spec section 8, sandbox-tested.
 - Apple/Google sign-in straight after purchase (anonymous account upgraded in place).
 - RevenueCat webhook → `subscriptions`. The Day 12 reminder is scheduled.
-- **Done when:** a sandbox user can start the trial, gets the Day 12 push, can cancel, and the entitlement covers both partners.
+- **Loveth Free:** "No thanks" on the gift screen → Free (2 translations a month, sending included). The paywall reappears when the limit is hit, at the loop moment, and on locked Pro cards. The partner's web vents never count.
+- **Done when:** a sandbox user can start the trial, gets the Day 12 push, can cancel, and the entitlement covers both partners. A user who declines lands in Free, can send 2 translations that month, and hits the paywall on the 3rd.
 
 ## Phase 5: the partner link (screens 9–10)
 
