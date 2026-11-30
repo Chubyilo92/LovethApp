@@ -1,0 +1,176 @@
+# Loveth MVP: the post-fight translator
+
+**Status:** source of truth for the first build (30 Nov 2026).
+**Design:** `design/translator/` (one file per screen) and `screenshots/translator/`. The live canvas is "Loveth MVP – Post-fight translator" in Claude.
+**Replaces:** in `docs/build-spec.md`, the old Resolve (A-R1 to A-R6), the solo route (SO-*), the daily action and nightly check, the 36–42 question onboarding and the old paywall. From the old spec, keep the **Build standard** (stack, tokens, motion, haptics, accessibility, definition of done) and the **invite link rules**.
+
+## 1. What Loveth does
+
+One job: **stop couples having the same fight.**
+
+1. After any fight (or thinking back to the last one), one partner vents for up to 60 seconds, privately.
+2. The AI turns the vent into what they actually meant, plus what the other person probably heard.
+3. They can send the translation to their partner as an ordinary text. The link opens a web page where the partner reads it and can vent back. No app is needed. This is also the partner invite.
+4. Every vent is tagged by topic. When the same topic comes up 3 times, Loveth names the **loop**.
+5. **Pro** is one **area of growth**: the loop, one agreement both people make, a Sunday check-in, an early warning, and a days-without-it counter. It runs until the fight has stopped.
+
+## 2. Screens (design file → what it does)
+
+| # | File | Screen | Key rules |
+|---|---|---|---|
+| 1 | Main | Think of your last fight | Works on any day, not just after a fight. "Your partner sent you a link? Open it" goes to the partner flow. |
+| 2 | About | Names + "When was your last fight?" | Today / This week / This month / Lost count. Saved; changes the vent prompt wording only. |
+| 3 | Vent | 60-second vent | Voice by default, with a "Type instead" option. Hard stop at 60s. Prompt chips. "Only you hear this." |
+| 4 | Translating | Progress screen | Real progress from the pipeline steps (section 5), not a fake timer. Voice deleted after transcription. |
+| 5 | Translation | What you said → What you meant → What Mark probably heard | **Free, before any paywall.** Options: Send to Mark (goes to the paywall), Change the wording, Keep it just for me. |
+| 6 | Pledge | Hold to commit | Press and hold for 1.5s with a haptic ramp. Shown once. |
+| 7 | Paywall | Translate every fight free for 14 days | Pro yearly £49.99 with a 14-day free trial, pre-selected. "More plans" reveals monthly £9.99 with no trial. Timeline: Today, Day 12, Day 14. |
+| 8 | Gift | One-time offer on closing the paywall | Shown once per user. £29.99 a year, still 14 days free. "No thanks" goes back to the unsent translation. |
+| — | (account) | Sign in with Apple or Google | Straight after purchase (old spec 6.1b). |
+| 9 | Send | Share sheet pre-filled into Messages or WhatsApp | Text = the approved translation, a short line, and the partner link. |
+| 10 | PartnerWeb | Partner's web page | Shows the translation. "Say your side · 60 seconds" (web recorder, same pipeline) or "Just reply 'I hear you'". "Get the app" for full access. |
+| 12 | Home (trial) | Vent button, partner status, "Spotted so far" topic counts, locked agreement card, trial days left | |
+| 13 | Growth | Day 12: pick your area of growth | Built from their own vents. You keep / You get panel. |
+| 11 | Loop | The loop map | Pro. The steps of the loop, colour-coded by person, plus where it breaks. |
+| 14 | Agreement | Pick one agreement | Pro. The AI proposes 3; or "Write our own". Sent to the partner to accept or edit. |
+| 15 | AreaHome | Pro home | Days-without counter, progress to "stopped", agreement history, loop status, vent button. |
+| 16 | Checkin | Sunday check-in | Pro. Two questions each; answers hidden until both are in. AI note: keep or change the agreement. |
+| 17 | Warning | The loop might be starting | Pro. Sent to both. At most one a week. |
+| 18 | Stopped | Congratulations, you've stopped the same fight | Pro. Sent to both. Leads to the next area of growth, which is the renewal engine. |
+
+## 3. Rules that hold everything together
+
+**Accounts.** No sign-in before payment. Anonymous account on first open (Supabase anonymous auth). Upgraded in place with Apple or Google sign-in after purchase.
+
+**One plan per couple.** The payer's subscription unlocks Pro for both. The partner never sees a paywall.
+
+**Partner link (keep the old invite rules).**
+- One link per couple, valid for 30 days, one partner per link. You can't open your own link.
+- The link opens the app if it's installed. If not, it opens the web page; installing from the web page carries the link through (deferred deep link) and joins the couple on first open.
+- The partner can read the translation and vent back on the web without installing. Pro features need the app.
+
+**Loops.** A topic becomes a loop when it has **3 vents** (from either person). Home shows the count before that: "One more vent about this and I can show you the loop behind it."
+
+**Area of growth.**
+- **Day 12 of the trial:** push notification plus the Growth screen. The options are the loops found, each with its count ("3 of your 5 fights").
+- **Fewer than 3 vents on any topic:** show the topics they have vented about, plus a short standard list: chores and mess, money, time together and phones, family, feeling heard.
+- **No pick by Day 14:** the top loop is chosen automatically. They can change it any time.
+- Pro starts on Day 14 when the store converts the trial.
+
+**Agreement.**
+- Must be specific: who does what, and when. "Communicate better" is not allowed (section 6, AGREE prompt).
+- It starts only when both have accepted. Each person can edit it once per check-in.
+- **Partner hasn't joined:** a one-sided agreement ("what I'll do") is allowed, labelled as such, until he joins.
+
+**Sunday check-in.**
+- At their chosen time (default 19:00). Questions: kept the agreement (Yes / Partly / No), and how was this topic this week (Calm / Some tension, no fight / We fought about it).
+- Answers are revealed once both are in, or after 24 hours.
+
+**Days-without counter.** It resets when:
+- a vent is tagged with this area's topic, or
+- either person answers "We fought about it".
+
+**Early warning.**
+- **Signals:** agreement Partly or No; "Some tension"; check-in skipped; a vent on a related topic.
+- **Rule:** fire when 2 or more signals land within 7 days. At most one warning a week, sent to both.
+
+**Stopped.**
+- **Rule:** 42 days on the counter, and the agreement kept (Yes) in at least 4 of the last 6 check-ins.
+- **What happens:** both get the Congratulations screen and push, the area moves to "Watching" (counter still visible), and the next area is offered.
+
+## 4. Notifications
+
+| Trigger | Title | Body |
+|---|---|---|
+| Partner opened the link | He read what you meant 💬 | [Partner] read your message. |
+| Partner vented back | [Partner] sent his side | Tap to read what he meant. |
+| 3rd vent on one topic | Found your loop 🔁 | This is your 3rd '[topic]' fight. Here's why it keeps happening. |
+| Day 12 of trial | Pick your area of growth | You've translated [n] fights. One keeps coming back. |
+| Agreement accepted | It's agreed 🤝 | You and [Partner] agreed: [agreement]. |
+| Sunday check-in | Sunday check-in | 30 seconds. How did this week go? |
+| Partner checked in | [Partner] has checked in | Add yours to see both. |
+| Early warning | The [topic] loop might be starting | You both agreed: [agreement]. Tonight's a good night for it. |
+| 7 / 21 days without | [n] days, no [topic] fight 🎉 | Your longest stretch yet. |
+| Stopped | Congratulations 🎉 | You and [Partner] have stopped having the same fight. |
+
+Never name the topic on the lock screen if the user has turned on **Private notifications** in You. The body then reads "You have something new in Loveth."
+
+## 5. The AI component
+
+All AI runs on the server (Supabase Edge Functions). No API keys in the app.
+
+**Pipeline for one vent:**
+1. **Record:** the app records up to 60s (expo-audio). The web uses MediaRecorder. Upload to private storage.
+2. **Transcribe:** hosted speech-to-text. Test Deepgram and OpenAI's transcription API on UK accents and pick on accuracy, then price. Delete the audio as soon as the transcript is saved.
+3. **Safety check:** the SAFETY prompt on a small fast model (Claude Haiku). If flagged, stop: no translation, no sending. Show the support screen (section 6). This runs on every vent, including the partner's web vents.
+4. **Translate:** the TRANSLATE prompt on Claude Sonnet. Returns JSON: `meant`, `heard`, `topic`, `need`, `partner_feeling`.
+5. **Tag and count:** match `topic` to the couple's existing topics (the TOPIC prompt with their topic list, so "dishes" and "kitchen mess" become one topic). Update counts; check the loop threshold.
+6. **Loop map:** when a topic reaches 3 vents, the LOOP prompt over all vents on that topic from both people. It returns 4–5 steps, who each belongs to, and where it breaks. Re-run on each new vent on that topic.
+7. **Agreements:** the AGREE prompt on the loop map plus vents. It returns 3 options, each with `who`, `what`, `when` and `fixes`.
+8. **Check-in note:** the CHECKIN prompt on both answers plus the last 4 weeks. It returns a 1–2 sentence note and keep/change.
+
+**Prompt rules (written into every prompt):**
+- Speak to the user in plain, warm UK English. No therapy words: "validate", "boundaries", "attachment", "trauma", "toxic", "narcissist".
+- **Never take sides and never diagnose.** Describe needs and feelings, not character.
+- **"Meant"** is written in the sender's first person, sendable as-is, under 30 words, with no blame words ("never", "always", "you make me").
+- **"Heard"** is a short guess at how the partner took it. Always hedged: "probably", "may have".
+- No claims about patterns until a loop exists ("If he goes quiet after that, this is why", not "That's usually when he goes quiet").
+- Output is strict JSON matching a schema. Retry once on bad JSON, then show "Couldn't translate that one. Try again?"
+
+**Quality bar before launch.**
+- Write a test set of 50 realistic vents: mixed topics, both sides, some very angry, some vague, some sarcastic, and 10 that must trip SAFETY.
+- Every prompt change is run against it. A person (you) signs off: every "meant" sendable as-is, every safety case caught.
+
+**Costs.** One vent is about 60s of transcription plus 2–3 short model calls. Log cost per vent from day one, and cap at 10 vents per person per day.
+
+## 6. Safety
+
+**SAFETY flags:** threats, physical harm, fear of the partner, coercive control (money, phone or friends being controlled), sexual pressure, and self-harm or suicide.
+
+**When flagged:**
+- Show the support screen: "This sounds serious, and an app isn't the right tool. These people are. Free and confidential."
+- **Links:** National Domestic Abuse Helpline 0808 2000 247, Samaritans 116 123, a Quick exit button, and "I picked the wrong words" (re-vent).
+- **Verify both numbers before launch.** Nothing from a flagged vent is ever sent or stored as a translation.
+
+**Privacy:**
+- Audio is deleted after transcription.
+- Transcripts are stored encrypted and are visible only to their author. The partner only ever sees approved translations.
+- "Delete everything" in You.
+
+## 7. Data model (Supabase Postgres)
+
+| Table | Fields |
+|---|---|
+| users | id, name, photo, couple_id, role (initiator/partner), auth_provider, private_notifications, checkin_time |
+| couples | id, initiator_id, partner_id, invite_code, invite_status (sent/opened/joined/expired) + dates, created_at |
+| subscriptions | couple_id, payer_id, product (yearly/monthly/gift), state (trial/active/lapsed/cancelled), trial_end, renews_at. Updated only from RevenueCat webhooks |
+| vents | id, couple_id, author_id, created_at, transcript (encrypted), safety_flag, topic_id, status (draft/kept/sent) |
+| translations | vent_id, meant, heard, need, partner_feeling, edited_text, sent_at, read_at |
+| topics | id, couple_id, name, vent_count, loop_unlocked_at |
+| loops | topic_id, steps (json), break_point, updated_at |
+| areas | id, couple_id, topic_id, state (active/watching/stopped), started_at, stopped_at, days_without_reset_at |
+| agreements | id, area_id, text, who, when, proposed_by, accepted_by_initiator_at, accepted_by_partner_at, one_sided |
+| checkins | area_id, week_of, user_id, kept (yes/partly/no), feeling (calm/tension/fought), note |
+| warnings | area_id, sent_at, signals (json) |
+
+## 8. Pricing and RevenueCat
+
+| Product | Price | Trial | Shown |
+|---|---|---|---|
+| loveth_pro_yearly | £49.99/year | 14 days | Default on the paywall |
+| loveth_pro_monthly | £9.99/month | none | Behind "More plans" |
+| loveth_pro_yearly_gift | £29.99/year | 14 days | Gift screen only, once |
+
+- **Gift renewal:** Apple and Google can't easily combine a free trial with a discounted first year in one offer. The simplest honest setup is that the gift product stays £29.99 a year, and the Gift screen says "£29.99 a year" rather than "your first year".
+- **Entitlement:** `pro` on the couple. RevenueCat webhooks update `subscriptions`; the app never decides this on its own.
+- **Day 12:** reminder push plus the Growth screen. This doubles as the trial-ending reminder.
+
+## 9. Analytics (PostHog)
+
+**Funnel events:** app_open, about_done, vent_started, vent_done, translation_shown, send_tapped, paywall_shown, trial_started, gift_shown, gift_taken, link_sent, link_opened (web), partner_vented, partner_joined, loop_unlocked, growth_shown, area_picked, agreement_accepted, checkin_done, warning_sent, stopped, trial_converted, cancelled.
+
+**The 4 numbers that matter:**
+- install → translation shown
+- translation shown → trial started
+- trial → paid
+- link sent → partner vented

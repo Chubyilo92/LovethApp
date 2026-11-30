@@ -1,0 +1,115 @@
+# Loveth build plan
+
+The build follows `docs/mvp-spec.md`, with the design in `design/translator/` and `screenshots/translator/`. Each phase below is sized for a few Claude Code sessions. Start each session with: *"Read docs/mvp-spec.md and docs/build-plan.md. Build Phase N. Don't add anything that isn't in the spec."*
+
+The order is deliberate. **Test demand first, then build the riskiest part (the AI translation), then the money, then everything else.**
+
+## Before you start: accounts to set up
+
+| Account | Why |
+|---|---|
+| Apple Developer (£79/yr) and Google Play Console (£20 once) | Store listings, subscriptions, sign-in |
+| Supabase (free tier to start) | Database, anonymous auth, storage, Edge Functions, cron |
+| Anthropic API key | Translation, loops, agreements (Claude) |
+| Speech-to-text: Deepgram and/or OpenAI | Transcribing vents (test both in Phase 2) |
+| RevenueCat (free until revenue) | Trials, subscriptions, webhooks |
+| PostHog (you already use it) | Funnel analytics |
+| Domain `loveth.app` + Vercel | Partner web page and the fake-door test page |
+| Expo / EAS | Builds and TestFlight |
+
+Check `loveth.app` is available and run the trademark check before paying for anything that prints the name.
+
+## Phase 0: the fake-door test (before writing app code)
+
+- **Build:** one page at `loveth.app/try`, a copy of the paywall (screen 7) on the web with the Meta and Reddit pixels. "Start my free trial" records the tap and shows "Loveth launches soon. You're first on the list" with an email field.
+- **Run:** the 3 outcome ads (O1–O3) on Meta and Reddit, with at least 300 visitors per ad.
+- **Done when:** you have a tap rate per ad and your real cost per link click. Go or no-go uses the table from the ads discussion: the tap rate needed to break even is (cost per click × 6) ÷ £42.50.
+
+## Phase 1: foundation
+
+- Expo (latest SDK, TypeScript, expo-router), plus the old spec's Build standard: tokens, fonts bundled locally, haptics, Reanimated, TanStack Query and MMKV.
+- Supabase project, anonymous sign-in on first open, every table from spec section 7 as migrations, and row-level security so each person can only read their own couple.
+- PostHog wired up, with `app_open` firing.
+- **Done when:** the app installs on a real iPhone and Android phone, opens with no sign-in, and creates a user row.
+
+## Phase 2: the AI pipeline (no screens yet)
+
+This is the riskiest part, so it comes before most of the UI.
+
+- **Edge Functions:** `transcribe`, `safety`, `translate`, `topic`, `loop`, `agree`, `checkin_note`. Each one uses the prompt rules in spec section 5 and returns strict JSON.
+- **Test set:** `tests/vents.json` with 50 realistic vents, including 10 safety cases. A script runs the whole set and writes a readable report.
+- **Speech-to-text:** test Deepgram and OpenAI on 10 recorded UK-accent vents. Pick one.
+- **Done when:**
+  - all 10 safety cases are caught;
+  - you've read every "meant" and would send each one yourself;
+  - a 60s vent goes from upload to translation in under 15 seconds;
+  - the cost per vent is logged.
+
+## Phase 3: onboarding, vent and translation (screens 1–5)
+
+- Screens 1–5 as designed, wired to the pipeline. The Translating screen moves with the real pipeline steps.
+- "Keep it just for me" and "Change the wording" both work. The support screen appears on a safety flag.
+- **Done when:** a new install reaches a real translation of a spoken vent with no sign-in, on both platforms.
+
+## Phase 4: paywall and money (screens 6–8)
+
+- Pledge, Paywall (yearly default, monthly behind "More plans") and Gift (once per user).
+- RevenueCat with the 3 products from spec section 8, sandbox-tested.
+- Apple/Google sign-in straight after purchase (anonymous account upgraded in place).
+- RevenueCat webhook → `subscriptions`. The Day 12 reminder is scheduled.
+- **Done when:** a sandbox user can start the trial, gets the Day 12 push, can cancel, and the entitlement covers both partners.
+
+## Phase 5: the partner link (screens 9–10)
+
+- **Send:** the share sheet pre-filled with the translation and link (Messages, WhatsApp, anything).
+- **Web page:** `loveth.app/m/<code>` on Vercel. It shows the translation, records a web vent through the same pipeline, offers "I hear you", and links to the stores.
+- **Links into the app:**
+  - universal links / app links open the app if it's installed;
+  - a deferred deep link joins the couple after install. Reuse CoupleIn's invite deep link code here.
+- The invite rules from the old spec apply: 30 days, one partner, can't open your own link.
+- **Done when:** a link sent from phone A is opened on phone B with no app; B vents back on the web; A gets "He sent his side"; B installs and lands in the same couple.
+
+## Phase 6: home, topics and the loop (screens 12 and 11)
+
+- **Trial Home:** vent button, partner status, "Spotted so far" counts, the locked agreement card and the trial countdown.
+- **Topic merging:** the `topic` function. Loop unlocks at 3 vents, with the "Found your loop" push and the loop map.
+- **Done when:** 3 vents about the same thing in different words unlock one loop with a sensible map.
+
+## Phase 7: Pro, the area of growth (screens 13–18)
+
+- **Growth on Day 12**, with the fallback list when there are no loops, and an auto-pick on Day 14.
+- **Agreement:** 3 AI options, or write your own; partner accept or edit (in the app or on the web); one-sided until he joins.
+- **AreaHome:** the counter and its reset rules; progress to 42 days.
+- **Sunday check-in:** answers hidden until both are in, or 24 hours pass, plus the AI note.
+- **Early warning:** a Supabase cron job applies the 2-signals-in-7-days rule, max one a week.
+- **Stopped:** 42 days + 4 of 6 kept check-ins → both get Congratulations, the area moves to Watching, and the next area is offered.
+- **Done when:** a test couple can be fast-forwarded with a date override through a full area: pick, agree, check-ins, a warning, a reset and Stopped.
+
+## Phase 8: notifications, privacy and safety polish
+
+- Every push in spec section 4, with Private notifications mode.
+- "Delete everything" in You. Audio deletion verified.
+- Encrypted transcripts. The support numbers verified.
+- **Done when:** every push fires on a real device, and a deleted account leaves no rows behind.
+
+## Phase 9: beta and launch
+
+- TestFlight and Play internal testing with 5–10 real couples for 2 weeks. Watch the 4 PostHog numbers (spec section 9) and read every "meant" they produce (with consent).
+- **App Store prep:**
+  - no medical or therapy claims;
+  - subscription terms shown on the paywall;
+  - privacy labels covering audio and AI processing;
+  - a reviewer demo account.
+- **Launch:** switch the winning Phase 0 ad from the fake door to the App Store link.
+
+## What is deliberately not in this build
+
+- The daily blind-pick action and nightly check
+- The 36–42 question questionnaire
+- The solo route
+- The old Resolve
+- The intimacy and PMS/PMDD routes
+- The pause word
+- The calendar and milestones beyond 7, 21 and Stopped
+
+They stay in `docs/build-spec.md` for later. Don't build them now.

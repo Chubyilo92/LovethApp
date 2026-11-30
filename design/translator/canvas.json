@@ -1,0 +1,29 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-11-30T13:10:00Z"},"title":"Loveth MVP – Post-fight translator","launch":{"view":"canvas"},"pages":[],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":390,"h":844,"title":"1 · Welcome: think of your last fight"},
+"About.dc.html":{"x":470,"y":0,"w":390,"h":844,"title":"2 · Names + when was your last fight"},
+"Vent.dc.html":{"x":940,"y":0,"w":390,"h":844,"title":"3 · The 60-second vent"},
+"Translating.dc.html":{"x":1410,"y":0,"w":390,"h":844,"title":"4 · Translating"},
+"Translation.dc.html":{"x":0,"y":1300,"w":390,"h":844,"title":"5 · What you meant (free aha)"},
+"Pledge.dc.html":{"x":470,"y":1300,"w":390,"h":844,"title":"6 · Hold to commit"},
+"Paywall.dc.html":{"x":940,"y":1300,"w":390,"h":844,"title":"7 · Paywall: translator free for 14 days"},
+"Gift.dc.html":{"x":1410,"y":1300,"w":390,"h":844,"title":"8 · One-time gift (on close)"},
+"Send.dc.html":{"x":0,"y":2600,"w":390,"h":844,"title":"9 · Sent as a normal text"},
+"PartnerWeb.dc.html":{"x":470,"y":2600,"w":390,"h":844,"title":"10 · Mark opens it (web, no app)"},
+"Loop.dc.html":{"x":940,"y":2600,"w":390,"h":844,"title":"11 · Pro: your loop (after the Day 12 pick)"},
+"Home.dc.html":{"x":1410,"y":2600,"w":390,"h":844,"title":"12 · Home"},
+"Growth.dc.html":{"x":1880,"y":2600,"w":390,"h":844,"title":"13 · Day 12: pick your area of growth (Pro)"},
+"Agreement.dc.html":{"x":0,"y":3900,"w":390,"h":844,"title":"14 · Pro: build one agreement"},
+"AreaHome.dc.html":{"x":470,"y":3900,"w":390,"h":844,"title":"15 · Pro: your area of growth"},
+"Checkin.dc.html":{"x":940,"y":3900,"w":390,"h":844,"title":"16 · Pro: Sunday check-in"},
+"Warning.dc.html":{"x":1410,"y":3900,"w":390,"h":844,"title":"17 · Pro: the loop is starting"},
+"Stopped.dc.html":{"x":1880,"y":3900,"w":390,"h":844,"title":"18 · Pro: you've stopped the same fight"}
+},
+"order":["Main.dc.html","About.dc.html","Vent.dc.html","Translating.dc.html","Translation.dc.html","Pledge.dc.html","Paywall.dc.html","Gift.dc.html","Send.dc.html","PartnerWeb.dc.html","Loop.dc.html","Home.dc.html","Growth.dc.html","Agreement.dc.html","AreaHome.dc.html","Checkin.dc.html","Warning.dc.html","Stopped.dc.html"],
+"notes":{
+"t1":{"x":0,"y":-300,"text":"Onboarding is the first vent","kind":"title1","maxW":1800},
+"t2":{"x":0,"y":1000,"text":"Show the value, then ask for money","kind":"title1","maxW":1800},
+"t3":{"x":0,"y":2300,"text":"Bring him in, then break the loop","kind":"title1","maxW":2270},
+"t4":{"x":0,"y":3600,"text":"Pro: one area of growth, until the fight stops","kind":"title1","maxW":2270}
+},
+"designSystems":[]}

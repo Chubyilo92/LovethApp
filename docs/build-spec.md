@@ -1,5 +1,8 @@
 # Loveth — Stop having the same fight · Build Spec
 
+> **Update 30 Nov 2026: read `docs/mvp-spec.md` first.** The first build is now the post-fight translator. Of this document, only the **Build standard** and the **invite link rules** still apply to it. The old Resolve, the **solo route** (removed), the daily action and nightly check, the long questionnaire and the old paywall are **not** in the first build. Everything else here is kept for later.
+
+
 Oct 6, 2026 · @Macchris
 
 **Status: design locked for MVP (6 Oct 2026).** Build only what is in this doc and the design canvas. No new screens or features without sign-off.

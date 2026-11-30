@@ -1,5 +1,16 @@
 # Loveth — Stop having the same fight
 
+## Start here (30 Nov 2026)
+
+The first build is **the post-fight translator**. Read in this order:
+
+1. [docs/mvp-spec.md](docs/mvp-spec.md): what to build, including the AI component, safety, data model and pricing.
+2. [docs/build-plan.md](docs/build-plan.md): the build order, phase by phase, with a "done when" check for each.
+3. [screenshots/translator/](screenshots/translator/): every screen, numbered in flow order. Source files are in [design/translator/](design/translator/).
+
+The **solo route is removed**: the translator already works for one person. The old Resolve is replaced by the translator. The partner invite deep link is kept (spec section 3). The older [build-spec.md](docs/build-spec.md) is kept for later features; only its Build standard and invite rules apply now.
+
+
 Loveth is a standalone iOS and Android app for couples who argue a lot. It is separate from CoupleIn and only reuses CoupleIn's partner-invite idea. It has **one job: stop couples fighting**.
 
 This repo holds everything needed to build it:
