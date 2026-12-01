@@ -27,8 +27,8 @@ Each ad has its own landing page, so you can count each one's results separately
 ### 2. Host the pages: Cloudflare Pages (10 minutes, free)
 1. Sign up at dash.cloudflare.com.
 2. Go to **Workers & Pages**, then **Create**, then **Pages**, then **Upload assets**.
-3. Name the project `loveth` and upload the `site` folder. You get `https://loveth.pages.dev`.
-4. In `site/a/thanks.html` and `site/b/thanks.html`, replace `REPLACE-WITH-YOUR-SITE` with `loveth.pages.dev`, then upload again as a new deployment.
+3. Name the project `loveth` and upload the `site` folder. You get `https://loveth-7pe.pages.dev`.
+4. In `site/a/thanks.html` and `site/b/thanks.html`, replace `REPLACE-WITH-YOUR-SITE` with `loveth-7pe.pages.dev`, then upload again as a new deployment.
 5. In the project's settings, turn on **Web Analytics**. It counts visits to each page without cookies.
 
 ### 3. Reddit ads (30 minutes)
@@ -44,7 +44,7 @@ Each ad has its own landing page, so you can count each one's results separately
 |---|---|---|
 | Image | `ads/ad-a.png` | `ads/ad-b.png` |
 | Headline | Fights don't happen in a therapist's office. They happen at 11pm. Loveth is there for both of you. | Same fight, new day? Loveth helps you both stop having it. |
-| Destination | `https://loveth.pages.dev/a/` | `https://loveth.pages.dev/b/` |
+| Destination | `https://loveth-7pe.pages.dev/a/` | `https://loveth-7pe.pages.dev/b/` |
 | Button | Learn More | Learn More |
 
 5. Submit the ads. Reddit's review can take up to a day.

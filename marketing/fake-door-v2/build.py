@@ -1,4 +1,6 @@
 import os
+SITE='loveth-7pe.pages.dev'
+FORMSPREE_ID=''  # set once the Formspree form exists
 HERO={'a':("Fights don't happen in a therapist's office.","They happen at 11pm. Loveth is there for both of you: calm it tonight, repair it together, then stop it coming back."),
       'b':("Same fight, new day?","Loveth helps you both stop having it: calm it tonight, repair it together, then one small habit each until it's gone.")}
 HEAD='''<!doctype html>
@@ -104,19 +106,21 @@ def index(v):
 </section>
 '''+FOOT
 
+FORM='''<form action="https://formspree.io/f/'''+'{fid}'+'''" method="POST" style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+<label for="email" style="font-size:14px;font-weight:600">Email</label>
+<input id="email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+<input type="hidden" name="ad" value="{v}">
+<input type="hidden" name="_next" value="https://'''+SITE+'''/{v}/done.html">
+<button class="btn" type="submit">Save my place</button>
+<p class="small" style="text-align:left">We'll only email you about Loveth opening. <a href="/privacy.html">Privacy</a></p>
+</form>'''.replace('{fid}',FORMSPREE_ID)
+NOFORM='<p style="margin:12px 0 0;color:#4A4458">Email sign-up opens shortly. Thank you for your interest.</p>'
 def thanks(v):
     return HEAD.format(title="You're first in line · Loveth")+f'''<h1>You're first in line</h1>
 <p class="lead">Loveth isn't open yet. We're letting couples in in small groups so we can get it right. You haven't been charged anything.</p>
 <div class="card" style="margin-top:22px">
 <p style="margin:0;font-weight:700;font-size:17px">Leave your email and your first month is free when your group opens.</p>
-<form action="https://formspree.io/f/FORMSPREE_ID" method="POST" style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
-<label for="email" style="font-size:14px;font-weight:600">Email</label>
-<input id="email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
-<input type="hidden" name="ad" value="{v}">
-<input type="hidden" name="_next" value="https://REPLACE-WITH-YOUR-SITE/{v}/done.html">
-<button class="btn" type="submit">Save my place</button>
-<p class="small" style="text-align:left">We'll only email you about Loveth opening. <a href="/privacy.html">Privacy</a></p>
-</form>
+'''+(FORM.replace('{v}',v) if FORMSPREE_ID else NOFORM)+f'''
 </div>
 '''+FOOT
 
@@ -130,7 +134,7 @@ PRIV=HEAD.format(title='Privacy · Loveth')+'''<h1 style="font-size:36px">Privac
 <p><b>What we collect:</b> your email address, only if you give it to us, and anonymous page counts (Cloudflare Web Analytics, which uses no cookies).</p>
 <p><b>Why:</b> to tell you when Loveth opens, and to see which of our ads people find useful.</p>
 <p><b>Who sees it:</b> only us. Emails are stored with Formspree, our form provider. We never sell or share them.</p>
-<p><b>Your rights:</b> email CONTACT_EMAIL and we'll delete your details.</p>
+<p><b>Your rights:</b> email chubyilo92@gmail.com and we'll delete your details.</p>
 '''+FOOT
 
 for v in 'ab':
