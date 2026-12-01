@@ -26,7 +26,7 @@ shared/
   api/               The Supabase client and generated database types
 supabase/
   migrations/        The ONLY way the database changes
-  functions/<name>/  One Edge Function = one job (transcribe, safety, translate, topic, loop, agree, weekly_note, nightly_jobs)
+  functions/<name>/  One Edge Function = one job (transcribe, safety, translate, issue, topic, loop, agree, weekly_note, nightly_jobs)
   functions/_shared/ Prompt rules, JSON schemas, the Claude client
 ```
 

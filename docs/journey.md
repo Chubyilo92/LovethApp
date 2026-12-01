@@ -28,15 +28,16 @@ Ad → App Store → open Loveth (no sign-in)
 2  NAMES       Your name, partner's name (both routes)  │
 │              │                                       │
 │  FIGHT ROUTE                               GROW ROUTE
-3  Vent 60s (or type)                       3g "What do you two want to get better at?"
-4  Translating                                  How we talk · Time together · Phones · Money
-5  What you meant / what he heard               Family · Affection · The house · Plans and lateness
+3  "Tell me about the last one" 60s          3g "What would you like to be different?" 60s
+4  Translating                                  (no categories; prompts ask about shape only)
+5  What you meant / what he heard               Translating → how to say it to Mark
 │  (free; nothing sent yet)                     │
-│  "Next: stop having this fight"               │
 │              └──────────────┬────────────────┘
+5b IS THIS WHAT IT'S REALLY ABOUT?  one line in her words → "Yes, that's it" / "Not quite"
 6  THE PICK   "If Mark changed one thing, what would help most?"
-│             Best fit (from her vent, or from the chosen area) · Also fits ×2 · More options · Write my own
-│             Every option is a Do or Don't daily action from the daily action table
+│             3 Do/Don't options written for that exact issue, each quoting her words
+│             (You said: "…") · More options · Write my own
+│             Unclear? One question instead of a guess
 7  HOLD TO COMMIT   "I want us to stop having the same fight more than I want to win it"
 8  PAYWALL    "Stop having the same fight"
 │             "Getting through a disagreement is free, twice a month. Not having it again is Loveth Pro."
@@ -65,8 +66,9 @@ Opens the link (web)
 │  sees her translation (if any) and "Sarah picked one thing for you"
 │  [Pick one for Sarah to see yours]   [Say your side · 60s]   [I hear you]
 │
-├─ Picks for Sarah ("If Sarah changed one thing…", suggestions from his side of the
-│  fight loop, or the same area; never only from what she said about him)
+├─ "Say your side first" (60s on the web) → his issue, confirmed with him
+├─ Picks for Sarah ("If Sarah changed one thing…"): options from his own words;
+│  if he skips, "the other side of [topic]"; never from her private recording
 │
 ├─ REVEAL on both sides at once: "Mark picked for you" / "You picked for Mark"
 │  "This is how each of you sees the fight, not who you are."
@@ -134,13 +136,13 @@ Mark's reveal appears on the same link; Sarah can resend it with "Nudge Mark". I
 | 15 | Sarah could be rated on, or rate Mark on, a one thing he never agreed to | No auto-accept. A one thing is checked only after its owner taps "I'll do it". Either partner can pause the check privately |
 | 16 | The paywall button said "Translate free for 14 days", contradicting "translation is free" | Button is "Start my 14 days free"; the paywall never sells translation |
 | 17 | A Free user's Home said "Mark read your words" when nothing had been sent | HomeFree shows "Your words for Mark are ready · Free" until sent. The Free text to Mark never mentions the pick |
-| 18 | Reason lines said "From your vents" for people who never vented (Mark on the web, anyone on the grow route) | A reason line only cites a source that exists; otherwise "Common in fights about [topic]" or "Fits: [area]" |
+| 18 | Reason lines said "From your vents" for people who never vented (Mark on the web, anyone on the grow route) | A reason line only quotes words the person actually said |
 | 19 | The check-in mockup showed the bad-day answer as the filled, default-looking button | Neither answer is pre-selected; buttons name what happened with GOOD DAY / BAD DAY under them |
 | 20 | If Mark never joins, Sarah pays for a couples product used alone, and Day 12 would show empty couple stats | Day 12 says plainly "Mark hasn't joined yet" with "Send Mark his question again". "Link sent → partner picked" is one of the 4 numbers watched from day one |
-| 21 | Hold to commit said "the fight about the house" on the grow route, where there was no fight | Pledge wording follows the route: the fight, or "next time [area] comes up" |
+| 21 | Hold to commit said "the fight about the house" on the grow route, where there was no fight | Pledge wording follows the route: the fight, or "next time this comes up" |
 | 22 | Home counted "2 fights so far" after one vent, and the screen times ran out of order | Copy is driven by real counts ("1 fight so far · two more and I can show you the fight loop"); mockup times fixed |
 | 23 | The loop map showed Sarah steps taken from Mark's private vents | Each person's steps come only from what they chose to send. Otherwise "Mark's side: not shared yet" |
-| 24 | Mark's reason lines cited a loop and vents that didn't exist yet | Web Mark sees "Common in fights about [topic]" or "Fits: [area]" |
+| 24 | Mark's reason lines cited a loop and vents that didn't exist yet | Mark's options come from his own words, or "The other side of [topic]" if he skips |
 | 25 | The paywall promised the early warning, which the lean plan had cut | The early warning ships at launch (a cron rule, no AI). Only the AI-written weekly note is deferred; Day 7 uses plain numbers |
 | 26 | Paywall and gift risked App Store rejection: £0.96/week was more prominent than the billed price, no renewal terms, "cancel in two taps" | £49.99 a year is the main price. Standard renewal line under the button. The gift states it renews at £29.99 |
 | 27 | No version of the paywall for people who can't get a trial, or who pick monthly | Eligibility checked in RevenueCat. No-trial paywall: "Start Pro · £49.99 a year", no timeline. Monthly: "Start monthly · £9.99" |
@@ -150,6 +152,7 @@ Mark's reveal appears on the same link; Sarah can resend it with "Nudge Mark". I
 | 31 | A Free user's second translation still led into the pick and pledge | On Free, the main button is "Send to Mark"; "Stop having this fight" is the secondary link |
 | 32 | Every recording counted against the free 2, so re-recording twice used up the month on one argument | One disagreement = the same topic within 24 hours. Re-recordings, rewordings and follow-ups inside it are free |
 | 33 | The 24-hour window could be abused for unlimited AI use | Caps for everyone: 3 recordings and 3 rewordings per disagreement, 10 recordings a day. Cost logged per disagreement |
+| 34 | **The whole pick assumed the problem.** The grow route went from a category ("Money") straight to actions chosen in advance, but money can mean how it's spent, earned or shared, or that one earns far more. The fight route did the same from a topic | **Hear it, confirm it, then suggest, everywhere.** Every route starts with their own words; Loveth writes back "Is this what it's really about?" and they confirm it; options are written for that exact issue and quote their words. No category grid. Unclear → one question, never a guess. Mark gets the same: say his side, confirm, pick |
 
 ## Wording rules
 
