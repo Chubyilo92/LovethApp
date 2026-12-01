@@ -44,9 +44,9 @@ One job: **stop couples having the same fight.**
 | 9 | Send | Share sheet pre-filled into Messages or WhatsApp | Text = the approved translation, a short line, and the partner link. |
 | 10 | PartnerWeb | Partner's web page | Shows the translation. "Say your side · 60 seconds" (web recorder, same pipeline) or "Just reply 'I hear you'". "Get the app" for full access. |
 | 12 | Home (trial) | Vent button, partner status, "Spotted so far" topic counts, locked "one thing each" card, trial days left | |
-| 13 | Growth | Day 12: pick your area of growth | Built from their own vents. You keep / You get panel. |
+| 13 | Growth | Day 12: your fight loop is ready | Shows the biggest fight loop (no area choice) and You keep / You get. Leads to the pick. |
 | 11 | Loop | The loop map | Pro. The steps of the loop, colour-coded by person, plus where it breaks. |
-| 14 | Agreement | Pick one thing for your partner (blind) | Pro. Each partner picks one daily thing **for the other**, at the same time, without seeing the other's pick (the old Loveth pick, kept so it feels equal: everyone has something). AI suggests 3 options per person from both vents, or "Write my own". Each person sees their own one thing only once both have picked. |
+| 14, 14b–d | Agreement, PickWaiting, PartnerPick, PickReveal | Pick one thing for your partner (blind), wait, partner picks, reveal | Pro. Each partner picks one daily thing **for the other**, at the same time, without seeing the other's pick (the old Loveth pick, kept so it feels equal: everyone has something). AI suggests 3 options per person from both vents, or "Write my own". Each person sees their own one thing only once both have picked. |
 | 15 | AreaHome | Pro home | Days-without counter, progress to "stopped", both actions, the last 7 nights, loop status, vent button. |
 | 16 | Checkin | Tonight's check (old nightly check style) | Pro. 21:30 by default, open until 04:00. "You asked Mark: '…'. Did Mark keep to it today?" Yes, Mark did (good day) / No, Mark didn't (bad day). "We argued today" box. Optional note. "Lock in night N". Each person checks the other. 10 seconds. |
 | 17 | Warning | The loop might be starting | Pro. Sent to both. At most one a week. |
@@ -71,12 +71,28 @@ One job: **stop couples having the same fight.**
 - **No pick by Day 14:** the top loop is chosen automatically. They can change it any time.
 - Pro starts on Day 14 when the store converts the trial.
 
-**One thing each, picked by each other (blind).**
-- Each partner picks one daily action for the other at the same time. Picks are hidden until both have chosen, then revealed together: "Your one thing (Mark picked it)".
-- The AI suggests 3 options for each person, built from **both** partners' vents. The partner's suggestions come from his own vent too, never only from hers. Suggestions are always specific and checkable daily (the AGREE prompt).
-- Each pick is one action, said as a request in the picker's voice ("Ask me what you can take off me tonight").
-- **Changing it:** either person can ask to change the one thing they picked, from AreaHome. The other person sees the new pick at the next reveal.
-- **Partner hasn't joined:** she picks her own one thing for herself (labelled "until Mark joins") and the nightly check is self-checked. When he joins, both pick blind as normal.
+**One thing each, picked by each other (blind): the old Loveth pick.** Screens 13, 14, 14b, 14c and 14d.
+
+There's no separate "area" choice. The area is simply the fight loop the picks belong to.
+
+1. **Day 12 (screen 13).** "Your fight loop is ready." It shows the biggest fight loop ("The fight about the house · 3 of your 5 fights") and the You keep / You get panel. Button: "Pick one thing for Mark".
+2. **The pick (screen 14), exactly like the old 1G.1.** One question: **"If Mark changed one thing, what would help most?"**
+   - The top suggestion carries a **Strongest signal** badge and a reason line ("Came up in 3 of your 5 fights").
+   - Two more follow under **Also fits**, then **More options** (the full list) and **Write my own**.
+   - Every option is a fixed **Do or Don't daily action** from the old spec's daily action table (`docs/build-spec.md`, "The daily action: one fixed do or don't"), shown with a DO or DON'T tag. That table also supplies the nightly question for each action.
+   - Suggestions are ranked by how often the behaviour shows up in the vents, the way the old questionnaire votes ranked them.
+   - "Write my own" keeps the old vague-wording nudge.
+3. **He answers the same question about her** ("If Sarah changed one thing…", screen 14c, on his phone or from the web link). His suggestions come from **his own** vents. Neither sees the other's pick until both are in. Whoever finishes first sees screen 14b ("Your pick for Mark is locked in", with Nudge).
+4. **The reveal (screen 14d), on both phones at once:** "Mark picked for you" above "You picked for Mark".
+   - Each person taps "I'll do it".
+   - Each can ask once for a different pick. The second pick is final.
+5. **That night the nightly check starts.** Each person answers the other's table question, for example "Did Mark leave mess for you today?". For a Don't, No is the good day; for a Do, Yes is the good day.
+
+**The same action, every day.** It changes only at Stopped, or by request once every 14 days, using the same blind pick.
+
+**Partner slow or not joined:**
+- A nudge after 24 hours.
+- After 48 hours, she can pick a temporary one for herself ("until Mark picks"), which she checks herself.
 
 **Nightly check (the old Loveth check, kept because it builds a daily habit).**
 - **When:** opens at their chosen time (default 21:30) and stays open until 04:00, with a push: "How did Mark do today? 10 seconds."
@@ -167,7 +183,7 @@ All AI runs on the server (Supabase Edge Functions). No API keys in the app.
 | topics | id, couple_id, name, vent_count, loop_unlocked_at |
 | loops | topic_id, steps (json), break_point, updated_at |
 | areas | id, couple_id, topic_id, state (active/watching/stopped), started_at, stopped_at, days_without_reset_at |
-| picks | id, area_id, picked_by, picked_for, action_text, picked_at, revealed_at, replaced_by |
+| picks | id, area_id, picked_by, picked_for, action_text, picked_at, revealed_at, accepted_at, swap_requested_at, is_temporary_self_pick, replaced_by |
 | nights | area_id, date, checker_id, about_id, result (good/bad/missed), argued_today, argued_about_topic, note |
 | warnings | area_id, sent_at, signals (json) |
 

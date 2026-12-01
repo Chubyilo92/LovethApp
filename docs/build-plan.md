@@ -171,8 +171,8 @@ This is the riskiest part, so it comes before most of the UI.
 
 ## Phase 7: Pro, the area of growth (screens 13–18)
 
-- **Growth on Day 12**, with the fallback list when there are no loops, and an auto-pick on Day 14.
-- **Blind picks:** each partner picks one daily thing for the other (3 AI suggestions each, from both vents, or write your own), hidden until both have picked, then revealed together. Self-pick until the partner joins.
+- **Day 12 "Your fight loop is ready"** (no area choice: the area is the fight loop), with a fallback to the start-doing list when no loop exists yet.
+- **The old Loveth pick:** "If [Partner] changed one thing, what would help most?", using Do/Don't daily actions from the old daily action table, ranked by vent signal, blind for both, revealed together, "I'll do it", one swap each.
 - **AreaHome:** the counter and its reset rules; progress to 42 days.
 - **Nightly check:** the old Loveth nightly check (21:30, open until 04:00, Yes/No about the partner, "We argued today", note, "Lock in night N"), with an actionable push. Sunday AI weekly note.
 - **Early warning:** a Supabase cron job applies the 2-signals-in-7-days rule, max one a week.
