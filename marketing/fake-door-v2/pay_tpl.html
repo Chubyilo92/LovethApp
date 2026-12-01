@@ -32,7 +32,7 @@
 var A={};try{A=JSON.parse(sessionStorage.getItem('lv')||'{}')}catch(e){}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var P=(A.partner||'').trim();P=P.charAt(0).toUpperCase()+P.slice(1);
-var FORP={crit:'ask with "Could you…", not "You never…"',down:'tell you one thing they appreciate',def:'own one small thing a day, with no "but"',shut:'tell you how they feel once a day, even in one word',loud:'tell you what stressed them, before it builds'};
-var FORYOU={crit:'ask {P} with "Could you…", not "You never…"',down:'tell {P} one thing you appreciate',def:'own one small thing a day, with no "but"',shut:'tell {P} how you feel once a day, even in one word',loud:'tell {P} what stressed you, before it builds'};
+var FORP={crit:'once a day, ask for one thing with "Could you…", not "You never…"',down:'tell you one thing they appreciate, every day',def:'own one small thing a day, with no "but"',shut:'tell you how they feel once a day, even in one word',loud:'tell you what stressed them each day, before it builds'};
+var FORYOU={crit:'once a day, ask {P} for one thing with "Could you…", not "You never…"',down:'tell {P} one thing you appreciate, every day',def:'own one small thing a day, with no "but"',shut:'tell {P} how you feel once a day, even in one word',loud:'tell {P} what stressed you each day, before it builds'};
 if(A.hp&&A.hy&&P){document.getElementById('hab').innerHTML='For you two, maybe '+esc(P)+': '+FORP[A.hp]+'. You: '+esc(FORYOU[A.hy].replace('{P}',P))+'.'}
 </script>
