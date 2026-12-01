@@ -58,14 +58,10 @@ FOOT='''<footer>
 HOOK={'a':("Fights don't happen in a therapist's office. They happen at 11pm.","Let's find your pattern. 2 minutes."),
       'b':("Same fight, new day?","Let's find your pattern. 2 minutes.")}
 import json
-FORM='''<form action="https://formsubmit.co/chubyilo92@gmail.com" method="POST" style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+FORM='''<form action="/api/join" method="POST" style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
 <input id="email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Email">
 <input type="hidden" name="ad" value="{v}">
-<input type="hidden" name="_subject" value="Loveth waitlist (ad {v})">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_template" value="table">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-<input type="hidden" name="_next" value="https://'''+SITE+'''/{v}/done">
 <button class="btn" type="submit">Save my place</button>
 <p class="small" style="text-align:left">Only about Loveth opening. <a href="/privacy.html">Privacy</a></p>
 </form>'''
@@ -87,7 +83,7 @@ PRIV=HEAD.format(title='Privacy · Loveth')+'''<h1 style="font-size:36px">Privac
 <p class="lead">This page is a preview of Loveth, which isn't open yet.</p>
 <p><b>What we collect:</b> your email address, only if you give it to us, and anonymous page counts (Cloudflare Web Analytics, which uses no cookies).</p>
 <p><b>Why:</b> to tell you when Loveth opens, and to see which of our ads people find useful.</p>
-<p><b>Who sees it:</b> only us. Emails are sent to us through FormSubmit, our form provider. We never sell or share them.</p>
+<p><b>Who sees it:</b> only us. Emails are stored in our own Cloudflare account. We never sell or share them.</p>
 <p><b>Your rights:</b> email chubyilo92@gmail.com and we'll delete your details.</p>
 '''+FOOT
 
@@ -105,6 +101,7 @@ for v in 'ab':
         open(f'site/{v}/{name}','w').write(fn(v))
 open('site/privacy.html','w').write(PRIV)
 import shutil
+shutil.copy('worker.js','site/_worker.js')
 for f in ('img-listen.webp','img-pick.webp'): shutil.copy('img/'+f,'site/'+f)
 open('site/index.html','w').write('<!doctype html><meta http-equiv="refresh" content="0; url=/b/">')
 print('built')

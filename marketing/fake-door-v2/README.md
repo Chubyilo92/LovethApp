@@ -51,7 +51,7 @@ Each ad has its own landing page, so you can count each one's results separately
 
 ## The funnel
 
-Ad → `/a/` (the quiz itself; step 1 repeats the ad's headline) → `/a/plan` ("Chris, here's what I heard" and the pattern) → `/a/pay` (the plan, the price, "Start my 14 days free") → `/a/thanks` (email form, sent to chubyilo92@gmail.com through FormSubmit; the first ever submission sends an activation email that must be clicked once).
+Ad → `/a/` (the quiz itself; step 1 repeats the ad's headline) → `/a/plan` ("Chris, here's what I heard" and the pattern) → `/a/pay` (the plan, the price, "Start my 14 days free") → `/a/thanks` (email form; `_worker.js` saves each email to the `loveth-waitlist` Workers KV namespace in your Cloudflare account, bound to the Pages project as `WAITLIST`. To see them: Cloudflare → Storage & databases → Workers KV → loveth-waitlist → KV Pairs).
 
 ## Reading the results
 
