@@ -1,0 +1,33 @@
+<style>
+.lbl{margin:0;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--soft)}
+.st{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.st:first-child{border-top:0}
+.st .n{width:30px;height:30px;border-radius:15px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.st b{display:block;font-size:16px}
+.st span{display:block;margin-top:3px;font-size:14px;color:var(--muted);line-height:1.4}
+.price{margin-top:14px;display:flex;justify-content:space-between;gap:8px;text-align:center}
+.price div{flex:1;padding:12px 6px;border-radius:16px;background:#fff;font-size:13px;color:var(--soft);line-height:1.3}
+.price div b{display:block;font-size:16px;color:var(--ink)}
+</style>
+<h1 style="font-size:38px">Stop losing your nights to the same fight</h1>
+<p class="lead" style="margin-top:10px">We want you to try it free before you commit.</p>
+<div class="card" style="margin-top:20px;padding:6px 18px">
+<div class="st"><span class="n" style="background:var(--coral-t)">1</span><div><b>Tonight: end it properly</b><span>Calm down, then repair it together. No more going to bed on it.</span></div></div>
+<div class="st"><span class="n" style="background:var(--lilac-t)">2</span><div><b>Every day: one small habit each</b><span id="hab">Picked for your pattern. It takes a minute.</span></div></div>
+<div class="st"><span class="n" style="background:var(--sage-t)">3</span><div><b>In about 6 weeks: the pattern's gone</b><span>Calmer nights. You know where you stand.</span></div></div>
+</div>
+<div class="price">
+<div><b>£0</b>today</div>
+<div><b>Day 12</b>we remind you</div>
+<div><b>Day 14</b>£49.99 a year</div>
+</div>
+<div style="margin-top:18px"><a class="btn" href="thanks.html">Start my 14 days free</a>
+<p class="small">Cancel before Day 14 and pay nothing. One plan covers you both.</p></div>
+<script>
+var A={};try{A=JSON.parse(sessionStorage.getItem('lv')||'{}')}catch(e){}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var P=(A.partner||'').trim();P=P.charAt(0).toUpperCase()+P.slice(1);
+var FORP={crit:'tell you one thing you got right',down:'tell you one thing they appreciate',def:'ask about your day, and just listen',shut:'10 minutes of real talk, phones away',loud:'tell you what stressed them, before it builds'};
+var FORYOU={crit:'tell {P} one thing they got right',down:'tell {P} one thing you appreciate',def:'ask about {P}\'s day, and just listen',shut:'10 minutes of real talk, phones away',loud:'tell {P} what stressed you, before it builds'};
+if(A.hp&&A.hy&&P){document.getElementById('hab').innerHTML=esc(P)+': '+FORP[A.hp]+'.<br>You: '+esc(FORYOU[A.hy].replace('{P}',P))+'.'}
+</script>

@@ -1,57 +1,44 @@
+<style>
+.lbl{margin:0;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--soft)}
+.facts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.fact{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:18px;background:#fff;font-size:16px;line-height:1.35}
+.fact i{font-style:normal;font-size:20px;flex-shrink:0}
+.pat{margin-top:12px;padding:18px;border-radius:22px;background:var(--ink);color:var(--cream)}
+.chip{padding:7px 11px;border-radius:10px;color:var(--ink);font-weight:700;font-size:14px}
+</style>
 <div id="plan"></div>
-<section id="pay" style="padding-top:28px">
-<div class="card" style="border:2px solid var(--ink)">
-<h2>Stop losing your nights to the same fight</h2>
-<p style="margin:8px 0 0;color:var(--muted)">We want you to try it free before you commit.</p>
-<div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;font-size:15px">
-<div>✓ Go to sleep on a fight that's <b>healed</b>, not buried</div>
-<div>✓ Know where you stand, every night, in 10 seconds</div>
-<div>✓ One small daily habit each that breaks your pattern</div>
-</div>
-<div style="margin-top:16px">
-<div class="tl"><div class="rail"><span class="dot" style="background:var(--coral)"></span><span class="bar"></span></div><div style="padding-bottom:12px"><b>Today</b><br><span style="color:var(--soft);font-size:14px">Everything unlocked. Nothing to pay.</span></div></div>
-<div class="tl"><div class="rail"><span class="dot" style="background:var(--lilac)"></span><span class="bar"></span></div><div style="padding-bottom:12px"><b>Day 12</b><br><span style="color:var(--soft);font-size:14px">We remind you, and show you how heard you feel now.</span></div></div>
-<div class="tl"><div class="rail"><span class="dot" style="background:var(--ink)"></span></div><div><b>Day 14</b><br><span style="color:var(--soft);font-size:14px">£49.99 a year starts. Cancel before and pay nothing.</span></div></div>
-</div>
-<div style="margin-top:18px"><a class="btn" href="thanks.html">Start my 14 days free</a>
-<p class="small">£0 today, then £49.99 a year (£0.96 a week). One plan covers you both. Cancel any time before Day 14 and pay nothing.</p></div>
-</div>
-</section>
 <script>
 var A={};try{A=JSON.parse(sessionStorage.getItem('lv')||'{}')}catch(e){}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var P=(A.partner||'').trim()||'your partner', Pc=P.charAt(0).toUpperCase()+P.slice(1), ME=(A.me||'').trim();
-var OFTEN={'Most days':'most days','A few times a week':'a few times a week','A few times a month':'a few times a month',"Rarely, but it's big when we do":"not often, but when you do it's big"};
-var COST={"My mind races and I can't switch off":'your mind races','I sleep badly, or not at all':'your sleep goes','The next day is off: work, mood, everything':'the next day is off','I walk on eggshells':'you walk on eggshells',"I'm left unsure where we stand":"you're left not knowing where you stand",'We move on, but it never really heals':'it never really heals'};
-var YOU={crit:'You criticise',down:'You talk down',def:'You get defensive',shut:'You shut down',loud:'You raise your voice'};
-var THEM={crit:'criticises',down:'talks down',def:'gets defensive',shut:'shuts down',loud:'raises their voice'};
-var LINES={crit:{crit:'You both go on the attack. Nobody feels safe.',down:'You criticise. {P} talks down. You both end up feeling small.',def:'You criticise. {P} defends. Round and round, nobody heard.',shut:'You criticise. {P} shuts down. The harder you push, the further {P} goes.',loud:'You criticise. {P} gets louder.'},
-down:{crit:'{P} criticises. You talk down. Respect slips away.',down:'You both talk down. Every fight gets colder.',def:'You talk down. {P} defends. Nothing real gets said.',shut:'You talk down. {P} goes silent.',loud:'You talk down. {P} gets louder.'},
-def:{crit:'{P} criticises. You defend. Nobody gets heard.',down:'{P} talks down. You defend yourself.',def:'You both defend. Nobody listens.',shut:'You defend. {P} goes silent. It never gets finished.',loud:'{P} gets loud. You defend.'},
-shut:{crit:'{P} criticises. You shut down.',down:'{P} talks down. You shut down.',def:'You shut down. {P} defends. It stays unsaid.',shut:'You both go quiet. Nothing gets resolved.',loud:'{P} gets louder. You go quiet.'},
-loud:{crit:'{P} criticises. You get louder.',down:'{P} talks down. You get louder.',def:'You get louder. {P} defends.',shut:'You get louder. {P} goes quiet.',loud:'You both get louder until someone walks off.'}};
-var HABIT={crit:'Tell me one thing I got right today',down:'Tell me one thing you appreciate about me',def:'Ask about my day, and really listen',shut:'10 minutes of real talk every evening, phones away',loud:'Tell me what stressed you today, before it builds'};
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+var P=cap((A.partner||'').trim()||'your partner'), Pc=cap(P), ME=(A.me||'').trim();
+var OFTEN={'Most days':'You fight most days','A few times a week':'You fight a few times a week','A few times a month':'You fight a few times a month',"Rarely, but it's big when we do":"You don't fight often, but it's big when you do"};
+var COST={"My mind races and I can't switch off":'your mind races','I sleep badly, or not at all':'you sleep badly','The next day is off: work, mood, everything':'the next day is off','I walk on eggshells':'you walk on eggshells',"I'm left unsure where we stand":"you don't know where you stand",'We move on, but it never really heals':'it never really heals'};
+var YOU={crit:'You criticise',down:'You talk down',def:'You get defensive',shut:'You shut down',loud:'You get loud'};
+var THEM={crit:'criticises',down:'talks down',def:'gets defensive',shut:'shuts down',loud:'gets loud'};
+var LINES={crit:{crit:'You both attack. Nobody feels safe.',down:'You criticise, {P} talks down. You both end up feeling small.',def:'You criticise, {P} defends. Round and round.',shut:'You criticise, {P} shuts down. The harder you push, the further {P} goes.',loud:'You criticise, {P} gets louder.'},
+down:{crit:'{P} criticises, you talk down. Respect slips away.',down:'You both talk down. Every fight gets colder.',def:'You talk down, {P} defends. Nothing real gets said.',shut:'You talk down, {P} goes silent.',loud:'You talk down, {P} gets louder.'},
+def:{crit:'{P} criticises, you defend. Nobody gets heard.',down:'{P} talks down, you defend yourself.',def:'You both defend. Nobody listens.',shut:'You defend, {P} goes silent. It never gets finished.',loud:'{P} gets loud, you defend.'},
+shut:{crit:'{P} criticises, you shut down.',down:'{P} talks down, you shut down.',def:'You shut down, {P} defends. It stays unsaid.',shut:'You both go quiet. Nothing gets resolved.',loud:'{P} gets louder, you go quiet.'},
+loud:{crit:'{P} criticises, you get louder.',down:'{P} talks down, you get louder.',def:'You get louder, {P} defends.',shut:'You get louder, {P} goes quiet.',loud:'You both get louder until someone walks off.'}};
 var h='';
-if(!A.hy){h='<h1>Let\'s start with a few questions</h1><p class="lead">It takes about 2 minutes.</p><div style="margin-top:20px"><a class="btn" href="quiz.html">Take the quiz</a></div>';document.getElementById('pay').style.display='none'}
+if(!A.hy){h='<h1>Let\'s find your pattern</h1><p class="lead">8 quick taps.</p><div style="margin-top:20px"><a class="btn" href="./">Start</a></div>'}
 else{
  var topic=(A.topics||[])[0], stick=A.sticking, costs=(A.cost||[]).map(function(c){return COST[c]}).filter(Boolean);
- var s='You fight '+(OFTEN[A.often]||'more than you want to');
- if(topic&&topic!=='Something else'){s+=', mostly about '+topic.toLowerCase();if(stick&&stick!=='Something else')s+=': '+stick.charAt(0).toLowerCase()+stick.slice(1)}
- s+='.';
- if(costs.length){var last=costs.pop();s+=' Each time, '+(costs.length?costs.join(', ')+' and '+last:last)+'.'}
- if(A.heard)s+=' Right now you feel heard by '+esc(P)+' about <b>'+A.heard+' out of 5</b>.';
+ var f1=OFTEN[A.often]||'You fight more than you want to';
+ if(topic&&topic!=='Something else'){f1+=', about '+topic.toLowerCase();if(stick&&stick!=='Something else')f1+=': '+stick.charAt(0).toLowerCase()+stick.slice(1)}
+ var facts=[['💥',f1+'.']];
+ if(costs.length){var c2=costs.slice(0,2);facts.push(['🌙','Afterwards, '+c2.join(' and ')+'.'])}
+ if(A.heard)facts.push(['👂','You feel heard by '+esc(P)+': <b>'+A.heard+' out of 5</b>.']);
  var line=(LINES[A.hy]&&LINES[A.hy][A.hp]||'').replace(/\{P\}/g,Pc);
- h+='<p style="margin:22px 0 0;font-size:13px;font-weight:700;letter-spacing:.1em;color:#B8432A">WHAT WE\'RE WORKING ON</p>';
- h+='<h1 style="margin-top:6px">'+(ME?esc(ME)+', here':'Here')+'\'s what I heard</h1>';
- h+='<div class="card" style="margin-top:16px"><p style="margin:0;font-size:17px;line-height:1.5">'+s+'</p></div>';
- h+='<div style="margin-top:10px;padding:18px;border-radius:22px;background:var(--ink);color:var(--cream)"><p style="margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;color:#C9C2D6">YOUR PATTERN</p>'+
-    '<p style="margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:700"><span style="padding:6px 10px;border-radius:10px;background:var(--coral);color:var(--ink)">'+YOU[A.hy]+'</span><span style="padding:6px 10px;border-radius:10px;background:var(--lilac);color:var(--ink)">'+esc(Pc)+' '+THEM[A.hp]+'</span></p>'+
-    '<p style="margin:10px 0 0;font-size:15px;line-height:1.45;color:#E6E0EE">'+esc(line)+' Every fight that ends like that leaves a wound that never closes. The pattern is the problem, not either of you.</p></div>';
- h+='<p style="margin:22px 0 8px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--soft)">YOUR PATH</p>'+
-    '<div class="steps" style="margin-top:0">'+
-    '<div class="step"><span class="num" style="background:var(--coral);width:28px;height:28px">1</span><div><p style="margin:0;font-weight:700">Tonight: heal it, don\'t bury it</p><p style="margin:2px 0 0;color:var(--muted);font-size:14px">Repair the next fight properly, both sides.</p></div></div>'+
-    '<div class="step"><span class="num" style="background:var(--lilac);width:28px;height:28px">2</span><div><p style="margin:0;font-weight:700">Every day: one small habit each</p><p style="margin:2px 0 0;color:var(--muted);font-size:14px">For example, '+esc(P)+': "'+HABIT[A.hp]+'". You: "'+HABIT[A.hy]+'".</p></div></div>'+
-    '<div class="step"><span class="num" style="background:var(--sage);color:#fff;width:28px;height:28px">3</span><div><p style="margin:0;font-weight:700">In about 6 weeks: the pattern\'s gone</p><p style="margin:2px 0 0;color:var(--muted);font-size:14px">Calmer nights, and you know where you stand.</p></div></div></div>';
+ h+='<p class="lbl" style="margin-top:24px">YOUR RESULT</p>';
+ h+='<h1 style="margin-top:6px;font-size:38px">'+(ME?esc(cap(ME))+', here':'Here')+'\'s what I heard</h1>';
+ h+='<div class="facts">'+facts.map(function(x){return '<div class="fact"><i>'+x[0]+'</i><span>'+(x[0]==='👂'?x[1]:esc(x[1]))+'</span></div>'}).join('')+'</div>';
+ h+='<div class="pat"><p class="lbl" style="color:#C9C2D6">YOUR PATTERN</p>'+
+    '<p style="margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px"><span class="chip" style="background:var(--coral)">'+YOU[A.hy]+'</span><span class="chip" style="background:var(--lilac)">'+esc(Pc)+' '+THEM[A.hp]+'</span></p>'+
+    '<p style="margin:12px 0 0;font-size:17px;line-height:1.4;font-weight:600">'+esc(line)+'</p>'+
+    '<p style="margin:8px 0 0;font-size:15px;color:#C9C2D6">The pattern is the problem, not either of you. And it can be broken.</p></div>';
+ h+='<div style="margin-top:20px"><a class="btn" href="pay.html">Show me how to stop it</a></div>';
 }
 document.getElementById('plan').innerHTML=h;
 </script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loveth: stop having the same fight</title>
+<title>Find your fight pattern · Loveth</title>
 <meta name="description" content="Stop having the same fight. Calm it tonight, repair it together, then one small habit each until it's gone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&display=swap">
@@ -34,7 +34,7 @@ section{padding:44px 0 0}
 .pain div{padding:14px 16px;border-radius:16px;background:var(--coral-t);font-weight:600}
 .tl{display:flex;gap:12px}.tl .rail{display:flex;flex-direction:column;align-items:center}.tl .dot{width:14px;height:14px;border-radius:7px}.tl .bar{width:2px;flex:1;background:#EDE4DA}
 .faq p.q{font-weight:700;margin:0}.faq p.a{margin:4px 0 0;color:var(--muted)}
-footer{margin-top:48px;padding:22px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+footer{margin-top:40px;padding:22px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 input[type=email]{width:100%;height:56px;border-radius:16px;border:1.5px solid var(--ink);padding:0 16px;font:500 17px Inter,sans-serif;background:#fff;color:var(--ink)}
 </style>
 <!-- Cookieless page counts: Cloudflare Web Analytics is switched on in the Cloudflare dashboard, no code needed here. -->
@@ -42,45 +42,98 @@ input[type=email]{width:100%;height:56px;border-radius:16px;border:1.5px solid v
 <body>
 <div class="wrap">
 <div class="logo"><span class="dots"><i style="left:0;background:var(--coral)"></i><i style="left:12px;background:var(--lilac);mix-blend-mode:multiply"></i></span><span class="display" style="font-weight:800;font-size:22px">loveth</span></div>
-<h1>Fights don't happen in a therapist's office.</h1>
-<p class="lead">They happen at 11pm. Loveth is there for both of you: calm it tonight, repair it together, then stop it coming back.</p>
-<div class="lock" aria-label="Example notifications on a phone lock screen">
-<p style="margin:0;text-align:center;font-size:14px;font-weight:600;opacity:.85">Sunday 7 March</p>
-<p class="display" style="margin:0;text-align:center;font-size:64px;font-weight:600;line-height:1">20:41</p>
-<div class="notif"><span class="app" style="background:var(--ink)"><span class="dots" style="transform:scale(.6)"><i style="left:0;background:var(--coral)"></i><i style="left:12px;background:var(--lilac);mix-blend-mode:screen"></i></span></span><span><b>Loveth</b><br>Congratulations 🎉 You and Mark have stopped having the same fight.</span></div>
-<div class="notif"><span class="app" style="background:linear-gradient(#65F47E,#0FC035)"></span><span><b>Mark</b><br>Dishes done. Film tonight? x</span></div>
-</div>
-<div style="margin-top:22px"><a class="btn" href="quiz.html">Take the 2-minute quiz</a><p class="small">See your fight pattern and your path. 14 days free if you want to try it.</p></div>
-
-<section>
-<h2>Every fight costs more than the fight</h2>
-<div class="pain"><div>Your mind races and you can't switch off</div><div>You sleep badly, or not at all</div><div>You're left not knowing where you stand</div><div>You move on, but it never really heals</div></div>
-</section>
-
-<section>
-<h2>How it works</h2>
-<div class="steps">
-<div class="step"><span class="num" style="background:var(--lilac-t)">1</span><div><p style="margin:0;font-weight:700">Calm it tonight</p><p style="margin:4px 0 0;color:var(--muted)">A 20-minute pause, and a message that tells them you're coming back.</p></div></div>
-<div class="step"><span class="num" style="background:var(--coral-t)">2</span><div><p style="margin:0;font-weight:700">Repair it, both sides</p><p style="margin:4px 0 0;color:var(--muted)">You each say what you felt and own one part. You see both sides at the same moment.</p></div></div>
-<div class="step"><span class="num" style="background:var(--sage-t)">3</span><div><p style="margin:0;font-weight:700">One small habit each, every day</p><p style="margin:4px 0 0;color:var(--muted)">You pick one for each other, based on what you fight about and how. A 10-second check each night until the fight stops coming back.</p></div></div>
-</div>
-<p style="margin:18px 0 0;font-weight:600">Built for two. Your partner joins from a link, free, no app needed.</p>
-</section>
-
-<section>
-<div class="card" style="text-align:center"><h2>What's your pattern?</h2><p style="color:var(--muted);margin:8px 0 16px">8 quick questions. You'll see exactly what you two get stuck in, and your path out.</p><a class="btn" href="quiz.html">Take the 2-minute quiz</a></div>
-</section>
-
-<section class="faq">
-<h2>Questions</h2>
-<div style="display:flex;flex-direction:column;gap:16px;margin-top:16px">
-<div><p class="q">Is this like couples therapy?</p><p class="a">It uses the same ideas couples therapists teach, in a few minutes a day, for the everyday fights most couples never take to a therapist. It isn't therapy and doesn't replace it.</p></div>
-<div><p class="q">Does my partner need to download it?</p><p class="a">No. They can do their side from a link. Loveth works best with both of you.</p></div>
-<div><p class="q">Is there a free version?</p><p class="a">Yes. Repairing a fight is free, twice a month. Stopping it coming back is Loveth Pro.</p></div>
-</div>
-</section>
+<style>
+.opt{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font:500 16px Inter,sans-serif;color:var(--ink);text-align:left;cursor:pointer;margin-top:8px}
+.opt small{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.opt.on{border:2px solid var(--ink);background:var(--coral-t);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.grid2 .opt{margin-top:0;justify-content:center;text-align:center;font-size:15px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}.scale .opt{margin:0;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px}
+.bar{height:6px;border-radius:3px;background:#EDE4DA;flex:1}.bar i{display:block;height:6px;border-radius:3px;background:var(--coral);transition:width .25s}
+.top{display:flex;align-items:center;gap:12px;margin-top:14px}
+.back{width:44px;height:44px;margin-left:-12px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink)}
+.q h1{font-size:32px;margin-top:20px}
+.hook{margin:22px 0 0;padding:14px 16px;border-radius:18px;background:var(--ink);color:var(--cream)}.hook b{font-family:'Bricolage Grotesque',sans-serif;font-size:21px;line-height:1.1;display:block;letter-spacing:-.02em}.hook span{display:block;margin-top:6px;font-size:14px;color:#C9C2D6}
+.why{font-size:15px;color:var(--muted);margin:10px 0 0}
+input.txt{width:100%;height:56px;border-radius:16px;border:1.5px solid var(--line);padding:0 16px;font:500 17px Inter,sans-serif;background:#fff;margin-top:8px;color:var(--ink)}
+label.l{display:block;font-size:14px;font-weight:700;margin-top:18px}
+.next{margin-top:22px}
+</style>
+<div class="top"><button class="back" id="back" aria-label="Back">‹</button><div class="bar"><i id="prog" style="width:10%"></i></div><span id="count" style="font-size:13px;font-weight:600;color:var(--soft)">1 of 8</span></div>
+<div class="q" id="q"></div>
+<noscript><p>This quiz needs JavaScript switched on.</p></noscript>
+<script>
+var HOOK="<div class=\"hook\"><b>Fights don't happen in a therapist's office. They happen at 11pm.</b><span>Let's find your pattern. 2 minutes.</span></div>";
+var TOPICS={
+'Money':['Spending without talking first','Keeping money things from me','We want different things for our money','One of us earns a lot more','One of us carries the bills'],
+'Chores and fairness':['They do less than their share','I have to ask every single time','What I do goes unnoticed','Jobs get started but not finished','I carry the mental load'],
+'Kids and parenting':['We disagree on rules and discipline','One of us does more of the parenting','Undermining each other in front of them','There\'s no "us" since the kids','How we split nights and mornings'],
+'In-laws and family':['They interfere','Taking their side over mine','Too much time with them','How they treat me','Saying yes to family plans without asking me'],
+'Jealousy and trust':['Messages and who they talk to','Time with friends','Attention to other people','Something in the past still hurts','I don\'t feel chosen'],
+'Exes':['Still in touch with an ex','Co-parenting with an ex','Being compared to an ex','An ex still in our friend group','The past relationship still comes up'],
+'Work and time':['Works too late, too often','On the work phone at home','Brings the stress home','Big career decisions without me','I come second to the job'],
+'Time together and dates':['We never do anything just us','Plans get cancelled','I\'m always the one who plans','Time together is just TV','We feel like flatmates'],
+'Phones and attention':['Phones at meals','Phones in bed','Scrolling while I\'m talking','Gaming or TV over time with me'],
+'Intimacy and affection':['Less affection than before','One of us wants more','I feel rejected','Touch only ever leads one place','We don\'t talk about it'],
+'Plans and lateness':['Running late','Changing plans last minute','Forgetting what we agreed','Saying yes for both of us'],
+'How we talk to each other':['Interrupting','Bringing up the past','Sarcasm','Being told what to do','I don\'t feel listened to'],
+'Health and stress':['One of us is always exhausted','Stress comes out on the other','One of us is unwell and the other feels alone','Habits that worry me']
+};
+var A={}; try{A=JSON.parse(sessionStorage.getItem('lv')||'{}')}catch(e){}
+function save(){try{sessionStorage.setItem('lv',JSON.stringify(A))}catch(e){}}
+function P(){var p=(A.partner||'').trim();return p?p.charAt(0).toUpperCase()+p.slice(1):'your partner'}
+var STEPS=[
+ {id:'often',kind:'one',h:'How often do you two fight?',hook:1,why:'',opts:['Most days','A few times a week','A few times a month','Rarely, but it\'s big when we do']},
+ {id:'topics',kind:'many',max:3,grid:1,h:'What do your fights keep coming back to?',why:'Pick up to 3.',opts:Object.keys(TOPICS).concat(['Something else'])},
+ {id:'sticking',kind:'one',h:function(){return 'With '+(A.topics&&A.topics[0]&&A.topics[0]!=='Something else'?A.topics[0].toLowerCase():'that')+", what's the real sticking point?"},why:'Pick the one that gets to you most.',opts:function(){var t=A.topics&&A.topics[0];return (TOPICS[t]||['It\'s hard to put into words']).concat(['Something else'])}},
+ {id:'cost',kind:'many',max:6,h:'After a fight, what happens to the rest of your day?',why:'Pick all that are true.',opts:["My mind races and I can't switch off",'I sleep badly, or not at all','The next day is off: work, mood, everything','I walk on eggshells','I\'m left unsure where we stand','We move on, but it never really heals']},
+ {id:'names',kind:'names',h:"Who's this about?",why:'First names only.'},
+ {id:'heard',kind:'scale',h:function(){return 'Right now, how heard and understood do you feel by '+P()+'?'},why:''},
+ {id:'hp',kind:'one',h:function(){return 'When you fight, what does '+P()+' do most?'},why:'',opts:[['crit','Criticises','"You always… you never…"'],['down','Talks down to me','Eye-rolls, sarcasm, mocking'],['def','Gets defensive','Excuses, turns it back on me'],['shut','Shuts down','Goes silent, walks away'],['loud','Raises their voice','Gets loud, shouts']]},
+ {id:'hy',kind:'one',h:'And honestly, what do you do most?',why:'Only you see this.',opts:[['crit','Criticise','"You always… you never…"'],['down','Talk down','Eye-rolls, sarcasm, mocking'],['def','Get defensive','Excuses, turn it back'],['shut','Shut down','Go silent, walk away'],['loud','Raise my voice','Get loud, shout']]}
+];
+var i=0;
+function val(x){return typeof x==='function'?x():x}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){
+ var s=STEPS[i],q=document.getElementById('q');
+ document.getElementById('prog').style.width=((i+1)/STEPS.length*100)+'%';
+ document.getElementById('count').textContent=(i+1)+' of '+STEPS.length;
+ var h=(s.hook?HOOK:'')+'<h1>'+esc(val(s.h))+'</h1>'+(s.why?'<p class="why">'+esc(s.why)+'</p>':'');
+ document.getElementById('back').style.visibility=i?'visible':'hidden';
+ if(s.kind==='names'){
+  h+='<label class="l" for="me">Your name</label><input class="txt" id="me" autocomplete="given-name" value="'+esc(A.me||'')+'">'+
+     '<label class="l" for="pa">Your partner\'s name</label><input class="txt" id="pa" value="'+esc(A.partner||'')+'">'+
+     '<button class="btn next" id="go">Continue</button>';
+  q.innerHTML=h;
+  document.getElementById('go').onclick=function(){A.me=document.getElementById('me').value.trim();A.partner=document.getElementById('pa').value.trim();save();step(1)};
+  return;
+ }
+ if(s.kind==='scale'){
+  h+='<div class="scale">';for(var n=1;n<=5;n++)h+='<button class="opt'+(A.heard==n?' on':'')+'" data-v="'+n+'">'+n+'</button>';h+='</div>';
+  h+='<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px"><span>Not at all</span><span>Completely</span></div>';
+  q.innerHTML=h;
+  q.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){A.heard=+b.dataset.v;save();setTimeout(function(){step(1)},180);b.classList.add('on')}});
+  return;
+ }
+ var opts=val(s.opts),many=s.kind==='many',cur=A[s.id]||(many?[]:null);
+ h+='<div class="'+(s.grid?'grid2':'')+'">';
+ opts.forEach(function(o){var key=Array.isArray(o)?o[0]:o,lab=Array.isArray(o)?o[1]:o,sub=Array.isArray(o)?'<small>'+esc(o[2])+'</small>':'';
+  var on=many?cur.indexOf(key)>=0:cur===key;
+  h+='<button class="opt'+(on?' on':'')+'" data-k="'+esc(key)+'"><span>'+esc(lab)+sub+'</span></button>'});
+ h+='</div>';
+ if(many)h+='<button class="btn next" id="go">Continue</button>';
+ q.innerHTML=h;
+ q.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var k=b.dataset.k;
+  if(many){var a=A[s.id]||[];var j=a.indexOf(k);if(j>=0)a.splice(j,1);else if(a.length<s.max)a.push(k);A[s.id]=a;save();render()}
+  else{A[s.id]=k;save();b.classList.add('on');setTimeout(function(){step(1)},180)}}});
+ if(many)document.getElementById('go').onclick=function(){if((A[s.id]||[]).length){step(1)}};
+}
+function step(d){i+=d;if(i<0){i=0}if(i>=STEPS.length){location.href='plan.html';return}render();window.scrollTo(0,0)}
+document.getElementById('back').onclick=function(){step(-1)};
+render();
+</script>
 <footer>
-<p style="margin:0">Loveth uses ideas couples therapists teach, as a self-help tool. It isn't therapy or professional advice. If you ever feel unsafe, call the National Domestic Abuse Helpline on 0808 2000 247.</p>
+<p style="margin:0">A self-help tool, not therapy. If you ever feel unsafe, call 0808 2000 247 (National Domestic Abuse Helpline).</p>
 <p style="margin:10px 0 0"><a href="/privacy.html">Privacy</a> · © Loveth</p>
 </footer>
 </div>

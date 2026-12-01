@@ -1,6 +1,5 @@
 import os
 SITE='loveth-7pe.pages.dev'
-FORMSPREE_ID=''  # set once the Formspree form exists
 HERO={'a':("Fights don't happen in a therapist's office.","They happen at 11pm. Loveth is there for both of you: calm it tonight, repair it together, then stop it coming back."),
       'b':("Same fight, new day?","Loveth helps you both stop having it: calm it tonight, repair it together, then one small habit each until it's gone.")}
 HEAD='''<!doctype html>
@@ -39,7 +38,7 @@ section{{padding:44px 0 0}}
 .pain div{{padding:14px 16px;border-radius:16px;background:var(--coral-t);font-weight:600}}
 .tl{{display:flex;gap:12px}}.tl .rail{{display:flex;flex-direction:column;align-items:center}}.tl .dot{{width:14px;height:14px;border-radius:7px}}.tl .bar{{width:2px;flex:1;background:#EDE4DA}}
 .faq p.q{{font-weight:700;margin:0}}.faq p.a{{margin:4px 0 0;color:var(--muted)}}
-footer{{margin-top:48px;padding:22px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}}
+footer{{margin-top:40px;padding:22px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}}
 input[type=email]{{width:100%;height:56px;border-radius:16px;border:1.5px solid var(--ink);padding:0 16px;font:500 17px Inter,sans-serif;background:#fff;color:var(--ink)}}
 </style>
 <!-- Cookieless page counts: Cloudflare Web Analytics is switched on in the Cloudflare dashboard, no code needed here. -->
@@ -49,90 +48,60 @@ input[type=email]{{width:100%;height:56px;border-radius:16px;border:1.5px solid 
 <div class="logo"><span class="dots"><i style="left:0;background:var(--coral)"></i><i style="left:12px;background:var(--lilac);mix-blend-mode:multiply"></i></span><span class="display" style="font-weight:800;font-size:22px">loveth</span></div>
 '''
 FOOT='''<footer>
-<p style="margin:0">Loveth uses ideas couples therapists teach, as a self-help tool. It isn't therapy or professional advice. If you ever feel unsafe, call the National Domestic Abuse Helpline on 0808 2000 247.</p>
+<p style="margin:0">A self-help tool, not therapy. If you ever feel unsafe, call 0808 2000 247 (National Domestic Abuse Helpline).</p>
 <p style="margin:10px 0 0"><a href="/privacy.html">Privacy</a> · © Loveth</p>
 </footer>
 </div>
 </body>
 </html>
 '''
-def index(v):
-    h1,lead=HERO[v]
-    return HEAD.format(title='Loveth: stop having the same fight')+f'''<h1>{h1}</h1>
-<p class="lead">{lead}</p>
-<div class="lock" aria-label="Example notifications on a phone lock screen">
-<p style="margin:0;text-align:center;font-size:14px;font-weight:600;opacity:.85">Sunday 7 March</p>
-<p class="display" style="margin:0;text-align:center;font-size:64px;font-weight:600;line-height:1">20:41</p>
-<div class="notif"><span class="app" style="background:var(--ink)"><span class="dots" style="transform:scale(.6)"><i style="left:0;background:var(--coral)"></i><i style="left:12px;background:var(--lilac);mix-blend-mode:screen"></i></span></span><span><b>Loveth</b><br>Congratulations 🎉 You and Mark have stopped having the same fight.</span></div>
-<div class="notif"><span class="app" style="background:linear-gradient(#65F47E,#0FC035)"></span><span><b>Mark</b><br>Dishes done. Film tonight? x</span></div>
-</div>
-<div style="margin-top:22px"><a class="btn" href="quiz.html">Take the 2-minute quiz</a><p class="small">See your fight pattern and your path. 14 days free if you want to try it.</p></div>
-
-<section>
-<h2>Every fight costs more than the fight</h2>
-<div class="pain"><div>Your mind races and you can't switch off</div><div>You sleep badly, or not at all</div><div>You're left not knowing where you stand</div><div>You move on, but it never really heals</div></div>
-</section>
-
-<section>
-<h2>How it works</h2>
-<div class="steps">
-<div class="step"><span class="num" style="background:var(--lilac-t)">1</span><div><p style="margin:0;font-weight:700">Calm it tonight</p><p style="margin:4px 0 0;color:var(--muted)">A 20-minute pause, and a message that tells them you're coming back.</p></div></div>
-<div class="step"><span class="num" style="background:var(--coral-t)">2</span><div><p style="margin:0;font-weight:700">Repair it, both sides</p><p style="margin:4px 0 0;color:var(--muted)">You each say what you felt and own one part. You see both sides at the same moment.</p></div></div>
-<div class="step"><span class="num" style="background:var(--sage-t)">3</span><div><p style="margin:0;font-weight:700">One small habit each, every day</p><p style="margin:4px 0 0;color:var(--muted)">You pick one for each other, based on what you fight about and how. A 10-second check each night until the fight stops coming back.</p></div></div>
-</div>
-<p style="margin:18px 0 0;font-weight:600">Built for two. Your partner joins from a link, free, no app needed.</p>
-</section>
-
-<section>
-<div class="card" style="text-align:center"><h2>What's your pattern?</h2><p style="color:var(--muted);margin:8px 0 16px">8 quick questions. You'll see exactly what you two get stuck in, and your path out.</p><a class="btn" href="quiz.html">Take the 2-minute quiz</a></div>
-</section>
-
-<section class="faq">
-<h2>Questions</h2>
-<div style="display:flex;flex-direction:column;gap:16px;margin-top:16px">
-<div><p class="q">Is this like couples therapy?</p><p class="a">It uses the same ideas couples therapists teach, in a few minutes a day, for the everyday fights most couples never take to a therapist. It isn't therapy and doesn't replace it.</p></div>
-<div><p class="q">Does my partner need to download it?</p><p class="a">No. They can do their side from a link. Loveth works best with both of you.</p></div>
-<div><p class="q">Is there a free version?</p><p class="a">Yes. Repairing a fight is free, twice a month. Stopping it coming back is Loveth Pro.</p></div>
-</div>
-</section>
-'''+FOOT
-
-FORM='''<form action="https://formspree.io/f/'''+'{fid}'+'''" method="POST" style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
-<label for="email" style="font-size:14px;font-weight:600">Email</label>
-<input id="email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+HOOK={'a':("Fights don't happen in a therapist's office. They happen at 11pm.","Let's find your pattern. 2 minutes."),
+      'b':("Same fight, new day?","Let's find your pattern. 2 minutes.")}
+import json
+FORM='''<form action="https://formsubmit.co/chubyilo92@gmail.com" method="POST" style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+<input id="email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Email">
 <input type="hidden" name="ad" value="{v}">
-<input type="hidden" name="_next" value="https://'''+SITE+'''/{v}/done.html">
+<input type="hidden" name="_subject" value="Loveth waitlist (ad {v})">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="_next" value="https://'''+SITE+'''/{v}/done">
 <button class="btn" type="submit">Save my place</button>
-<p class="small" style="text-align:left">We'll only email you about Loveth opening. <a href="/privacy.html">Privacy</a></p>
-</form>'''.replace('{fid}',FORMSPREE_ID)
-NOFORM='<p style="margin:12px 0 0;color:#4A4458">Email sign-up opens shortly. Thank you for your interest.</p>'
+<p class="small" style="text-align:left">Only about Loveth opening. <a href="/privacy.html">Privacy</a></p>
+</form>'''
 def thanks(v):
     return HEAD.format(title="You're first in line · Loveth")+f'''<h1>You're first in line</h1>
-<p class="lead">Loveth isn't open yet. We're letting couples in in small groups so we can get it right. You haven't been charged anything.</p>
+<p class="lead">Loveth isn't open yet, and you haven't been charged.</p>
 <div class="card" style="margin-top:22px">
-<p style="margin:0;font-weight:700;font-size:17px">Leave your email and your first month is free when your group opens.</p>
-'''+(FORM.replace('{v}',v) if FORMSPREE_ID else NOFORM)+f'''
+<p style="margin:0;font-weight:700;font-size:17px">Leave your email. Your first month is free when we open.</p>
+'''+FORM.replace('{v}',v)+f'''
 </div>
 '''+FOOT
 
 def done(v):
     return HEAD.format(title="You're on the list · Loveth")+'''<h1>You're on the list</h1>
-<p class="lead">We'll email you when your group opens. Your first month will be free.</p>
+<p class="lead">We'll email you when Loveth opens. Your first month is free.</p>
 '''+FOOT
 
 PRIV=HEAD.format(title='Privacy · Loveth')+'''<h1 style="font-size:36px">Privacy</h1>
 <p class="lead">This page is a preview of Loveth, which isn't open yet.</p>
 <p><b>What we collect:</b> your email address, only if you give it to us, and anonymous page counts (Cloudflare Web Analytics, which uses no cookies).</p>
 <p><b>Why:</b> to tell you when Loveth opens, and to see which of our ads people find useful.</p>
-<p><b>Who sees it:</b> only us. Emails are stored with Formspree, our form provider. We never sell or share them.</p>
+<p><b>Who sees it:</b> only us. Emails are sent to us through FormSubmit, our form provider. We never sell or share them.</p>
 <p><b>Your rights:</b> email chubyilo92@gmail.com and we'll delete your details.</p>
 '''+FOOT
 
-QUIZ=open('quiz_tpl.html').read(); PLAN=open('plan_tpl.html').read()
-def quiz(v): return HEAD.format(title='Quiz · Loveth')+QUIZ+FOOT
+QUIZ=open('quiz_tpl.html').read(); PLAN=open('plan_tpl.html').read(); PAY=open('pay_tpl.html').read()
+def esc(t): return t.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')
+def quiz(v):
+    b,sp=HOOK[v]; hook='<div class="hook"><b>'+esc(b)+'</b><span>'+esc(sp)+'</span></div>'
+    return HEAD.format(title='Find your fight pattern · Loveth')+QUIZ.replace('{{HOOK}}',json.dumps(hook))+FOOT
 def plan(v): return HEAD.format(title='Your pattern · Loveth')+PLAN+FOOT
+def pay(v): return HEAD.format(title='Try Loveth free · Loveth')+PAY+FOOT
+def old(v): return '<!doctype html><meta http-equiv="refresh" content="0; url=./">'
+import os
 for v in 'ab':
-    for name,fn in (('index.html',index),('quiz.html',quiz),('plan.html',plan),('thanks.html',thanks),('done.html',done)):
+    for name,fn in (('index.html',quiz),('quiz.html',old),('plan.html',plan),('pay.html',pay),('thanks.html',thanks),('done.html',done)):
         open(f'site/{v}/{name}','w').write(fn(v))
 open('site/privacy.html','w').write(PRIV)
 open('site/index.html','w').write('<!doctype html><meta http-equiv="refresh" content="0; url=/b/">')

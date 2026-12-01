@@ -49,21 +49,19 @@ Each ad has its own landing page, so you can count each one's results separately
 
 5. Submit the ads. Reddit's review can take up to a day.
 
-## The funnel (rebuilt as a quiz, the way the best subscription apps do it)
+## The funnel
 
-Ad → `/a/` landing (headline matches the ad) → `/a/quiz` (8 questions: names, how often, topics, sticking point, what a fight costs, how heard you feel, the partner's and your own fighting habit) → `/a/plan` ("Sarah, here's what I heard", the pattern, the path, then the paywall) → `/a/thanks` (the tap on "Start my 14 days free").
+Ad → `/a/` (the quiz itself; step 1 repeats the ad's headline) → `/a/plan` ("Chris, here's what I heard" and the pattern) → `/a/pay` (the plan, the price, "Start my 14 days free") → `/a/thanks` (email form, sent to chubyilo92@gmail.com through FormSubmit; the first ever submission sends an activation email that must be clicked once).
 
-There are no reviews and no user numbers on the pages, because we have none.
-
-## Reading the results (after 2–3 days, about £100 spent)
+## Reading the results
 
 In Cloudflare, go to Workers & Pages, then loveth, then Web Analytics. For each ad (`/a/…` or `/b/…`):
 
 | Page | What it tells you |
 |---|---|
-| `/a/` | Landing visits |
-| `/a/quiz` | Started the quiz |
-| `/a/plan` | Finished the quiz and saw their result and the price |
+| `/a/` | Landed and saw question 1 |
+| `/a/plan` | Finished the quiz |
+| `/a/pay` | Saw the price |
 | `/a/thanks` | Tapped "Start my 14 days free" |
 
 **Cost per tap** = Reddit spend ÷ visits to `/a/thanks`.
@@ -75,6 +73,6 @@ In Cloudflare, go to Workers & Pages, then loveth, then Web Analytics. For each 
 | Over £30 | Rethink before spending on the app |
 
 Where people drop off tells you what to fix:
-- **Landing to quiz:** the hook isn't working.
-- **Quiz to plan:** the quiz is too long.
-- **Plan to thanks:** the price or the offer is the problem.
+- **Landed but few reach plan:** the quiz loses them.
+- **Plan to pay:** the result didn't make them want the fix.
+- **Pay to thanks:** the price or the offer is the problem.
