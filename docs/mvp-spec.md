@@ -6,7 +6,7 @@
 
 ## 1. What Loveth does
 
-One job: **stop couples having the same fight.** The model in one line: **Getting through a fight is free. Not having it again is Loveth Pro.** The order of events is in `docs/journey.md`, which wins if this file disagrees.
+One job: **stop couples having the same fight.** The model in one line: **Getting through a disagreement is free, twice a month. Not having it again is Loveth Pro.** The order of events is in `docs/journey.md`, which wins if this file disagrees.
 
 1. **Two front doors.** "Help me with a fight" (vent → translation) or "We want to grow together" (choose an area, no fight needed).
 2. **The translator (free).** One partner vents for up to 60 seconds, privately. The AI shows what they actually meant and what the other person probably heard. It can be sent as an ordinary text; the partner reads and replies on the web, with no app.
@@ -46,7 +46,7 @@ One job: **stop couples having the same fight.** The model in one line: **Gettin
 | 6 | GrowPick | What do you two want to get better at? (grow route) | 8 areas. Self-help wording line (1c). |
 | 7 | Agreement | The pick: "If Mark changed one thing, what would help most?" | Best fit + 2 Also fits + More options + Write my own. "Lock in my pick". "Nothing is sent to Mark yet." |
 | 8 | Pledge | Hold to commit | 1.5s hold with haptic ramp. Wording uses the fight ("next time the fight about the house starts") or, on the grow route, the area ("next time [area] comes up"). |
-| 9 | Paywall | Stop having the same fight | "Getting through a fight is free. Not having it again is Loveth Pro." Pro yearly £49.99 a year (billed amount most prominent), 14 days free, pre-selected; "More plans" = monthly £9.99, no trial. Timeline Today / Day 12 / Day 14. Button "Start my 14 days free". **Never sells translation as the paid feature.** |
+| 9 | Paywall | Stop having the same fight | "Getting through a disagreement is free, twice a month. Not having it again is Loveth Pro." Pro yearly £49.99 a year (billed amount most prominent), 14 days free, pre-selected; "More plans" = monthly £9.99, no trial. Timeline Today / Day 12 / Day 14. Button "Start my 14 days free". **Never sells translation as the paid feature.** |
 | 10 | Gift | One-time offer on closing the paywall | Once per user. £29.99 a year, still 14 days free. "No thanks, use Loveth Free" → HomeFree. |
 | — | (account) | Sign in with Apple or Google | Straight after the trial starts. |
 | 11 | Send | One text to Mark | **Trial:** her translation (if fight route) + "I also picked one thing I'd love you to work on. Pick one for me and we'll see both at the same time" + link. **Free:** the translation and link only; the pick is never mentioned. |
@@ -55,11 +55,11 @@ One job: **stop couples having the same fight.** The model in one line: **Gettin
 | 14 | PartnerPick | Mark picks for Sarah, on the web | Same question and options. No app needed. |
 | 15 | PickReveal | Your one thing each | Both at once. "I'll do it" or ask once for a different pick (final, resets nothing). Explains the nightly check and that Mark needs the app for his. |
 | 16 | PickWaiting | Sent to Mark | Status of both picks, "Nudge Mark". |
-| 17 | HomeFree | Home on Loveth Free | "Your words for Mark are ready · Free" (if not yet sent). Saved pick card → paywall. "1 of 2 free translations left this month". |
+| 17 | HomeFree | Home on Loveth Free | "Your words for Mark are ready · Free" (if not yet sent). Saved pick card → paywall. "1 of 2 free disagreements left this month". |
 | 18 | Checkin | Tonight's check | Pro. Only for one things their owner has accepted. 21:30 default, open until 04:00. "You asked Mark: '…'. Did Mark … today?" Good-day / bad-day buttons, neither pre-selected. "We argued today". Optional note. "Lock in night N". |
 | 19 | AreaHome | Pro home | Counter, both one things with the last 7 nights, loop status, vent button. |
 | 20 | Loop | Found your fight loop | Pro. 3 vents on one topic. Steps, where it breaks. "Switch our one things to break it" (one free switch in the first 14 days) or "Keep our current one things". |
-| 21 | Growth | Day 12 results | Nights kept each, days without the fight, fights translated. Honest reminder: "Your trial ends in 2 days… Cancel before then in Settings and you pay nothing." **Nothing new is asked.** |
+| 21 | Growth | Day 12 results | Nights kept each, days without the fight, disagreements worked through. Honest reminder: "Your trial ends in 2 days… Cancel before then in Settings and you pay nothing." **Nothing new is asked.** |
 | 22 | Warning | Your fight loop might be starting | Pro. Both. At most one a week. |
 | 23 | Stopped | Congratulations | Pro. Both. Leads to "Pick your next one thing each". |
 | — | Journey | The whole journey on one board | Mirrors `docs/journey.md`. |
@@ -115,6 +115,23 @@ One job: **stop couples having the same fight.** The model in one line: **Gettin
 
 **The grow route has no fight, so its words change.** Area = the chosen grow area. Counter = "nights you both kept it" (counted nights). Reset = "We argued today" confirmed as about this area. Stopped (same 42 nights + 80% rule) reads "You've made it a habit", never "stopped the same fight". No loop until 3 vents share a topic. Mark's web page has a grow version: "Sarah wants you two to get better at [area]. She picked one thing for you."
 
+**What counts as one disagreement (the free allowance and the AI cost caps).** One rule, in `domain/`, used by the app, the web page and the Edge Functions alike.
+- **A disagreement** is everything one person records about the same topic within **24 hours** of their first recording on it. It opens when that first recording produces a translation.
+- **Free users get 2 disagreements a calendar month.** The 3rd opens the paywall instead of recording.
+- **Doesn't use up another:**
+  - re-recording within the window;
+  - "Change the wording";
+  - a second recording within 24 hours that the TOPIC step matches to the same topic ("I forgot to say…");
+  - the partner's reply or his side from the link (never counts for anyone);
+  - a recording stopped by SAFETY (no translation made).
+- **Starts a new one:** a different topic, even the same day; or the same topic after 24 hours (the fight coming back).
+- **Caps, for everyone, Free and Pro:**
+  - **3 recordings per disagreement.** After the 3rd: "That's 3 goes at this one. Send the version you like best, or keep it just for you."
+  - **3 rewordings per disagreement.** Each rewording reruns only the TRANSLATE step.
+  - **10 recordings per person per day.**
+- **Cost per disagreement at the caps:** about 6p of recordings plus 3p of rewordings (my estimate at list prices; checked against the logged cost in beta).
+- **Timing edge:** the 24 hours run from the first recording, not the calendar day, and a disagreement opened on the 31st belongs to the month it opened in.
+
 **Free users after the first time.** On Free, the Translation screen's main button is "Send to Mark" (free); "Stop having this fight" becomes the secondary link to the paywall. The pick and pledge only show again if they choose it.
 
 **Safety on every free text.** SAFETY runs on vents, Write my own picks, check-in notes and any custom nudge, not just vents.
@@ -165,7 +182,7 @@ All AI runs on the server (Supabase Edge Functions). No API keys in the app.
 - Write a test set of 50 realistic vents: mixed topics, both sides, some very angry, some vague, some sarcastic, and 10 that must trip SAFETY.
 - Every prompt change is run against it. A person (you) signs off: every "meant" sendable as-is, every safety case caught.
 
-**Costs.** One vent is about 60s of transcription plus 2–3 short model calls. Log cost per vent from day one, and cap at 10 vents per person per day.
+**Costs.** One recording is about 60s of transcription plus 2–3 short model calls: about 1.5–2p. Log cost per recording and per disagreement from day one. Caps: 3 recordings and 3 rewordings per disagreement, 10 recordings per person per day (section 3).
 
 ## 6. Safety
 
@@ -188,7 +205,8 @@ All AI runs on the server (Supabase Edge Functions). No API keys in the app.
 | users | id, name, photo, couple_id, role (initiator/partner), auth_provider, private_notifications, checkin_time |
 | couples | id, initiator_id, partner_id, invite_code, invite_status (sent/opened/joined/expired) + dates, created_at |
 | subscriptions | couple_id, payer_id, product (yearly/monthly/gift), state (trial/active/lapsed/cancelled), trial_end, renews_at. Updated only from RevenueCat webhooks |
-| vents | id, couple_id, author_id, created_at, transcript (encrypted), safety_flag, topic_id, status (draft/kept/sent), counts_to_free_limit |
+| disagreements | id, couple_id, author_id, topic_id, opened_at, window_ends_at (opened_at + 24h), month (of opened_at), recordings_used, rewordings_used, counts_to_free_limit |
+| vents | id, couple_id, author_id, disagreement_id, created_at, transcript (encrypted), safety_flag, topic_id, status (draft/kept/sent), cost_pence |
 | translations | vent_id, meant, heard, need, partner_feeling, edited_text, sent_at, read_at |
 | topics | id, couple_id, name, vent_count, loop_unlocked_at |
 | loops | topic_id, steps (json), break_point, updated_at |
@@ -203,7 +221,7 @@ All AI runs on the server (Supabase Edge Functions). No API keys in the app.
 
 | | Loveth Free | Pro |
 |---|---|---|
-| Translations | **2 a calendar month**, sending included | Unlimited |
+| Disagreements (record, translate, send) | **2 a calendar month**, sending included | Unlimited (within the caps) |
 | Partner reads, replies and vents back on the web | Yes (never counts towards the limit) | Yes |
 | The pick | Saved, not sent | Sent, revealed |
 | Nightly check, counter, weekly note, fight loop, early warning, Stopped | No (fight loop shown as found, locked) | Yes |
@@ -212,7 +230,7 @@ All AI runs on the server (Supabase Edge Functions). No API keys in the app.
 
 **Store-required wording.** The billed amount (£49.99 a year) is the most prominent price; £0.96 a week is secondary. Under the button: "£0 today, then £49.99 a year. Renews yearly until you cancel in Settings, at least 24 hours before Day 14." Never "cancel in two taps". The gift says it renews at £29.99 a year.
 
-**The paywall reappears only when a Free user reaches for growth:** the 3rd translation in a month, tapping the saved pick, or the "Found your fight loop" moment. Same paywall each time; the trial is available to anyone who hasn't had one.
+**The paywall reappears only when a Free user reaches for growth:** the 3rd disagreement in a month, tapping the saved pick, or the "Found your fight loop" moment. Same paywall each time; the trial is available to anyone who hasn't had one.
 
 | Product | Price | Trial | Shown |
 |---|---|---|---|

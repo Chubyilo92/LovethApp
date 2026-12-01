@@ -4,11 +4,11 @@ This is the source of truth for **what happens when**. The spec (`mvp-spec.md`) 
 
 ## The model in one line
 
-**Getting through a fight is free. Not having it again is Loveth Pro.**
+**Getting through a disagreement is free, twice a month. Not having it again is Loveth Pro.**
 
 | | Loveth Free | Loveth Pro (14 days free, then £49.99 a year, one plan for the couple) |
 |---|---|---|
-| Fight translator (vent → what you meant → what they heard → send) | 2 a month | Unlimited |
+| Getting through a disagreement (record → what you meant → what they heard → send) | 2 a month | Unlimited (within the caps) |
 | Partner reads and replies from a link | Yes | Yes |
 | One thing each (blind pick, reveal) | You can pick, but it isn't sent | Yes |
 | The 10-second nightly check | No | Yes |
@@ -39,7 +39,7 @@ Ad → App Store → open Loveth (no sign-in)
 │             Every option is a Do or Don't daily action from the daily action table
 7  HOLD TO COMMIT   "I want us to stop having the same fight more than I want to win it"
 8  PAYWALL    "Stop having the same fight"
-│             "Getting through a fight is free. Not having it again is Loveth Pro."
+│             "Getting through a disagreement is free, twice a month. Not having it again is Loveth Pro."
 │             What Pro does with her pick · Today / Day 12 / Day 14 · £49.99 a year · 14 days free
 │
 ├── Starts the trial ────────────────────────┐
@@ -105,10 +105,10 @@ Mark's reveal appears on the same link; Sarah can resend it with "Nudge Mark". I
 
 ## Ongoing (Free)
 
-- 2 translations a month, sending included. The partner's web replies never count towards the limit.
-- **Home** shows translations left, the saved pick ("Start your 14 days free to send it"), and any fight loop found, locked.
+- 2 disagreements a month, sending included. **One disagreement = the same topic within 24 hours**: re-recording, rewording and "I forgot to say…" don't use up another. The partner's web replies never count. Caps for everyone: 3 recordings and 3 rewordings per disagreement, 10 recordings a day (spec, section 3).
+- **Home** shows disagreements left, the saved pick ("Start your 14 days free to send it"), and any fight loop found, locked.
 - **The paywall reappears only when they reach for growth:**
-  - the 3rd translation in a month;
+  - the 3rd disagreement in a month;
   - tapping the saved pick;
   - the "found your fight loop" moment.
 - **They can start the trial at any time,** as long as they haven't had one.
@@ -123,7 +123,7 @@ Mark's reveal appears on the same link; Sarah can resend it with "Nudge Mark". I
 | 4 | Couples who don't fight had no real way in | A second front door: "We want to grow together" |
 | 5 | Mark was asked on Day 12, when the moment had passed | Mark gets one text on Day 1: the translation plus "pick one for me and we'll both see them". He only sees his pick by making hers |
 | 6 | Free users could see growth features but never use them, and got nothing | Free is clearly the translator. Their pick is saved, and the paywall appears exactly when they reach for growth |
-| 7 | The paywall sold "translate free for 14 days", which is the free part | The paywall sells the outcome: "Getting through a fight is free. Not having it again is Loveth Pro." |
+| 7 | The paywall sold "translate free for 14 days", which is the free part | The paywall sells the outcome: "Getting through a disagreement is free, twice a month. Not having it again is Loveth Pro." |
 | 8 | The web nightly check was promised, but the web can't remind people reliably | The nightly check needs the app. Until Mark installs it, Sarah self-checks her own one thing |
 | 9 | "Write my own" could be used to control a partner ("Don't see your friends") | Every custom pick runs through the safety check. Picks about seeing friends or family, phone checking, money control or location are blocked, with the support screen offered |
 | 10 | Both partners might start their own trial separately | When a partner joins a couple that already has Pro, the app tells him he's covered and shows how to cancel his own trial in Settings. Apple doesn't let the app cancel it |
@@ -148,10 +148,12 @@ Mark's reveal appears on the same link; Sarah can resend it with "Nudge Mark". I
 | 29 | If the payer cancelled, Mark could never keep Pro; if they split, the payer kept paying unknowingly | Mark is offered "Keep Pro going for you both". On leaving, the payer is told the plan is still active and how to cancel |
 | 30 | Check-in notes and nudges skipped the safety check; the check-in had a guilt line; nightly rating could be used to pressure | SAFETY on every free text. Guilt line removed. Either partner can pause the check privately |
 | 31 | A Free user's second translation still led into the pick and pledge | On Free, the main button is "Send to Mark"; "Stop having this fight" is the secondary link |
+| 32 | Every recording counted against the free 2, so re-recording twice used up the month on one argument | One disagreement = the same topic within 24 hours. Re-recordings, rewordings and follow-ups inside it are free |
+| 33 | The 24-hour window could be abused for unlimited AI use | Caps for everyone: 3 recordings and 3 rewordings per disagreement, 10 recordings a day. Cost logged per disagreement |
 
 ## Wording rules
 
-- **Free:** "Getting through a fight is free." "Translate a fight, free, 2 a month."
+- **Free:** "Getting through a disagreement is free, twice a month." "2 disagreements a month are free." Never "translations" for the allowance: it sounds metered. "Fight" stays in the brand line and "fight loop".
 - **Pro:** "Not having it again is Loveth Pro." "Stop having the same fight."
 - **Never:** "therapy", "treatment", "guaranteed", "keeps you out of therapy".
 - **The line used everywhere:** "Loveth is a self-help tool for everyday relationship habits, not therapy or professional advice."

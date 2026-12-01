@@ -52,7 +52,7 @@ A screen is only done when it passes the old spec's **Definition of done** and y
 
 The full rules are in `CLAUDE.md` at the root of the repo, which Claude reads at the start of every session. In short:
 - **Each feature lives in its own folder** (vent, translation, paywall, nightly check…). Other code can only reach it through its front door (`index.ts`).
-- **Every business rule lives once, in `domain/`, as pure code with full tests:** the free limit, the loop threshold, the counter reset, the warning and the "stopped" rule.
+- **Every business rule lives once, in `domain/`, as pure code with full tests:** the disagreement grouping and free limit (same topic within 24h, 2 a month, 3 recordings and 3 rewordings per disagreement, 10 a day), the loop threshold, the counter reset, the warning and the "stopped" rule.
 - **The database changes only through migrations, and AI outputs are checked against schemas** before anything uses them.
 - **Each fix is made in one place, with a test that proves it.** CI blocks any merge that breaks the folder boundaries or any test, including end-to-end tests of the key flows on a real build.
 - **Risky changes go behind feature flags,** so they can be switched off in seconds without a new release.
@@ -154,10 +154,10 @@ Order of events: `docs/journey.md`. Rules: spec sections 2–3.
 - RevenueCat with the 3 products from spec section 8, sandbox-tested.
 - Apple/Google sign-in straight after the trial starts (anonymous account upgraded in place).
 - RevenueCat webhook → `subscriptions`. The Day 12 results push is scheduled.
-- **Loveth Free (HomeFree):** 2 translations a month, sending included; the pick saved, never sent. Paywall reappears at the 3rd translation, on the saved pick and at "Found your fight loop". Partner web replies never count.
+- **Loveth Free (HomeFree):** 2 disagreements a month (spec section 3 rule), sending included; the pick saved, never sent. Paywall reappears at the 3rd disagreement, on the saved pick and at "Found your fight loop". Partner web replies never count.
 - **Partner already on his own trial:** the "you're covered, cancel yours in Settings" screen.
 - **Trial eligibility** from RevenueCat; the no-trial and monthly versions of the paywall; billed price most prominent; the renewal line.
-- **Done when:** a sandbox user can start the trial, gets the Day 12 push, can cancel, and the entitlement covers both partners. A user who declines lands in Free, sends 2 translations that month, and hits the paywall on the 3rd and on the saved pick.
+- **Done when:** a sandbox user can start the trial, gets the Day 12 push, can cancel, and the entitlement covers both partners. A user who declines lands in Free, re-records and rewords one disagreement without losing a second, sends 2 disagreements that month, and hits the paywall on the 3rd and on the saved pick. Unit tests cover the 24-hour edge, the month edge, the caps and SAFETY-stopped recordings.
 
 ## Phase 5: the partner link and the partner's pick (screens 11, 13–16)
 
@@ -180,7 +180,7 @@ Order of events: `docs/journey.md`. Rules: spec sections 2–3.
 ## Phase 7: fight loop, Day 12, warning and Stopped (screens 20–23)
 
 - **Topic merging:** the `topic` function. 3 vents on one topic → "Found your fight loop" push and the loop map, with one free switch of one things in the first 14 days.
-- **Day 12 results (Growth):** nights kept each, days without, fights translated, the honest reminder. Nothing new asked. A version for "Mark hasn't joined yet".
+- **Day 12 results (Growth):** nights kept each, days without, disagreements worked through, the honest reminder. Nothing new asked. A version for "Mark hasn't joined yet".
 - **Early warning:** a Supabase cron job applies the 2-signals-in-7-days rule, max one a week.
 - **Stopped:** 42 counted nights + each one thing kept on at least 80% → Congratulations for both, area to Watching, "Pick your next one thing each".
 - **Cancelling and leaving:** partner told 3 days before Pro ends; "Leave this couple" in You.
