@@ -28,16 +28,18 @@ Ad → App Store → open Loveth (no sign-in)
 2  NAMES       Your name, partner's name (both routes)  │
 │              │                                       │
 │  FIGHT ROUTE                               GROW ROUTE
-3  "Tell me about the last one" 60s          3g "What would you like to be different?" 60s
-4  Translating                                  (no categories; prompts ask about shape only)
-5  What you meant / what he heard               Translating → how to say it to Mark
-│  (free; nothing sent yet)                     │
+3  "Tell me about the last one" 60s          3g "What do you want to get better at?"
+4  Translating                                  the 8 topics, up to 3 → "Which matters most?"
+5  What you meant / what he heard               │
+5b "What was this fight really about?"           │
+│  one of the 8 topics                          │
 │              └──────────────┬────────────────┘
-5b IS THIS WHAT IT'S REALLY ABOUT?  one line in her words → "Yes, that's it" / "Not quite"
+5c "What's the real sticking point?"  the old 1D.3 answers + Something else
+│   (Not sure? → the 6 scenario questions)
 6  THE PICK   "If Mark changed one thing, what would help most?"
-│             3 Do/Don't options written for that exact issue, each quoting her words
-│             (You said: "…") · More options · Write my own
-│             Unclear? One question instead of a guess
+│             Best fit = the action for her sticking point · Also fits ×2 (same topic / her
+│             other topics) · More options (the full table) · Write my own
+│             All from the daily action table. No AI decides the problem.
 7  HOLD TO COMMIT   "I want us to stop having the same fight more than I want to win it"
 8  PAYWALL    "Stop having the same fight"
 │             "Getting through a disagreement is free, twice a month. Not having it again is Loveth Pro."
@@ -66,9 +68,8 @@ Opens the link (web)
 │  sees her translation (if any) and "Sarah picked one thing for you"
 │  [Pick one for Sarah to see yours]   [Say your side · 60s]   [I hear you]
 │
-├─ "Say your side first" (60s on the web) → his issue, confirmed with him
-├─ Picks for Sarah ("If Sarah changed one thing…"): options from his own words;
-│  if he skips, "the other side of [topic]"; never from her private recording
+├─ The same questionnaire about Sarah, on the web: topic → sticking point (or the 6 questions)
+├─ Picks for Sarah ("If Sarah changed one thing…") from his answers
 │
 ├─ REVEAL on both sides at once: "Mark picked for you" / "You picked for Mark"
 │  "This is how each of you sees the fight, not who you are."
@@ -152,7 +153,8 @@ Mark's reveal appears on the same link; Sarah can resend it with "Nudge Mark". I
 | 31 | A Free user's second translation still led into the pick and pledge | On Free, the main button is "Send to Mark"; "Stop having this fight" is the secondary link |
 | 32 | Every recording counted against the free 2, so re-recording twice used up the month on one argument | One disagreement = the same topic within 24 hours. Re-recordings, rewordings and follow-ups inside it are free |
 | 33 | The 24-hour window could be abused for unlimited AI use | Caps for everyone: 3 recordings and 3 rewordings per disagreement, 10 recordings a day. Cost logged per disagreement |
-| 34 | **The whole pick assumed the problem.** The grow route went from a category ("Money") straight to actions chosen in advance, but money can mean how it's spent, earned or shared, or that one earns far more. The fight route did the same from a topic | **Hear it, confirm it, then suggest, everywhere.** Every route starts with their own words; Loveth writes back "Is this what it's really about?" and they confirm it; options are written for that exact issue and quote their words. No category grid. Unclear → one question, never a guess. Mark gets the same: say his side, confirm, pick |
+| 34 | **The whole pick assumed the problem.** The grow route went from a category ("Money") straight to actions chosen in advance, but money can mean how it's spent, earned or shared, or that one earns far more. The fight route did the same from a topic | The sticking-point step asks which money problem it actually is (spending, secrecy, different goals, who earns more, or Something else) before any action is suggested. See #35 |
+| 35 | Letting the AI work out the problem and write the actions can't be checked or trusted, and fails in ways nobody sees | Back to the original questionnaire: topic → sticking point → the daily action table, by fixed rules in `domain/`. "Something else" and Write my own cover what the list misses. The AI only translates, checks safety and counts fight loops |
 
 ## Wording rules
 

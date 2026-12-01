@@ -8,9 +8,9 @@
 
 One job: **stop couples having the same fight.** The model in one line: **Getting through a disagreement is free, twice a month. Not having it again is Loveth Pro.** The order of events is in `docs/journey.md`, which wins if this file disagrees.
 
-1. **Two front doors.** "Help me with a fight" (vent → translation) or "We want to grow together" (say what you'd like to be different, no fight needed).
+1. **Two front doors.** "Help me with a fight" (vent → translation) or "We want to grow together" (pick what you want to get better at, no fight needed).
 2. **The translator (free).** One partner vents for up to 60 seconds, privately. The AI shows what they actually meant and what the other person probably heard. It can be sent as an ordinary text; the partner reads and replies on the web, with no app.
-3. **Confirm the issue, then the pick (before the price).** Loveth writes back what it's really about, in their words, and they confirm it. Then: "If [Partner] changed one thing, what would help most?" Each partner picks one daily Do or Don't action **for the other**, blind. Both are revealed together, so it feels equal.
+3. **The questionnaire, then the pick (before the price).** Topic → sticking point → a daily action from the table. Then: "If [Partner] changed one thing, what would help most?" Each partner picks one daily Do or Don't action **for the other**, blind. Both are revealed together, so it feels equal.
 4. **The paywall comes after the pick.** Starting the trial sends the partner one text: the translation (fight route) plus "pick one for me and we'll see both at the same time".
 5. **Pro** keeps it going: a 10-second nightly check where each rates the other, a counter of days without the fight, the fight loop once 3 vents share a topic, an early warning, and "you've stopped the same fight" after 42 counted nights.
 
@@ -73,9 +73,10 @@ Every screen, ad and store listing starts from the why (Start With Why: why → 
 | 3 | Vent | 60-second vent (fight route) | Voice by default, "Type instead". Hard stop at 60s. "Only you hear this." |
 | 4 | Translating | Progress | Real pipeline steps (section 5). Audio deleted after transcription. |
 | 5 | Translation | What you said → What you meant → What Mark probably heard | **Free.** "Nothing has been sent." Main button "Next: stop having this fight" → pick. "Change the wording". "Keep it just for me" → Home on Free (counts as 1 of 2). |
-| 5b | Issue | Is this what it's really about? | One line in their words. "Yes, that's it" / "Not quite, let me say it better". Both routes, both partners. |
-| 6 | GrowPick | What would you like to be different? (grow route) | 60-second recording, same as Vent with shape-only prompts. Then Translating, how to say it to Mark, Issue. No category grid. Self-help line (1c). |
-| 6b, 6c | GrowIssue, GrowAgreement | Worked example: an income gap | Shows the options are built from her words, not from a category. |
+| 5b | Issue | What was this fight really about? | One of the 8 topics. Nothing pre-selected. "Not sure? Answer 6 quick questions". |
+| 5c | Sticking | What's the real sticking point? | The 1D.3 answers for that topic + Something else. "Mark never sees these answers." |
+| 6 | GrowPick | What do you want to get better at? (grow route) | The 8 topics, pick up to 3; then "Which one matters most?" if 2–3. "Not sure?" link. Self-help line (1c). |
+| 6b, 6c | GrowSticking, GrowAgreement | Worked example: money → who earns more | Sticking point, then the pick from the action table. |
 | 7 | Agreement | The pick: "If Mark changed one thing, what would help most?" | Best fit + 2 Also fits + More options + Write my own. "Lock in my pick". "Nothing is sent to Mark yet." |
 | 8 | Pledge | Hold to commit | 1.5s hold with haptic ramp. Wording uses the fight ("next time the fight about the house starts") or, on the grow route, "next time this comes up". |
 | 9 | Paywall | Stop having the same fight | "Getting through a disagreement is free, twice a month. Not having it again is Loveth Pro." Pro yearly £49.99 a year (billed amount most prominent), 14 days free, pre-selected; "More plans" = monthly £9.99, no trial. Timeline Today / Day 12 / Day 14. Button "Start my 14 days free". **Never sells translation as the paid feature.** |
@@ -107,19 +108,22 @@ Every screen, ad and store listing starts from the why (Start With Why: why → 
 - Opens the app if installed; otherwise the web page. Installing from the web carries the link through (deferred deep link) and joins the couple on first open.
 - On the web the partner can read, reply, vent back and **pick**. The nightly check needs the app, because the web can't send reliable nightly reminders.
 
-**Nothing is assumed: hear it, confirm it, then suggest.** This is the rule for every route, every person and every pick in the app. Loveth never decides what a couple's problem is.
+**The questionnaire decides what they work on, not the AI.** It's the original Loveth questionnaire (`docs/build-spec.md`, Part D and 1G.1), kept as it was. The answers map to a daily action by fixed rules in `domain/`, so the same answers always give the same options, and every option can be traced back to a tap the person made.
 
-1. **Hear it, in their own words.** Every route starts with the person speaking (or typing) for up to 60 seconds. Fight route: "Tell me about the last one." Grow route: "What would you like to be different?" There is no grid of categories to pick from; prompts only ask about shape ("What happens now?", "How does it make you feel?", "What would better look like?"), never about content.
-2. **Confirm it.** The AI writes the issue back as one line in their words: **"Is this what it's really about?"** ("Mark earns more, and I feel like I have to ask permission to spend.") Buttons: "Yes, that's it" or "Not quite, let me say it better" (re-record, or edit the line by hand). This confirmed line is **the issue**: it's what they work on, it heads AreaHome, and it's only ever shown to the person who said it. The short topic used for counting, fight loops and the lock-screen rule (section 1b) is derived from it.
-3. **Suggest, for exactly that issue.** "If [Partner] changed one thing, what would help most?" Best fit + 2 Also fits, written by the AGREE prompt for this issue, then "More options" and "Write my own".
-   - Each option is **one behaviour** the partner can do or avoid on any given day, phrased as a **Do** or **Don't**, 60 characters at most, with its own yes/no nightly question.
-   - Each quotes the words it came from: **You said: "I have to ask permission to spend"**. The quoted part must come from the person's own transcript; the schema check rejects anything else.
-   - If what they said is a circumstance, not a behaviour ("he earns more", "his mum lives with us"), the options target the behaviour around it ("Don't bring up who earns more when we disagree"), never the circumstance itself.
-   - If the AI can't find a behaviour in what they said, it asks **one** question ("On a good day, what would Mark do differently?") instead of guessing.
-   - Every option runs the vague-wording check (the old 1G.1 nudge) and the SAFETY check. Nothing that controls friends, family, phone, access to money or location is ever suggested or accepted.
-   - The daily action table (`docs/build-spec.md`) is now a **library of good examples** for the prompt and the "More options" fallback, not the source of suggestions.
-4. **The partner gets the same treatment.** Mark's page asks him to **say his side first** (60 seconds, on the web). His issue is confirmed with him, and his options for Sarah come from his own words. If he skips, his options mirror Sarah's confirmed issue from the other side, labelled "The other side of [short topic]", and are never built from Sarah's private recording.
+1. **Topic.**
+   - Fight route: "What was this fight really about?" One of the 8 topics, after the translation. Nothing is pre-selected.
+   - Grow route: "What do you want to get better at? Pick up to 3." Then "Which one matters most?" (1D.2) if they picked more than one.
+   - The 8 topics: Chores and fairness · Not feeling listened to · How things are said · Money · Phones and attention · Family and friends · Feeling less close · Little things that turn big.
+2. **Sticking point.** "What's the real sticking point?" The 4–7 answers for that topic from the 1D.3 table (Money: spending without talking first · keeping money things from me · we want different things for our money · who earns more comes up in arguments), plus **Something else** (→ Write my own, with the vague-wording nudge).
+3. **Not sure?** On both topic screens: "Not sure? Answer 6 quick questions" (the 1D.10–1D.15 scenario questions). Their votes pick the target, as in Part G.
+4. **The pick.** "If [Partner] changed one thing, what would help most?"
+   - **Best fit:** the daily action for the target their sticking point maps to. Reason line: "Your sticking point: [their answer]".
+   - **Also fits (2):** other actions from the same topic, or from their other picked topics ("Also about money", "From your second pick: feeling less close").
+   - **More options:** the full action table. **Write my own:** vague-wording nudge + SAFETY.
+   - Every action comes from the daily action table with its own nightly yes/no question. Actions with an amount (money) ask for it when picked.
+5. **The partner does the same questionnaire about her**, on the web from his link, before he picks. His answers stay private.
 - **Blind:** neither sees the other's pick until both have picked.
+- **The AI's job is only:** transcribing, the safety check, translating the vent, tagging the topic for counting fight loops, and the loop map. It never chooses the topic, the sticking point or the action.
 
 **Asking the partner.**
 - Only after the trial starts. On Free the pick is saved, never sent.
@@ -151,7 +155,7 @@ Every screen, ad and store listing starts from the why (Start With Why: why → 
 - The payer cancels → the partner is told 3 days before Pro ends and offered "Keep Pro going for you both" (the only time a partner sees a paywall). Otherwise both drop to Free; picks and history are kept, read-only.
 - "Leave this couple" in You → each keeps only their own vents, picks and nights. The other is told "[Name] has left". The payer is told plainly that their plan is still active and shown how to cancel it in Settings. The link can be reissued.
 
-**The grow route has no fight, so its words change.** The issue = her confirmed line. Counter = "nights you both kept it" (counted nights). Reset = "We argued today" confirmed as about this area. Stopped (same 42 nights + 80% rule) reads "You've made it a habit", never "stopped the same fight". No loop until 3 vents share a topic. Mark's web page has a grow version: "Sarah wants you two to get better at [area]. She picked one thing for you."
+**The grow route has no fight, so its words change.** The area = the topic and sticking point she chose. Counter = "nights you both kept it" (counted nights). Reset = "We argued today" confirmed as about this area. Stopped (same 42 nights + 80% rule) reads "You've made it a habit", never "stopped the same fight". No loop until 3 vents share a topic. Mark's web page has a grow version: "Sarah wants you two to get better at [area]. She picked one thing for you."
 
 **What counts as one disagreement (the free allowance and the AI cost caps).** One rule, in `domain/`, used by the app, the web page and the Edge Functions alike.
 - **A disagreement** is everything one person records about the same topic within **24 hours** of their first recording on it. It opens when that first recording produces a translation.
@@ -205,9 +209,8 @@ All AI runs on the server (Supabase Edge Functions). No API keys in the app.
 4. **Translate:** the TRANSLATE prompt on Claude Sonnet. Returns JSON: `meant`, `heard`, `topic`, `need`, `partner_feeling`.
 5. **Tag and count:** match `topic` to the couple's existing topics (the TOPIC prompt with their topic list, so "dishes" and "kitchen mess" become one topic). Update counts; check the loop threshold.
 6. **Loop map:** when a topic reaches 3 vents, the LOOP prompt over all vents on that topic from both people. It returns 4–5 steps, who each belongs to, and where it breaks. Re-run on each new vent on that topic.
-7. **Issue line:** the ISSUE prompt writes the one-line "what it's really about" in the speaker's words, plus a short topic. The person confirms or corrects it.
-8. **Pick suggestions:** the AGREE prompt writes 3 Do/Don't options for the confirmed issue (section 3 rules), each with its nightly question and the exact words it came from. The daily action table is given as examples. Output schema: `{kind, text (max 60), nightly_question, source_quote}`; `source_quote` must appear in the transcript, or the option is dropped. If fewer than 2 survive, ask the one clarifying question.
-9. **Weekly note (after launch):** every Sunday, the WEEKLY prompt on the week's nights plus the last 4 weeks. It returns a one-line note and suggests whether to keep or change the actions.
+7. **No AI in the pick.** Topic, sticking point and options come from the questionnaire and the action table, by rules in `domain/` (section 3).
+8. **Weekly note (after launch):** every Sunday, the WEEKLY prompt on the week's nights plus the last 4 weeks. It returns a one-line note and suggests whether to keep or change the actions.
 
 **Prompt rules (written into every prompt):**
 - Speak to the user in plain, warm UK English. No therapy words: "validate", "boundaries", "attachment", "trauma", "toxic", "narcissist".
@@ -249,8 +252,8 @@ All AI runs on the server (Supabase Edge Functions). No API keys in the app.
 | translations | vent_id, meant, heard, need, partner_feeling, edited_text, sent_at, read_at |
 | topics | id, couple_id, name, vent_count, loop_unlocked_at |
 | loops | topic_id, steps (json), break_point, updated_at |
-| areas | id, couple_id, topic_id, issue_text (confirmed line, visible to its author only), source (fight/grow), state (active/watching/stopped), started_at, stopped_at, days_without_reset_at, free_switch_used |
-| picks | id, area_id, picked_by, picked_for, text, kind (do/dont), nightly_question, source_quote, origin (ai/library/own), safety_flag, picked_at, sent_at, revealed_at, accepted_at, swap_requested_at, is_temporary_self_pick, replaced_by |
+| areas | id, couple_id, topic_id, questionnaire_topic, sticking_point, source (fight/grow), state (active/watching/stopped), started_at, stopped_at, days_without_reset_at, free_switch_used |
+| picks | id, area_id, picked_by, picked_for, action_id (table row) or custom_text, amount (money actions), reason (sticking_point/same_topic/second_topic/scenario), origin (table/own), safety_flag, picked_at, sent_at, revealed_at, accepted_at, swap_requested_at, is_temporary_self_pick, replaced_by |
 | nights | area_id, date, checker_id, about_id, result (good/bad/missed), argued_today, argued_about_topic, note |
 | warnings | area_id, sent_at, signals (json) |
 

@@ -142,9 +142,9 @@ This is the riskiest part, so it comes before most of the UI.
 
 Order of events: `docs/journey.md`. Rules: spec sections 2–3.
 
-- Main with both doors, About (names), Vent, Translating, Translation (fight route); GrowPick (grow route: a 60-second recording, no categories); **Issue** ("Is this what it's really about?") on both.
-- **The pick (Agreement)** on both routes: the old Loveth question; options written by AGREE for the confirmed issue, each quoting the person's words; More options (the action library) + Write my own. The schema rejects any option whose quote isn't in the transcript. SAFETY and the vague-wording check on every option.
-- **Test set:** add 30 grow-route recordings across very different issues (income gap, in-laws, phones, intimacy worded neutrally, chores, plans) and sign off that every confirmed line and every option fits what was actually said.
+- Main with both doors, About (names), Vent, Translating, Translation, Issue (topic), Sticking (fight route); GrowPick (up to 3 topics), "Which matters most?", GrowSticking (grow route); the 6 scenario questions for "Not sure?".
+- **The pick (Agreement)** on both routes: the old Loveth question; Best fit from the sticking point, 2 Also fits, More options (the full action table), Write my own (vague-wording nudge + SAFETY).
+- **`domain/` rules with unit tests:** topic → sticking point → target → action mapping, the scenario vote count (Part G), Also-fits selection. Every sticking point in the 1D.3 table must map to an action that exists in the action table (a test fails if one doesn't).
 - Pledge (hold to commit), with fight wording or "next time this comes up".
 - "Keep it just for me" and "Change the wording" both work. The support screen appears on a safety flag.
 - **Done when:** a new install reaches a real translation and a locked-in pick on the fight route, and a locked-in pick on the grow route, with no sign-in, on iOS (Android is cut from the first release).

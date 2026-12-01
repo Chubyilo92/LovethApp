@@ -18,7 +18,7 @@ features/
     api/             This feature's server calls
     index.ts         The ONLY thing other code may import from this feature
 domain/              Pure TypeScript business rules. No React, no Supabase, no I/O.
-                     (disagreement grouping and free limit, loop threshold, counter reset, warning rule, stopped rule,
+                     (questionnaire → action mapping, disagreement grouping and free limit, loop threshold, counter reset, warning rule, stopped rule,
                       trial dates, invite link rules)
 shared/
   ui/                Design system: tokens, Text, Button, Card, Sheet, Skeleton
@@ -26,7 +26,7 @@ shared/
   api/               The Supabase client and generated database types
 supabase/
   migrations/        The ONLY way the database changes
-  functions/<name>/  One Edge Function = one job (transcribe, safety, translate, issue, topic, loop, agree, weekly_note, nightly_jobs)
+  functions/<name>/  One Edge Function = one job (transcribe, safety, translate, topic, loop, weekly_note, nightly_jobs)
   functions/_shared/ Prompt rules, JSON schemas, the Claude client
 ```
 

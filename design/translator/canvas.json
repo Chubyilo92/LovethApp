@@ -13,7 +13,7 @@
       "h": 844,
       "title": "6 \u00b7 The pick: if Mark changed one thing",
       "w": 390,
-      "x": 2820,
+      "x": 3290,
       "y": 0
     },
     "AreaHome.dc.html": {
@@ -34,7 +34,7 @@
       "h": 844,
       "title": "9 \u00b7 Gift on close \u2192 or Loveth Free",
       "w": 390,
-      "x": 4230,
+      "x": 4700,
       "y": 0
     },
     "Growth.dc.html": {
@@ -90,14 +90,14 @@
       "h": 844,
       "title": "8 \u00b7 Paywall: stop having the same fight",
       "w": 390,
-      "x": 3760,
+      "x": 4230,
       "y": 0
     },
     "Pledge.dc.html": {
       "h": 844,
       "title": "7 \u00b7 Hold to commit",
       "w": 390,
-      "x": 3290,
+      "x": 3760,
       "y": 0
     },
     "Send.dc.html": {
@@ -175,7 +175,7 @@
       "y": 1300,
       "w": 390,
       "h": 844,
-      "title": "3g \u00b7 Grow route: what would you like to be different?"
+      "title": "Grow 1 \u00b7 What do you want to get better at? (up to 3)"
     },
     "HomeFree.dc.html": {
       "w": 390,
@@ -196,21 +196,28 @@
       "y": 0,
       "w": 390,
       "h": 844,
-      "title": "5b \u00b7 Is this what it's really about?"
-    },
-    "GrowIssue.dc.html": {
-      "w": 390,
-      "h": 844,
-      "x": 3760,
-      "y": 1300,
-      "title": "Grow 2 \u00b7 Is this what it's really about? (income example)"
+      "title": "5b \u00b7 What was this fight really about? (topic)"
     },
     "GrowAgreement.dc.html": {
       "w": 390,
       "h": 844,
       "x": 4230,
       "y": 1300,
-      "title": "Grow 3 \u00b7 Her pick, built from her words"
+      "title": "Grow 3 \u00b7 Her pick, from the action table"
+    },
+    "Sticking.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "5c \u00b7 The real sticking point"
+    },
+    "GrowSticking.dc.html": {
+      "x": 3760,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Grow 2 \u00b7 Sticking point (money example)"
     }
   },
   "createdOnFiles": {
@@ -265,6 +272,7 @@
     "Translating.dc.html",
     "Translation.dc.html",
     "Issue.dc.html",
+    "Sticking.dc.html",
     "Agreement.dc.html",
     "Pledge.dc.html",
     "Paywall.dc.html",
@@ -277,7 +285,7 @@
     "PickWaiting.dc.html",
     "HomeFree.dc.html",
     "GrowPick.dc.html",
-    "GrowIssue.dc.html",
+    "GrowSticking.dc.html",
     "GrowAgreement.dc.html",
     "Checkin.dc.html",
     "AreaHome.dc.html",
