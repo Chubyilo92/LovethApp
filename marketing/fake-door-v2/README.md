@@ -49,14 +49,24 @@ Each ad has its own landing page, so you can count each one's results separately
 
 5. Submit the ads. Reddit's review can take up to a day.
 
+## The funnel (rebuilt as a quiz, the way the best subscription apps do it)
+
+Ad → `/a/` landing (headline matches the ad) → `/a/quiz` (8 questions: names, how often, topics, sticking point, what a fight costs, how heard you feel, the partner's and your own fighting habit) → `/a/plan` ("Sarah, here's what I heard", the pattern, the path, then the paywall) → `/a/thanks` (the tap on "Start my 14 days free").
+
+There are no reviews and no user numbers on the pages, because we have none.
+
 ## Reading the results (after 2–3 days, about £100 spent)
 
-For each ad:
-- **Spend** and **clicks** come from Reddit.
-- **Taps on "Start my 14 days free"** = visits to `/a/thanks.html` (or `/b/thanks.html`) in Cloudflare Web Analytics.
-- **Emails** come from Formspree. Each one is tagged `ad: a` or `ad: b`.
+In Cloudflare, go to Workers & Pages, then loveth, then Web Analytics. For each ad (`/a/…` or `/b/…`):
 
-Then work out **cost per tap** = spend ÷ taps.
+| Page | What it tells you |
+|---|---|
+| `/a/` | Landing visits |
+| `/a/quiz` | Started the quiz |
+| `/a/plan` | Finished the quiz and saw their result and the price |
+| `/a/thanks` | Tapped "Start my 14 days free" |
+
+**Cost per tap** = Reddit spend ÷ visits to `/a/thanks`.
 
 | Cost per tap | Decision |
 |---|---|
@@ -64,8 +74,7 @@ Then work out **cost per tap** = spend ÷ taps.
 | £15–30 | Change the offer or the ad, then test again |
 | Over £30 | Rethink before spending on the app |
 
-The £15 line comes from the assumptions in the journey doc: £49.99 a year, less Apple's 15%, and about 35% of trials paying. Replace these with real numbers as soon as you have them.
-
-Also worth noting:
-- **Clicks under 0.3% of impressions:** the ad isn't landing.
-- **Many clicks but few taps:** the landing page or the price is the problem.
+Where people drop off tells you what to fix:
+- **Landing to quiz:** the hook isn't working.
+- **Quiz to plan:** the quiz is too long.
+- **Plan to thanks:** the price or the offer is the problem.

@@ -66,7 +66,7 @@ def index(v):
 <div class="notif"><span class="app" style="background:var(--ink)"><span class="dots" style="transform:scale(.6)"><i style="left:0;background:var(--coral)"></i><i style="left:12px;background:var(--lilac);mix-blend-mode:screen"></i></span></span><span><b>Loveth</b><br>Congratulations 🎉 You and Mark have stopped having the same fight.</span></div>
 <div class="notif"><span class="app" style="background:linear-gradient(#65F47E,#0FC035)"></span><span><b>Mark</b><br>Dishes done. Film tonight? x</span></div>
 </div>
-<div style="margin-top:22px"><a class="btn" href="thanks.html">Start my 14 days free</a><p class="small">£0 today · then £49.99 a year · one plan covers you both</p></div>
+<div style="margin-top:22px"><a class="btn" href="quiz.html">Take the 2-minute quiz</a><p class="small">See your fight pattern and your path. 14 days free if you want to try it.</p></div>
 
 <section>
 <h2>Every fight costs more than the fight</h2>
@@ -84,16 +84,7 @@ def index(v):
 </section>
 
 <section>
-<div class="card" style="border:2px solid var(--ink)">
-<h2>Stop losing your nights to the same fight</h2>
-<p style="margin:8px 0 0;color:var(--muted)">We want you to try it free before you commit.</p>
-<div style="margin-top:16px">
-<div class="tl"><div class="rail"><span class="dot" style="background:var(--coral)"></span><span class="bar"></span></div><div style="padding-bottom:12px"><b>Today</b><br><span style="color:var(--soft);font-size:14px">Everything unlocked. Nothing to pay.</span></div></div>
-<div class="tl"><div class="rail"><span class="dot" style="background:var(--lilac)"></span><span class="bar"></span></div><div style="padding-bottom:12px"><b>Day 12</b><br><span style="color:var(--soft);font-size:14px">We remind you, and show you how heard you feel now.</span></div></div>
-<div class="tl"><div class="rail"><span class="dot" style="background:var(--ink)"></span></div><div><b>Day 14</b><br><span style="color:var(--soft);font-size:14px">£49.99 a year starts. Cancel before and pay nothing.</span></div></div>
-</div>
-<div style="margin-top:18px"><a class="btn" href="thanks.html">Start my 14 days free</a><p class="small">One plan covers you both.</p></div>
-</div>
+<div class="card" style="text-align:center"><h2>What's your pattern?</h2><p style="color:var(--muted);margin:8px 0 16px">8 quick questions. You'll see exactly what you two get stuck in, and your path out.</p><a class="btn" href="quiz.html">Take the 2-minute quiz</a></div>
 </section>
 
 <section class="faq">
@@ -137,8 +128,11 @@ PRIV=HEAD.format(title='Privacy · Loveth')+'''<h1 style="font-size:36px">Privac
 <p><b>Your rights:</b> email chubyilo92@gmail.com and we'll delete your details.</p>
 '''+FOOT
 
+QUIZ=open('quiz_tpl.html').read(); PLAN=open('plan_tpl.html').read()
+def quiz(v): return HEAD.format(title='Quiz · Loveth')+QUIZ+FOOT
+def plan(v): return HEAD.format(title='Your pattern · Loveth')+PLAN+FOOT
 for v in 'ab':
-    for name,fn in (('index.html',index),('thanks.html',thanks),('done.html',done)):
+    for name,fn in (('index.html',index),('quiz.html',quiz),('plan.html',plan),('thanks.html',thanks),('done.html',done)):
         open(f'site/{v}/{name}','w').write(fn(v))
 open('site/privacy.html','w').write(PRIV)
 open('site/index.html','w').write('<!doctype html><meta http-equiv="refresh" content="0; url=/b/">')
