@@ -104,5 +104,7 @@ for v in 'ab':
     for name,fn in (('index.html',quiz),('quiz.html',old),('plan.html',plan),('pay.html',pay),('thanks.html',thanks),('done.html',done)):
         open(f'site/{v}/{name}','w').write(fn(v))
 open('site/privacy.html','w').write(PRIV)
+import shutil
+for f in ('img-listen.webp','img-pick.webp'): shutil.copy('img/'+f,'site/'+f)
 open('site/index.html','w').write('<!doctype html><meta http-equiv="refresh" content="0; url=/b/">')
 print('built')
