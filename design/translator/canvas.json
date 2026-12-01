@@ -39,14 +39,14 @@
     },
     "Growth.dc.html": {
       "h": 844,
-      "title": "13 \u00b7 Day 12: your fight loop is ready",
+      "title": "13 \u00b7 Day 12: your fight loop is ready \u2192 see the loop \u2192 pick",
       "w": 390,
       "x": 1880,
       "y": 2600
     },
     "Home.dc.html": {
       "h": 844,
-      "title": "12 \u00b7 Home",
+      "title": "12 \u00b7 Home (trial: everything unlocked)",
       "w": 390,
       "x": 1410,
       "y": 2600
@@ -67,7 +67,7 @@
     },
     "Loop.dc.html": {
       "h": 844,
-      "title": "11 \u00b7 Pro: your loop (after the Day 12 pick)",
+      "title": "11 \u00b7 Your fight loop (seen before picking)",
       "w": 390,
       "x": 940,
       "y": 2600
@@ -169,6 +169,13 @@
       "w": 390,
       "h": 844,
       "title": "14d \u00b7 Both picked: your one thing each"
+    },
+    "GrowPick.dc.html": {
+      "x": 2350,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "13b \u00b7 Grow together (any time in the trial, or Day 12 with no fight loop)"
     }
   },
   "createdOnFiles": {
@@ -245,7 +252,8 @@
     "TopicStress.dc.html",
     "PickWaiting.dc.html",
     "PartnerPick.dc.html",
-    "PickReveal.dc.html"
+    "PickReveal.dc.html",
+    "GrowPick.dc.html"
   ],
   "pages": [],
   "title": "Loveth MVP \u2013 Post-fight translator"

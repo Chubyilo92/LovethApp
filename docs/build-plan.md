@@ -69,7 +69,7 @@ This assumes 3–5 working sessions a week.
 | 2–3 | The AI translation working on real vents (Phase 2), then onboarding through translation on your phone (Phase 3) |
 | 4 | Paywall, trial, Free tier and sign-in in sandbox (Phase 4) |
 | 5–6 | The partner link end to end (Phase 5), Home and loops (Phase 6) |
-| 7–8 | Pro: agreement, nightly check, warnings, Stopped (Phase 7) |
+| 7–8 | Pro: picks, nightly check, warnings, Stopped (Phase 7) |
 | 9 | Notifications, privacy and safety polish (Phase 8) |
 | 10–12 | Beta with 5–10 couples, App Store review, launch (Phase 9) |
 
@@ -171,9 +171,9 @@ This is the riskiest part, so it comes before most of the UI.
 
 ## Phase 7: Pro, the area of growth (screens 13–18)
 
-- **Day 12 "Your fight loop is ready"** (no area choice: the area is the fight loop), with a fallback to the start-doing list when no loop exists yet.
+- **Three ways in:** Grow together (any time in the trial, no fight needed), Day 12 with a loop (loop map first), Day 12 without a loop (straight to Grow together).
 - **The old Loveth pick:** "If [Partner] changed one thing, what would help most?", using Do/Don't daily actions from the old daily action table, ranked by vent signal, blind for both, revealed together, "I'll do it", one swap each.
-- **AreaHome:** the counter and its reset rules; progress to 42 days.
+- **AreaHome:** the counter counts only nights both checked in (a missed night pauses it); progress to 42 counted nights.
 - **Nightly check:** the old Loveth nightly check (21:30, open until 04:00, Yes/No about the partner, "We argued today", note, "Lock in night N"), with an actionable push. Sunday AI weekly note.
 - **Early warning:** a Supabase cron job applies the 2-signals-in-7-days rule, max one a week.
 - **Stopped:** 42 days + each action kept on at least 80% of nights → both get Congratulations, the area moves to Watching, and the next area is offered.

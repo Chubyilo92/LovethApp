@@ -28,6 +28,12 @@ One job: **stop couples having the same fight.**
 - **The lock screen never shows the topic.** Pushes say "Your fight loop…" and the topic only appears inside the app.
 - **Every screen that shows a topic is checked** against the stress-test board (`design/translator/TopicStress.dc.html`): "the house", "his ex" and "coming home late at night" must all fit without breaking the layout.
 
+## 1c. Wording rules (liability)
+
+- **Say:** Loveth is a self-help tool for everyday relationship habits. "Grow together", "work on the small things before they become big ones".
+- **Never say or imply** that Loveth is therapy, replaces therapy or counselling, keeps couples out of therapy, treats anything, or guarantees results. No "clinically", no "therapist-approved" without real evidence.
+- **Where it shows:** on the Grow together screen (one line), in the landing-page FAQ, in the App Store description and in the Terms: "Loveth is a self-help tool, not therapy or professional advice." Safety links stay as in section 6.
+
 ## 2. Screens (design file → what it does)
 
 | # | File | Screen | Key rules |
@@ -44,7 +50,8 @@ One job: **stop couples having the same fight.**
 | 9 | Send | Share sheet pre-filled into Messages or WhatsApp | Text = the approved translation, a short line, and the partner link. |
 | 10 | PartnerWeb | Partner's web page | Shows the translation. "Say your side · 60 seconds" (web recorder, same pipeline) or "Just reply 'I hear you'". "Get the app" for full access. |
 | 12 | Home (trial) | Vent button, partner status, "Spotted so far" topic counts, locked "one thing each" card, trial days left | |
-| 13 | Growth | Day 12: your fight loop is ready | Shows the biggest fight loop (no area choice) and You keep / You get. Leads to the pick. |
+| 13 | Growth | Day 12: your fight loop is ready | Biggest loop and You keep / You get → "See why it keeps happening" (11) → pick. "Work on something else instead" → 13b. |
+| 13b | GrowPick | Grow together | Any time in the trial, and on Day 12 when there's no loop. Choose an area, then the pick. |
 | 11 | Loop | The loop map | Pro. The steps of the loop, colour-coded by person, plus where it breaks. |
 | 14, 14b–d | Agreement, PickWaiting, PartnerPick, PickReveal | Pick one thing for your partner (blind), wait, partner picks, reveal | Pro. Each partner picks one daily thing **for the other**, at the same time, without seeing the other's pick (the old Loveth pick, kept so it feels equal: everyone has something). AI suggests 3 options per person from both vents, or "Write my own". Each person sees their own one thing only once both have picked. |
 | 15 | AreaHome | Pro home | Days-without counter, progress to "stopped", both actions, the last 7 nights, loop status, vent button. |
@@ -71,36 +78,48 @@ One job: **stop couples having the same fight.**
 - **No pick by Day 14:** the top loop is chosen automatically. They can change it any time.
 - Pro starts on Day 14 when the store converts the trial.
 
-**One thing each, picked by each other (blind): the old Loveth pick.** Screens 13, 14, 14b, 14c and 14d.
+**Choosing what to work on: three ways in, one pick.** Screens 12, 13, 13b, 11, 14, 14b, 14c and 14d.
 
-There's no separate "area" choice. The area is simply the fight loop the picks belong to.
+*The trial unlocks everything.* During the 14-day trial nothing is shown as locked. "Unlocks with Pro" only appears for Loveth Free users.
 
-1. **Day 12 (screen 13).** "Your fight loop is ready." It shows the biggest fight loop ("The fight about the house · 3 of your 5 fights") and the You keep / You get panel. Button: "Pick one thing for Mark".
-2. **The pick (screen 14), exactly like the old 1G.1.** One question: **"If Mark changed one thing, what would help most?"**
-   - The top suggestion carries a **Strongest signal** badge and a reason line ("Came up in 3 of your 5 fights").
-   - Two more follow under **Also fits**, then **More options** (the full list) and **Write my own**.
-   - Every option is a fixed **Do or Don't daily action** from the old spec's daily action table (`docs/build-spec.md`, "The daily action: one fixed do or don't"), shown with a DO or DON'T tag. That table also supplies the nightly question for each action.
-   - Suggestions are ranked by how often the behaviour shows up in the vents, the way the old questionnaire votes ranked them.
-   - "Write my own" keeps the old vague-wording nudge.
-3. **He answers the same question about her** ("If Sarah changed one thing…", screen 14c, on his phone or from the web link). His suggestions come from **his own** vents. Neither sees the other's pick until both are in. Whoever finishes first sees screen 14b ("Your pick for Mark is locked in", with Nudge).
-4. **The reveal (screen 14d), on both phones at once:** "Mark picked for you" above "You picked for Mark".
-   - Each person taps "I'll do it".
-   - Each can ask once for a different pick. The second pick is final.
-5. **That night the nightly check starts.** Each person answers the other's table question, for example "Did Mark leave mess for you today?". For a Don't, No is the good day; for a Do, Yes is the good day.
+*The three ways in:*
+1. **Grow together, any time in the trial (13b).** This is from Home: "Pick one thing each to work on together. No fight needed." It's for couples with no fights recorded, or who simply want to grow.
+   - It asks "What do you two want to get better at?" and shows their vented topics first, then a fixed list: How we talk, Time together, Phones, Money, Family, Affection, The house, Plans and lateness.
+   - The area chosen filters the suggestions on the pick screen.
+2. **Day 12 with a fight loop (13).** "Your fight loop is ready" shows the biggest loop. The main button is "See why it keeps happening", which opens the loop map (11). The map's button, "Pick one thing each", leads to the pick. "Work on something else instead" goes to 13b.
+3. **Day 12 with no fight loop yet:** the Day 12 push and screen open 13b instead, saying "No fight loop yet. What do you two want to get better at?"
 
-**The same action, every day.** It changes only at Stopped, or by request once every 14 days, using the same blind pick.
+*The pick: the old Loveth 1G.1, unchanged in spirit.*
+- **The question:** "If [Partner] changed one thing, what would help most?"
+- **The options:**
+  - the top suggestion with a **Best fit** badge and a true reason line ("Breaks your fight loop at step 1", or "Fits: How we talk" on the Grow together route);
+  - two more under **Also fits**;
+  - then **More options** (the full list) and **Write my own**, with the old vague-wording nudge.
+- **Every option is a fixed Do or Don't daily action** from the old daily action table (`docs/build-spec.md`), tagged DO or DON'T. Its nightly question comes from that table.
+- **Where suggestions come from:** each person's suggestions come from **their own steps in the fight loop**, or from the chosen area on the Grow together route, so they never depend on that person having vented.
+- **Off-loop picks** (More options or Write my own) are allowed. The area being worked on then follows the picks: the counter tracks "days without [the pick's topic] fight".
 
-**Partner slow or not joined:**
-- A nudge after 24 hours.
-- After 48 hours, she can pick a temporary one for herself ("until Mark picks"), which she checks herself.
+*Asking the partner:*
+- After she locks in, screen 14b's main button is **"Send Mark his question"**, which opens the share sheet with a dedicated link. Her pick screen speaks in the future tense ("Next, Mark answers the same question about you").
+- **Mark can answer from the link** (14c works as a web page), and can do his nightly check from the web too. No app is needed.
+- **Reminders:** a nudge after 24 hours.
+- **After 48 hours:** she may set a temporary one thing for herself ("until Mark picks"), which she checks herself. It's replaced automatically when he picks.
+
+*The reveal (14d):*
+- Both picks appear at the same moment, with the line "This is how each of you sees the fight, not who you are."
+- Each person taps "I'll do it", or asks once for a different pick. The second pick is final. **A swap resets nothing.**
+- **Deadline:** each person must respond within 48 hours. If they don't, their pick counts as accepted.
+- **Start:** the nightly check starts that night.
+
+*Changing it later:* once every 14 days, by request, using the same blind pick. It also comes up at Stopped.
 
 **Nightly check (the old Loveth check, kept because it builds a daily habit).**
 - **When:** opens at their chosen time (default 21:30) and stays open until 04:00, with a push: "How did Mark do today? 10 seconds."
-- **Question:** each person answers about the other's action. The buttons say "missed", not "not tapped", and the blame is deliberate.
+- **Question:** each person answers about the other's action, using the table's question. Under every Don't question: "Didn't come up today? That's a good day." The buttons say "missed", not "not tapped", and the blame is deliberate.
 - **Reveal:** each person sees the other's verdict on them the next morning, or once both have locked in.
 - **Sunday:** no questions. A push with the AI's one-line weekly note ("6 of 7 nights each. The loop hasn't started once.").
 
-**Days-without counter.** It resets when:
+**Days-without counter.** It only counts nights on which **both** people checked in. A night with a missed check pauses the counter; it never adds a day. No data never looks like progress. It resets when:
 - a vent is tagged with this area's topic, or
 - either person ticks "We argued today" and the argument was about this topic (one tap: "Was it about [short topic]?").
 
@@ -109,7 +128,7 @@ There's no separate "area" choice. The area is simply the fight loop the picks b
 - **Rule:** fire when 2 or more signals land within 7 days. At most one warning a week, sent to both.
 
 **Stopped.**
-- **Rule:** 42 days on the counter, and each person's action kept (Yes) on at least 80% of those nights.
+- **Rule:** 42 counted nights (both checked in) since the last reset, and each person's action kept on at least 80% of them.
 - **What happens:** both get the Congratulations screen and push, the area moves to "Watching" (counter still visible), and the next area is offered.
 
 ## 4. Notifications
