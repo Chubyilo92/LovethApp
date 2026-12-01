@@ -190,6 +190,27 @@
       "w": 2160,
       "h": 740,
       "title": "The journey on one page"
+    },
+    "MoneyPick.dc.html": {
+      "x": 3290,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Money example 1 \u00b7 Sarah taps Money \u2192 her pick for Mark"
+    },
+    "MoneyWeb.dc.html": {
+      "x": 3760,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Money example 2 \u00b7 Mark's link (grow version)"
+    },
+    "MoneyCheckin.dc.html": {
+      "x": 4230,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Money example 3 \u00b7 Nightly check for money"
     }
   },
   "createdOnFiles": {
@@ -255,6 +276,9 @@
     "PickReveal.dc.html",
     "PickWaiting.dc.html",
     "HomeFree.dc.html",
+    "MoneyPick.dc.html",
+    "MoneyWeb.dc.html",
+    "MoneyCheckin.dc.html",
     "Checkin.dc.html",
     "AreaHome.dc.html",
     "Loop.dc.html",
