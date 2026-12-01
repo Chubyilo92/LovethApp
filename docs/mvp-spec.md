@@ -8,7 +8,7 @@
 
 One job: **stop couples having the same fight.** The model in one line: **Getting through a disagreement is free, twice a month. Not having it again is Loveth Pro.** The order of events is in `docs/journey.md`, which wins if this file disagrees.
 
-1. **Two front doors.** "Help me with a fight" (vent → translation) or "We want to grow together" (pick what you want to get better at, no fight needed).
+1. **Two front doors.** "Help me with a fight" (vent → translation) or "We want to grow together" (pick what you want to work on together, no fight needed).
 2. **The translator (free).** One partner vents for up to 60 seconds, privately. The AI shows what they actually meant and what the other person probably heard. It can be sent as an ordinary text; the partner reads and replies on the web, with no app.
 3. **The questionnaire, then the pick (before the price).** Topic → sticking point → a daily action from the table. Then: "If [Partner] changed one thing, what would help most?" Each partner picks one daily Do or Don't action **for the other**, blind. Both are revealed together, so it feels equal.
 4. **The paywall comes after the pick.** Starting the trial sends the partner one text: the translation (fight route) plus "pick one for me and we'll see both at the same time".
@@ -75,7 +75,7 @@ Every screen, ad and store listing starts from the why (Start With Why: why → 
 | 5 | Translation | What you said → What you meant → What Mark probably heard | **Free.** "Nothing has been sent." Main button "Next: stop having this fight" → pick. "Change the wording". "Keep it just for me" → Home on Free (counts as 1 of 2). |
 | 5b | Issue | What was this fight really about? | One of the 8 topics. Nothing pre-selected. "Not sure? Answer 6 quick questions". |
 | 5c | Sticking | What's the real sticking point? | The 1D.3 answers for that topic + Something else. "Mark never sees these answers." |
-| 6 | GrowPick | What do you want to get better at? (grow route) | The 8 topics, pick up to 3; then "Which one matters most?" if 2–3. "Not sure?" link. Self-help line (1c). |
+| 6 | GrowPick | What would you like to work on together? (grow route) | The 8 topics, pick up to 3; then "Which one matters most?" if 2–3. "Not sure?" link. Self-help line (1c). |
 | 6b, 6c | GrowSticking, GrowAgreement | Worked example: money → who earns more | Sticking point, then the pick from the action table. |
 | 7 | Agreement | The pick: "If Mark changed one thing, what would help most?" | Best fit + 2 Also fits + More options + Write my own. "Lock in my pick". "Nothing is sent to Mark yet." |
 | 8 | Pledge | Hold to commit | 1.5s hold with haptic ramp. Wording uses the fight ("next time the fight about the house starts") or, on the grow route, "next time this comes up". |
@@ -112,13 +112,13 @@ Every screen, ad and store listing starts from the why (Start With Why: why → 
 
 1. **Topic.**
    - Fight route: "What was this fight really about?" One of the 8 topics, after the translation. Nothing is pre-selected.
-   - Grow route: "What do you want to get better at? Pick up to 3." Then "Which one matters most?" (1D.2) if they picked more than one.
-   - The 8 topics: Chores and fairness · Not feeling listened to · How things are said · Money · Phones and attention · Family and friends · Feeling less close · Little things that turn big.
+   - Grow route: "What would you like to work on together? Pick up to 3." Then "Which one matters most?" (1D.2) if they picked more than one.
+   - The 8 topics: Chores and fairness · Feeling listened to · How we talk to each other · Money · Phones and attention · Family and friends · Feeling close · Little everyday things (renamed from the old 1D.1 labels so they read right on both routes).
 2. **Sticking point.** "What's the real sticking point?" The 4–7 answers for that topic from the 1D.3 table (Money: spending without talking first · keeping money things from me · we want different things for our money · who earns more comes up in arguments), plus **Something else** (→ Write my own, with the vague-wording nudge).
 3. **Not sure?** On both topic screens: "Not sure? Answer 6 quick questions" (the 1D.10–1D.15 scenario questions). Their votes pick the target, as in Part G.
 4. **The pick.** "If [Partner] changed one thing, what would help most?"
    - **Best fit:** the daily action for the target their sticking point maps to. Reason line: "Your sticking point: [their answer]".
-   - **Also fits (2):** other actions from the same topic, or from their other picked topics ("Also about money", "From your second pick: feeling less close").
+   - **Also fits (2):** other actions from the same topic, or from their other picked topics ("Also about money", "From your second pick: feeling close").
    - **More options:** the full action table. **Write my own:** vague-wording nudge + SAFETY.
    - Every action comes from the daily action table with its own nightly yes/no question. Actions with an amount (money) ask for it when picked.
 5. **The partner does the same questionnaire about her**, on the web from his link, before he picks. His answers stay private.

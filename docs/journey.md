@@ -28,7 +28,7 @@ Ad → App Store → open Loveth (no sign-in)
 2  NAMES       Your name, partner's name (both routes)  │
 │              │                                       │
 │  FIGHT ROUTE                               GROW ROUTE
-3  "Tell me about the last one" 60s          3g "What do you want to get better at?"
+3  "Tell me about the last one" 60s          3g "What would you like to work on together?"
 4  Translating                                  the 8 topics, up to 3 → "Which matters most?"
 5  What you meant / what he heard               │
 5b "What was this fight really about?"           │
