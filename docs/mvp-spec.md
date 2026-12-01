@@ -1,18 +1,18 @@
 # Loveth MVP: the post-fight translator
 
-**Status:** source of truth for the first build (30 Nov 2026).
+**Status:** detailed rules for the first build (1 Dec 2026). The order of events lives in `docs/journey.md`.
 **Design:** `design/translator/` (one file per screen) and `screenshots/translator/`. The live canvas is "Loveth MVP – Post-fight translator" in Claude.
 **Replaces:** in `docs/build-spec.md`, the old Resolve (A-R1 to A-R6), the solo route (SO-*), the daily action and nightly check, the 36–42 question onboarding and the old paywall. From the old spec, keep the **Build standard** (stack, tokens, motion, haptics, accessibility, definition of done) and the **invite link rules**.
 
 ## 1. What Loveth does
 
-One job: **stop couples having the same fight.**
+One job: **stop couples having the same fight.** The model in one line: **Getting through a fight is free. Not having it again is Loveth Pro.** The order of events is in `docs/journey.md`, which wins if this file disagrees.
 
-1. After any fight (or thinking back to the last one), one partner vents for up to 60 seconds, privately.
-2. The AI turns the vent into what they actually meant, plus what the other person probably heard.
-3. They can send the translation to their partner as an ordinary text. The link opens a web page where the partner reads it and can vent back. No app is needed. This is also the partner invite.
-4. Every vent is tagged by topic. When the same topic comes up 3 times, Loveth names the **loop**.
-5. **Pro** is one **area of growth**: the loop, one daily thing each that both agree, a 10-second nightly check where each person says whether the other kept to it, an early warning, and a days-without-it counter. It runs until the fight has stopped.
+1. **Two front doors.** "Help me with a fight" (vent → translation) or "We want to grow together" (choose an area, no fight needed).
+2. **The translator (free).** One partner vents for up to 60 seconds, privately. The AI shows what they actually meant and what the other person probably heard. It can be sent as an ordinary text; the partner reads and replies on the web, with no app.
+3. **The pick (before the price).** "If [Partner] changed one thing, what would help most?" Each partner picks one daily Do or Don't action **for the other**, blind. Both are revealed together, so it feels equal.
+4. **The paywall comes after the pick.** Starting the trial sends the partner one text: the translation (fight route) plus "pick one for me and we'll see both at the same time".
+5. **Pro** keeps it going: a 10-second nightly check where each rates the other, a counter of days without the fight, the fight loop once 3 vents share a topic, an early warning, and "you've stopped the same fight" after 42 counted nights.
 
 ## 1b. Naming fights (works for any topic)
 
@@ -38,108 +38,99 @@ One job: **stop couples having the same fight.**
 
 | # | File | Screen | Key rules |
 |---|---|---|---|
-| 1 | Main | Think of your last fight | Works on any day, not just after a fight. "Your partner sent you a link? Open it" goes to the partner flow. |
-| 2 | About | Names + "When was your last fight?" | Today / This week / This month / Lost count. Saved; changes the vent prompt wording only. |
-| 3 | Vent | 60-second vent | Voice by default, with a "Type instead" option. Hard stop at 60s. Prompt chips. "Only you hear this." |
-| 4 | Translating | Progress screen | Real progress from the pipeline steps (section 5), not a fake timer. Voice deleted after transcription. |
-| 5 | Translation | What you said → What you meant → What Mark probably heard | **Free, before any paywall.** Options: Send to Mark (goes to the paywall), Change the wording, Keep it just for me. |
-| 6 | Pledge | Hold to commit | Press and hold for 1.5s with a haptic ramp. Shown once. |
-| 7 | Paywall | Translate every fight free for 14 days | Pro yearly £49.99 with a 14-day free trial, pre-selected. "More plans" reveals monthly £9.99 with no trial. Timeline: Today, Day 12, Day 14. |
-| 8 | Gift | One-time offer on closing the paywall | Shown once per user. £29.99 a year, still 14 days free. "No thanks, continue free" puts them on Loveth Free and lets them send this translation (it counts as 1 of 2). |
-| — | (account) | Sign in with Apple or Google | Straight after purchase (old spec 6.1b). |
-| 9 | Send | Share sheet pre-filled into Messages or WhatsApp | Text = the approved translation, a short line, and the partner link. |
-| 10 | PartnerWeb | Partner's web page | Shows the translation. "Say your side · 60 seconds" (web recorder, same pipeline) or "Just reply 'I hear you'". "Get the app" for full access. |
-| 12 | Home (trial) | Vent button, partner status, "Spotted so far" topic counts, locked "one thing each" card, trial days left | |
-| 13 | Growth | Day 12: your fight loop is ready | Biggest loop and You keep / You get → "See why it keeps happening" (11) → pick. "Work on something else instead" → 13b. |
-| 13b | GrowPick | Grow together | Any time in the trial, and on Day 12 when there's no loop. Choose an area, then the pick. |
-| 11 | Loop | The loop map | Pro. The steps of the loop, colour-coded by person, plus where it breaks. |
-| 14, 14b–d | Agreement, PickWaiting, PartnerPick, PickReveal | Pick one thing for your partner (blind), wait, partner picks, reveal | Pro. Each partner picks one daily thing **for the other**, at the same time, without seeing the other's pick (the old Loveth pick, kept so it feels equal: everyone has something). AI suggests 3 options per person from both vents, or "Write my own". Each person sees their own one thing only once both have picked. |
-| 15 | AreaHome | Pro home | Days-without counter, progress to "stopped", both actions, the last 7 nights, loop status, vent button. |
-| 16 | Checkin | Tonight's check (old nightly check style) | Pro. 21:30 by default, open until 04:00. "You asked Mark: '…'. Did Mark keep to it today?" Yes, Mark did (good day) / No, Mark didn't (bad day). "We argued today" box. Optional note. "Lock in night N". Each person checks the other. 10 seconds. |
-| 17 | Warning | The loop might be starting | Pro. Sent to both. At most one a week. |
-| 18 | Stopped | Congratulations, you've stopped the same fight | Pro. Sent to both. Leads to the next area of growth, which is the renewal engine. |
+| 1 | Main | Stop having the same fight | Two buttons: "Help me with a fight", "We want to grow together". "Your partner sent you a link? Open it" joins the partner flow. |
+| 2 | About | First, your names | Names only. |
+| 3 | Vent | 60-second vent (fight route) | Voice by default, "Type instead". Hard stop at 60s. "Only you hear this." |
+| 4 | Translating | Progress | Real pipeline steps (section 5). Audio deleted after transcription. |
+| 5 | Translation | What you said → What you meant → What Mark probably heard | **Free.** "Nothing has been sent." Main button "Next: stop having this fight" → pick. "Change the wording". "Keep it just for me" → Home on Free (counts as 1 of 2). |
+| 6 | GrowPick | What do you two want to get better at? (grow route) | 8 areas. Self-help wording line (1c). |
+| 7 | Agreement | The pick: "If Mark changed one thing, what would help most?" | Best fit + 2 Also fits + More options + Write my own. "Lock in my pick". "Nothing is sent to Mark yet." |
+| 8 | Pledge | Hold to commit | 1.5s hold with haptic ramp. Wording uses the fight ("next time the fight about the house starts") or, on the grow route, the area ("next time [area] comes up"). |
+| 9 | Paywall | Stop having the same fight | "Getting through a fight is free. Not having it again is Loveth Pro." Pro yearly £49.99 a year (billed amount most prominent), 14 days free, pre-selected; "More plans" = monthly £9.99, no trial. Timeline Today / Day 12 / Day 14. Button "Start my 14 days free". **Never sells translation as the paid feature.** |
+| 10 | Gift | One-time offer on closing the paywall | Once per user. £29.99 a year, still 14 days free. "No thanks, use Loveth Free" → HomeFree. |
+| — | (account) | Sign in with Apple or Google | Straight after the trial starts. |
+| 11 | Send | One text to Mark | **Trial:** her translation (if fight route) + "I also picked one thing I'd love you to work on. Pick one for me and we'll see both at the same time" + link. **Free:** the translation and link only; the pick is never mentioned. |
+| 12 | Home | Home in the trial | "Your pick for Mark is in. Waiting for his." Vent button. Topic count. "Free trial: n days left · everything is unlocked". |
+| 13 | PartnerWeb | Mark's web page | Her words, "Sarah picked one thing for you to work on", "Pick one for Sarah", "Say your side · 60s", "Reply 'I hear you'". On Free only the words and replies show. |
+| 14 | PartnerPick | Mark picks for Sarah, on the web | Same question and options. No app needed. |
+| 15 | PickReveal | Your one thing each | Both at once. "I'll do it" or ask once for a different pick (final, resets nothing). Explains the nightly check and that Mark needs the app for his. |
+| 16 | PickWaiting | Sent to Mark | Status of both picks, "Nudge Mark". |
+| 17 | HomeFree | Home on Loveth Free | "Your words for Mark are ready · Free" (if not yet sent). Saved pick card → paywall. "1 of 2 free translations left this month". |
+| 18 | Checkin | Tonight's check | Pro. Only for one things their owner has accepted. 21:30 default, open until 04:00. "You asked Mark: '…'. Did Mark … today?" Good-day / bad-day buttons, neither pre-selected. "We argued today". Optional note. "Lock in night N". |
+| 19 | AreaHome | Pro home | Counter, both one things with the last 7 nights, loop status, vent button. |
+| 20 | Loop | Found your fight loop | Pro. 3 vents on one topic. Steps, where it breaks. "Switch our one things to break it" (one free switch in the first 14 days) or "Keep our current one things". |
+| 21 | Growth | Day 12 results | Nights kept each, days without the fight, fights translated. Honest reminder: "Your trial ends in 2 days… Cancel before then in Settings and you pay nothing." **Nothing new is asked.** |
+| 22 | Warning | Your fight loop might be starting | Pro. Both. At most one a week. |
+| 23 | Stopped | Congratulations | Pro. Both. Leads to "Pick your next one thing each". |
+| — | Journey | The whole journey on one board | Mirrors `docs/journey.md`. |
 
 ## 3. Rules that hold everything together
 
-**Accounts.** No sign-in before payment. Anonymous account on first open (Supabase anonymous auth). Upgraded in place with Apple or Google sign-in after purchase.
+**Accounts.** No sign-in before payment. Anonymous account on first open (Supabase anonymous auth), upgraded in place with Apple or Google after the trial starts.
 
-**One plan per couple.** The payer's subscription unlocks Pro for both. The partner never sees a paywall.
+**One plan per couple.** The payer's subscription unlocks Pro for both. The partner never sees a paywall. If the partner already started his own trial, the app tells him he's covered and shows how to cancel it in Settings (the app can't cancel it for him).
 
-**Partner link (keep the old invite rules).**
+**Partner link (old invite rules).**
 - One link per couple, valid for 30 days, one partner per link. You can't open your own link.
-- The link opens the app if it's installed. If not, it opens the web page; installing from the web page carries the link through (deferred deep link) and joins the couple on first open.
-- The partner can read the translation and vent back on the web without installing. Pro features need the app.
+- Opens the app if installed; otherwise the web page. Installing from the web carries the link through (deferred deep link) and joins the couple on first open.
+- On the web the partner can read, reply, vent back and **pick**. The nightly check needs the app, because the web can't send reliable nightly reminders.
 
-**Loops.** A topic becomes a loop when it has **3 vents** (from either person). Home shows the count before that: "One more vent about this and I can show you the loop behind it."
+**The pick (old Loveth 1G.1).**
+- **Question:** "If [Partner] changed one thing, what would help most?"
+- **Options:** Best fit with a true reason line, 2 Also fits, More options (the full list), Write my own (with the old vague-wording nudge).
+- **Every option** is a fixed Do or Don't daily action from the daily action table (`docs/build-spec.md`); its nightly question comes from the table.
+- **Where suggestions come from:** the picker's own vent, or the chosen area on the grow route, or the fight's topic. **The reason line only cites a source that exists:** "From your vent: …" only if that person vented; otherwise "Common in fights about [short topic]" or "Fits: [area]".
+- **Write my own** runs through the SAFETY check. Picks about seeing friends or family, checking a phone, controlling money or tracking location are blocked, and the support screen is offered.
+- **Blind:** neither sees the other's pick until both have picked.
 
-**Area of growth.**
-- **Day 12 of the trial:** push notification plus the Growth screen. The options are the loops found, each with its count ("3 of your 5 fights").
-- **Fewer than 3 vents on any topic:** show the topics they have vented about, plus a short standard list: chores and mess, money, time together and phones, family, feeling heard.
-- **No pick by Day 14:** the top loop is chosen automatically. They can change it any time.
-- Pro starts on Day 14 when the store converts the trial.
+**Asking the partner.**
+- Only after the trial starts. On Free the pick is saved, never sent.
+- Nudge after 24 hours. After 48 hours she may set a temporary one thing for herself ("until Mark picks"), replaced automatically when he picks.
 
-**Choosing what to work on: three ways in, one pick.** Screens 12, 13, 13b, 11, 14, 14b, 14c and 14d.
+**The reveal.** Both at once: "This is how each of you sees the fight, not who you are." Each taps "I'll do it" or asks once for a different pick. **There is no auto-accept.** A web-only partner sees the reveal on the same link; the payer can resend it with "Nudge Mark". Until he taps "I'll do it", only the payer's own one thing (the one he picked for her, once she accepts) is checked, by her.
 
-*The trial unlocks everything.* During the 14-day trial nothing is shown as locked. "Unlocks with Pro" only appears for Loveth Free users.
+**Nightly check.**
+- **Nobody is rated on something they haven't accepted.** A one thing is checked from the first check after its owner taps "I'll do it". Before that, only a temporary self-pick can be checked, by its owner.
+- **Either partner can pause the check privately** (You → Pause nightly check). The other sees only "Checks paused", never why. The counter pauses too.
+- 21:30 by default, open until 04:00. Push: "How did [Partner] do today? 10 seconds."
+- Each person answers about the other. Until the partner installs the app, the payer checks the partner, and checks her own one thing herself.
+- No guilt copy (never "missing a night tells Mark…").
+- Under every Don't question: "Didn't come up today? That's a good day." Buttons say what happened ("No, he didn't" / "Yes, he did") with GOOD DAY / BAD DAY under them, so Do and Don't questions can't be misread.
+- Each sees the other's verdict once both have locked in, or the next morning.
+- Day 7 and every Sunday: a one-line weekly note.
 
-*The three ways in:*
-1. **Grow together, any time in the trial (13b).** This is from Home: "Pick one thing each to work on together. No fight needed." It's for couples with no fights recorded, or who simply want to grow.
-   - It asks "What do you two want to get better at?" and shows their vented topics first, then a fixed list: How we talk, Time together, Phones, Money, Family, Affection, The house, Plans and lateness.
-   - The area chosen filters the suggestions on the pick screen.
-2. **Day 12 with a fight loop (13).** "Your fight loop is ready" shows the biggest loop. The main button is "See why it keeps happening", which opens the loop map (11). The map's button, "Pick one thing each", leads to the pick. "Work on something else instead" goes to 13b.
-3. **Day 12 with no fight loop yet:** the Day 12 push and screen open 13b instead, saying "No fight loop yet. What do you two want to get better at?"
+**Counter.** Only nights checked in by everyone who checks count. A missed night pauses it, never adds to it. It resets when a vent is tagged with this topic, or "We argued today" is ticked and confirmed as about this topic.
 
-*The pick: the old Loveth 1G.1, unchanged in spirit.*
-- **The question:** "If [Partner] changed one thing, what would help most?"
-- **The options:**
-  - the top suggestion with a **Best fit** badge and a true reason line ("Breaks your fight loop at step 1", or "Fits: How we talk" on the Grow together route);
-  - two more under **Also fits**;
-  - then **More options** (the full list) and **Write my own**, with the old vague-wording nudge.
-- **Every option is a fixed Do or Don't daily action** from the old daily action table (`docs/build-spec.md`), tagged DO or DON'T. Its nightly question comes from that table.
-- **Where suggestions come from:** each person's suggestions come from **their own steps in the fight loop**, or from the chosen area on the Grow together route, so they never depend on that person having vented.
-- **Off-loop picks** (More options or Write my own) are allowed. The area being worked on then follows the picks: the counter tracks "days without [the pick's topic] fight".
+**Fight loop.** A topic with **3 vents** (either person) becomes a fight loop: the map, where it breaks. **Privacy:** each person's steps in the map come only from what that person chose to send (approved translations). Unsent vents shape nothing the other partner can see; if Mark has sent nothing, his side reads "Mark's side: not shared yet". Home shows the count before that ("Two more fights about this and I can show you the fight loop behind it"). If the loop doesn't match their one things, offer one switch (free in the first 14 days; after that, the normal 14-day rule).
 
-*Asking the partner:*
-- After she locks in, screen 14b's main button is **"Send Mark his question"**, which opens the share sheet with a dedicated link. Her pick screen speaks in the future tense ("Next, Mark answers the same question about you").
-- **Mark can answer from the link** (14c works as a web page), and can do his nightly check from the web too. No app is needed.
-- **Reminders:** a nudge after 24 hours.
-- **After 48 hours:** she may set a temporary one thing for herself ("until Mark picks"), which she checks herself. It's replaced automatically when he picks.
+**Early warning.** Signals: a bad-day night, a missed check, a vent on a related topic. Fire on 2+ signals in 7 days, to both, at most once a week.
 
-*The reveal (14d):*
-- Both picks appear at the same moment, with the line "This is how each of you sees the fight, not who you are."
-- Each person taps "I'll do it", or asks once for a different pick. The second pick is final. **A swap resets nothing.**
-- **Deadline:** each person must respond within 48 hours. If they don't, their pick counts as accepted.
-- **Start:** the nightly check starts that night.
+**Stopped.** 42 counted nights since the last reset, and each one thing kept on at least 80% of them. Both get Congratulations; the area moves to "Watching"; "Pick your next one thing each".
 
-*Changing it later:* once every 14 days, by request, using the same blind pick. It also comes up at Stopped.
+**Changing a one thing.** Once every 14 days, using the same blind pick.
 
-**Nightly check (the old Loveth check, kept because it builds a daily habit).**
-- **When:** opens at their chosen time (default 21:30) and stays open until 04:00, with a push: "How did Mark do today? 10 seconds."
-- **Question:** each person answers about the other's action, using the table's question. Under every Don't question: "Didn't come up today? That's a good day." The buttons say "missed", not "not tapped", and the blame is deliberate.
-- **Reveal:** each person sees the other's verdict on them the next morning, or once both have locked in.
-- **Sunday:** no questions. A push with the AI's one-line weekly note ("6 of 7 nights each. The loop hasn't started once.").
+**Cancelling and leaving.**
+- The payer cancels → the partner is told 3 days before Pro ends and offered "Keep Pro going for you both" (the only time a partner sees a paywall). Otherwise both drop to Free; picks and history are kept, read-only.
+- "Leave this couple" in You → each keeps only their own vents, picks and nights. The other is told "[Name] has left". The payer is told plainly that their plan is still active and shown how to cancel it in Settings. The link can be reissued.
 
-**Days-without counter.** It only counts nights on which **both** people checked in. A night with a missed check pauses the counter; it never adds a day. No data never looks like progress. It resets when:
-- a vent is tagged with this area's topic, or
-- either person ticks "We argued today" and the argument was about this topic (one tap: "Was it about [short topic]?").
+**The grow route has no fight, so its words change.** Area = the chosen grow area. Counter = "nights you both kept it" (counted nights). Reset = "We argued today" confirmed as about this area. Stopped (same 42 nights + 80% rule) reads "You've made it a habit", never "stopped the same fight". No loop until 3 vents share a topic. Mark's web page has a grow version: "Sarah wants you two to get better at [area]. She picked one thing for you."
 
-**Early warning.**
-- **Signals:** a "No" night from either person; a missed check; a vent on a related topic.
-- **Rule:** fire when 2 or more signals land within 7 days. At most one warning a week, sent to both.
+**Free users after the first time.** On Free, the Translation screen's main button is "Send to Mark" (free); "Stop having this fight" becomes the secondary link to the paywall. The pick and pledge only show again if they choose it.
 
-**Stopped.**
-- **Rule:** 42 counted nights (both checked in) since the last reset, and each person's action kept on at least 80% of them.
-- **What happens:** both get the Congratulations screen and push, the area moves to "Watching" (counter still visible), and the next area is offered.
+**Safety on every free text.** SAFETY runs on vents, Write my own picks, check-in notes and any custom nudge, not just vents.
+
+**Partner never joins.** The payer still gets unlimited translations and her own temporary one thing. Day 12 results say plainly that Mark hasn't joined yet, with "Send Mark his question again". We don't pretend there is couple progress.
 
 ## 4. Notifications
 
 | Trigger | Title | Body |
 |---|---|---|
-| Partner opened the link | He read what you meant 💬 | [Partner] read your message. |
+| Partner opened the link | [Partner] read what you meant 💬 | Tap to see if he replied. |
 | Partner vented back | [Partner] sent his side | Tap to read what he meant. |
 | 3rd vent on one topic | Found your fight loop 🔁 | The same fight, 3 times. Tap to see why it keeps happening. |
-| Day 12 of trial | Pick your area of growth | You've translated [n] fights. One keeps coming back. |
-| Both picked | Your one thing is ready | [Partner] picked one thing for you. Tap to see it. |
+| Partner picked | [Partner] picked one thing for you | Tap to see both at the same time. |
+| Day 3 | 3 nights in a row | Keep it going tonight. |
+| Day 12 of trial | Day 12: here's what's changed | Your trial ends in 2 days. See your nights; cancel any time in Settings. |
 | Nightly check (21:30) | Loveth | How did [Partner] do today? 10 seconds. |
 | Sunday | Your week | [AI weekly note, one line] |
 | Early warning | Your fight loop might be starting | Tonight's a good night for your one thing each. |
@@ -159,8 +150,8 @@ All AI runs on the server (Supabase Edge Functions). No API keys in the app.
 4. **Translate:** the TRANSLATE prompt on Claude Sonnet. Returns JSON: `meant`, `heard`, `topic`, `need`, `partner_feeling`.
 5. **Tag and count:** match `topic` to the couple's existing topics (the TOPIC prompt with their topic list, so "dishes" and "kitchen mess" become one topic). Update counts; check the loop threshold.
 6. **Loop map:** when a topic reaches 3 vents, the LOOP prompt over all vents on that topic from both people. It returns 4–5 steps, who each belongs to, and where it breaks. Re-run on each new vent on that topic.
-7. **Pick suggestions:** the AGREE prompt on the loop map plus both partners' vents. It returns 3 suggestions **for each person**, phrased as daily requests from the other, each with `what`, `when` and `why` (which step of the loop it breaks).
-8. **Weekly note:** every Sunday, the WEEKLY prompt on the week's nights plus the last 4 weeks. It returns a one-line note and suggests whether to keep or change the actions.
+7. **Pick suggestions:** the AGREE prompt ranks rows from the daily action table for each picker, using their own vent, the chosen area or the topic, and the loop map once it exists. It returns 3 table row IDs per picker plus a reason line that names only sources that exist (section 3). It never writes free-text actions.
+8. **Weekly note (after launch):** every Sunday, the WEEKLY prompt on the week's nights plus the last 4 weeks. It returns a one-line note and suggests whether to keep or change the actions.
 
 **Prompt rules (written into every prompt):**
 - Speak to the user in plain, warm UK English. No therapy words: "validate", "boundaries", "attachment", "trauma", "toxic", "narcissist".
@@ -201,31 +192,27 @@ All AI runs on the server (Supabase Edge Functions). No API keys in the app.
 | translations | vent_id, meant, heard, need, partner_feeling, edited_text, sent_at, read_at |
 | topics | id, couple_id, name, vent_count, loop_unlocked_at |
 | loops | topic_id, steps (json), break_point, updated_at |
-| areas | id, couple_id, topic_id, state (active/watching/stopped), started_at, stopped_at, days_without_reset_at |
-| picks | id, area_id, picked_by, picked_for, action_text, picked_at, revealed_at, accepted_at, swap_requested_at, is_temporary_self_pick, replaced_by |
+| areas | id, couple_id, topic_id or grow_area, source (fight/grow), state (active/watching/stopped), started_at, stopped_at, days_without_reset_at, free_switch_used |
+| picks | id, area_id, picked_by, picked_for, action_id (table row) or custom_text, safety_flag, picked_at, sent_at, revealed_at, accepted_at, swap_requested_at, is_temporary_self_pick, replaced_by |
 | nights | area_id, date, checker_id, about_id, result (good/bad/missed), argued_today, argued_about_topic, note |
 | warnings | area_id, sent_at, signals (json) |
 
 ## 8. Pricing and RevenueCat
 
-**Model: Flo-style.** A paywall with a 14-day trial in onboarding, right after the first translation. Anyone who declines it (and the gift) lands in **Loveth Free**, not a dead end.
+**Model:** Flo-style hard paywall in onboarding, **after the pick**, so the price arrives once they've made something real. Declining (and the gift) lands them in **Loveth Free**, never a dead end.
 
 | | Loveth Free | Pro |
 |---|---|---|
-| Translations | **2 a month** (calendar month), sending included | Unlimited |
-| Partner link, partner's web reply | Yes | Yes |
-| Topic counts on Home | Yes | Yes |
-| Loop map, one thing each (blind picks), nightly check, early warning, days-without counter, Stopped | Locked (shown as "Ready. Unlocks with Pro") | Yes |
+| Translations | **2 a calendar month**, sending included | Unlimited |
+| Partner reads, replies and vents back on the web | Yes (never counts towards the limit) | Yes |
+| The pick | Saved, not sent | Sent, revealed |
+| Nightly check, counter, weekly note, fight loop, early warning, Stopped | No (fight loop shown as found, locked) | Yes |
 
-**Where free users see the paywall again:**
-- tapping Translate when both free translations are used ("You've used your 2 free translations this month");
-- the "Found your fight loop" moment;
-- tapping any locked Pro card.
+**Trial eligibility.** Ask RevenueCat whether this person can still get the introductory offer before showing the paywall. If not, show the no-trial version: no Today/Day 12/Day 14 timeline, button "Start Pro · £49.99 a year". Choosing Monthly in "More plans" swaps the button to "Start monthly · £9.99" and hides the timeline.
 
-The same paywall is used every time, with the 14-day trial still available to anyone who hasn't had one.
+**Store-required wording.** The billed amount (£49.99 a year) is the most prominent price; £0.96 a week is secondary. Under the button: "£0 today, then £49.99 a year. Renews yearly until you cancel in Settings, at least 24 hours before Day 14." Never "cancel in two taps". The gift says it renews at £29.99 a year.
 
-The partner's web vents never count towards anyone's free limit, so the partner link always works.
-
+**The paywall reappears only when a Free user reaches for growth:** the 3rd translation in a month, tapping the saved pick, or the "Found your fight loop" moment. Same paywall each time; the trial is available to anyone who hasn't had one.
 
 | Product | Price | Trial | Shown |
 |---|---|---|---|
@@ -235,14 +222,14 @@ The partner's web vents never count towards anyone's free limit, so the partner 
 
 - **Gift renewal:** Apple and Google can't easily combine a free trial with a discounted first year in one offer. The simplest honest setup is that the gift product stays £29.99 a year, and the Gift screen says "£29.99 a year" rather than "your first year".
 - **Entitlement:** `pro` on the couple. RevenueCat webhooks update `subscriptions`; the app never decides this on its own.
-- **Day 12:** reminder push plus the Growth screen. This doubles as the trial-ending reminder.
+- **Day 12:** results screen plus push. It is the honest trial-ending reminder and asks for nothing new.
 
 ## 9. Analytics (PostHog)
 
-**Funnel events:** app_open, about_done, vent_started, vent_done, translation_shown, send_tapped, paywall_shown, trial_started, gift_shown, gift_taken, free_started, free_limit_hit, link_sent, link_opened (web), partner_vented, partner_joined, loop_unlocked, growth_shown, area_picked, both_picked, night_locked, night_missed, warning_sent, stopped, trial_converted, cancelled.
+**Funnel events:** app_open, about_done, vent_started, vent_done, translation_shown, send_tapped, paywall_shown, trial_started, gift_shown, gift_taken, free_started, free_limit_hit, link_sent, link_opened (web), partner_vented, partner_joined, grow_door_chosen, pick_locked, pick_sent, partner_picked, revealed, accepted, loop_unlocked, results_shown, night_locked, night_missed, warning_sent, stopped, trial_converted, cancelled.
 
 **The 4 numbers that matter:**
 - install → translation shown
 - translation shown → trial started
 - trial → paid
-- link sent → partner vented
+- link sent → partner picked (if this is low, Pro is a solo product and won't renew)

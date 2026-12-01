@@ -38,7 +38,7 @@ The order is deliberate. **Test demand first, then build the riskiest part (the 
 | Touch that feels physical | Haptics on every meaningful tap (light on select, success on Lock in, warning on Bad day); Reanimated springs; press states on every button |
 | No waiting | Skeletons instead of spinners; actions saved instantly offline and synced later; FlashList for lists |
 | The keyboard behaves | react-native-keyboard-controller, so inputs never hide behind the keyboard |
-| Lock-screen actions | The nightly check answered **from the notification** (Yes, Mark did / No, Mark didn't) without opening the app |
+| Lock-screen actions | The nightly check answered **from the notification** with "Good day" / "Bad day" buttons. The notification names neither the one thing nor the topic |
 | System sharing | The native share sheet sends the translation straight into iMessage or WhatsApp |
 | Native payments | StoreKit 2 through RevenueCat, the system purchase sheet, and Sign in with Apple |
 | Accessibility | Dynamic Type up to the largest sizes without breaking layouts, VoiceOver labels, Reduce Motion respected |
@@ -89,11 +89,11 @@ Each gate must pass before money goes into the next stage.
 
 **Cut from the first release (added once paying users ask for them):**
 - Android
-- the early warning and the Sunday AI note
+- the AI-written weekly note (Day 7 and Sunday pushes use plain numbers at launch). The early warning **ships**: it's a cron rule, and the paywall promises it
 - dark mode and the widget
 - cloud end-to-end tests (run the Maestro flows by hand on your phone until beta)
 
-**Pro at launch:** the loop, one daily thing each, the nightly check, and the days-without counter with Stopped.
+**Pro at launch:** the blind pick, the nightly check, the counter, the fight loop, the early warning and Stopped.
 
 ## Before you start: accounts to set up
 
@@ -112,7 +112,7 @@ Check `loveth.app` is available and run the trademark check before paying for an
 
 ## Phase 0: the fake-door test (before writing app code)
 
-- **Build:** one page at `loveth.app/try`, a copy of the paywall (screen 7) on the web with the Meta and Reddit pixels. "Start my free trial" records the tap and shows "Loveth launches soon. You're first on the list" with an email field.
+- **Build:** one page at `loveth.app/try`, a copy of the paywall (screen 9) on the web with the Meta and Reddit pixels. "Start my free trial" records the tap and shows "Loveth launches soon. You're first on the list" with an email field.
 - **Run:** the 3 outcome ads (O1–O3) on Meta and Reddit, with at least 300 visitors per ad.
 - **Done when:** you have a tap rate per ad and your real cost per link click. Go or no-go uses the table from the ads discussion: the tap rate needed to break even is (cost per click × 6) ÷ £42.50.
 
@@ -129,7 +129,7 @@ Check `loveth.app` is available and run the trademark check before paying for an
 
 This is the riskiest part, so it comes before most of the UI.
 
-- **Edge Functions:** `transcribe`, `safety`, `translate`, `topic`, `loop`, `agree`, `checkin_note`. Each one uses the prompt rules in spec section 5 and returns strict JSON.
+- **Edge Functions:** `transcribe`, `safety`, `translate`, `topic`, `loop`, `agree`, `nightly_jobs` (early warning, counter, Day 12). `weekly_note` comes after launch. Each one uses the prompt rules in spec section 5 and returns strict JSON.
 - **Test set:** `tests/vents.json` with 50 realistic vents, including 10 safety cases. A script runs the whole set and writes a readable report.
 - **Speech-to-text:** test Deepgram and OpenAI on 10 recorded UK-accent vents. Pick one.
 - **Done when:**
@@ -138,46 +138,53 @@ This is the riskiest part, so it comes before most of the UI.
   - a 60s vent goes from upload to translation in under 15 seconds;
   - the cost per vent is logged.
 
-## Phase 3: onboarding, vent and translation (screens 1–5)
+## Phase 3: two front doors, vent, translation and the pick (screens 1–8)
 
-- Screens 1–5 as designed, wired to the pipeline. The Translating screen moves with the real pipeline steps.
+Order of events: `docs/journey.md`. Rules: spec sections 2–3.
+
+- Main with both doors, About (names), Vent, Translating, Translation (fight route); GrowPick (grow route).
+- **The pick (Agreement)** on both routes: the old Loveth question, Do/Don't rows from the daily action table, Best fit + 2 Also fits + More options + Write my own. The reason line only cites a source that exists. Write my own goes through SAFETY.
+- Pledge (hold to commit), with fight or area wording.
 - "Keep it just for me" and "Change the wording" both work. The support screen appears on a safety flag.
-- **Done when:** a new install reaches a real translation of a spoken vent with no sign-in, on both platforms.
+- **Done when:** a new install reaches a real translation and a locked-in pick on the fight route, and a locked-in pick on the grow route, with no sign-in, on iOS (Android is cut from the first release).
 
-## Phase 4: paywall and money (screens 6–8)
+## Phase 4: paywall, money and Loveth Free (screens 9, 10, 17)
 
-- Pledge, Paywall (yearly default, monthly behind "More plans") and Gift (once per user).
+- Paywall **after the pick** (yearly default, monthly behind "More plans"), "Start my 14 days free". Gift once per user.
 - RevenueCat with the 3 products from spec section 8, sandbox-tested.
-- Apple/Google sign-in straight after purchase (anonymous account upgraded in place).
-- RevenueCat webhook → `subscriptions`. The Day 12 reminder is scheduled.
-- **Loveth Free:** "No thanks" on the gift screen → Free (2 translations a month, sending included). The paywall reappears when the limit is hit, at the loop moment, and on locked Pro cards. The partner's web vents never count.
-- **Done when:** a sandbox user can start the trial, gets the Day 12 push, can cancel, and the entitlement covers both partners. A user who declines lands in Free, can send 2 translations that month, and hits the paywall on the 3rd.
+- Apple/Google sign-in straight after the trial starts (anonymous account upgraded in place).
+- RevenueCat webhook → `subscriptions`. The Day 12 results push is scheduled.
+- **Loveth Free (HomeFree):** 2 translations a month, sending included; the pick saved, never sent. Paywall reappears at the 3rd translation, on the saved pick and at "Found your fight loop". Partner web replies never count.
+- **Partner already on his own trial:** the "you're covered, cancel yours in Settings" screen.
+- **Trial eligibility** from RevenueCat; the no-trial and monthly versions of the paywall; billed price most prominent; the renewal line.
+- **Done when:** a sandbox user can start the trial, gets the Day 12 push, can cancel, and the entitlement covers both partners. A user who declines lands in Free, sends 2 translations that month, and hits the paywall on the 3rd and on the saved pick.
 
-## Phase 5: the partner link (screens 9–10)
+## Phase 5: the partner link and the partner's pick (screens 11, 13–16)
 
-- **Send:** the share sheet pre-filled with the translation and link (Messages, WhatsApp, anything).
-- **Web page:** `loveth.app/m/<code>` on Cloudflare Pages. It shows the translation, records a web vent through the same pipeline, offers "I hear you", and links to the stores.
-- **Links into the app:**
-  - universal links / app links open the app if it's installed;
-  - a deferred deep link joins the couple after install. Reuse CoupleIn's invite deep link code here.
-- The invite rules from the old spec apply: 30 days, one partner, can't open your own link.
-- **Done when:** a link sent from phone A is opened on phone B with no app; B vents back on the web; A gets "He sent his side"; B installs and lands in the same couple.
+- **Send:** the share sheet pre-filled. Trial: translation + "pick one for me" line + link. Free: translation + link only.
+- **Web page:** `loveth.app/m/<code>` on Cloudflare Pages. Shows the translation, the "Sarah picked one thing for you" card (trial only), **PartnerPick on the web**, a web vent through the same pipeline, "I hear you", and links to the stores.
+- **Blind pick and reveal:** PickWaiting (nudge at 24h, temporary self-pick at 48h), PickReveal on both sides at once (web Mark sees it on the same link), "I'll do it", one swap each. No auto-accept.
+- **Grow version** of the web page (no translation).
+- **Links into the app:** universal links / app links if installed; a deferred deep link joins the couple after install. Reuse CoupleIn's invite deep link code.
+- Invite rules from the old spec: 30 days, one partner, can't open your own link.
+- **Done when:** a link sent from phone A is opened on phone B with no app; B picks for A on the web; both see the reveal; B installs and lands in the same couple with his one thing ready.
 
-## Phase 6: home, topics and the loop (screens 12 and 11)
+## Phase 6: the nightly check and Pro home (screens 12, 18, 19)
 
-- **Trial Home:** vent button, partner status, "Spotted so far" counts, the locked agreement card and the trial countdown.
-- **Topic merging:** the `topic` function. Loop unlocks at 3 vents, with the "Found your loop" push and the loop map.
-- **Done when:** 3 vents about the same thing in different words unlock one loop with a sensible map.
+- Trial Home ("Your pick for Mark is in. Waiting for his.", vent button, topic count, trial countdown) and AreaHome.
+- **Nightly check:** the old Loveth check (21:30, open until 04:00, good-day / bad-day buttons about the partner, "We argued today", note, "Lock in night N"), with an actionable push. **A one thing is checked only after its owner taps "I'll do it".** Private "Pause nightly check" in You. SAFETY on notes. Until the partner has the app, the payer checks him and checks herself.
+- **Counter:** only nights checked in by everyone who checks count; a missed night pauses it.
+- Day 3 streak push, Day 7 and Sunday weekly notes.
+- **Done when:** a test couple, fast-forwarded with a date override, gets nightly pushes from the night after the reveal, and the counter moves only on fully checked nights.
 
-## Phase 7: Pro, the area of growth (screens 13–18)
+## Phase 7: fight loop, Day 12, warning and Stopped (screens 20–23)
 
-- **Three ways in:** Grow together (any time in the trial, no fight needed), Day 12 with a loop (loop map first), Day 12 without a loop (straight to Grow together).
-- **The old Loveth pick:** "If [Partner] changed one thing, what would help most?", using Do/Don't daily actions from the old daily action table, ranked by vent signal, blind for both, revealed together, "I'll do it", one swap each.
-- **AreaHome:** the counter counts only nights both checked in (a missed night pauses it); progress to 42 counted nights.
-- **Nightly check:** the old Loveth nightly check (21:30, open until 04:00, Yes/No about the partner, "We argued today", note, "Lock in night N"), with an actionable push. Sunday AI weekly note.
+- **Topic merging:** the `topic` function. 3 vents on one topic → "Found your fight loop" push and the loop map, with one free switch of one things in the first 14 days.
+- **Day 12 results (Growth):** nights kept each, days without, fights translated, the honest reminder. Nothing new asked. A version for "Mark hasn't joined yet".
 - **Early warning:** a Supabase cron job applies the 2-signals-in-7-days rule, max one a week.
-- **Stopped:** 42 days + each action kept on at least 80% of nights → both get Congratulations, the area moves to Watching, and the next area is offered.
-- **Done when:** a test couple can be fast-forwarded with a date override through a full area: pick, agree, nightly checks, a warning, a reset and Stopped.
+- **Stopped:** 42 counted nights + each one thing kept on at least 80% → Congratulations for both, area to Watching, "Pick your next one thing each".
+- **Cancelling and leaving:** partner told 3 days before Pro ends; "Leave this couple" in You.
+- **Done when:** a test couple can be fast-forwarded through a full cycle: reveal, nightly checks, a loop, Day 12, Day 14 conversion, a warning, a reset and Stopped.
 
 ## Phase 8: notifications, privacy and safety polish
 
@@ -198,7 +205,7 @@ This is the riskiest part, so it comes before most of the UI.
 
 ## What is deliberately not in this build
 
-- The blind pick (actions now come from the agreement) and the 90-day test
+- The 90-day test
 - The 36–42 question questionnaire
 - The solo route
 - The old Resolve

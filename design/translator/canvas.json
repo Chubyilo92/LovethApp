@@ -4,122 +4,122 @@
   "boards": {
     "About.dc.html": {
       "h": 844,
-      "title": "2 \u00b7 Names + when was your last fight",
+      "title": "2 \u00b7 Names (both routes)",
       "w": 390,
       "x": 470,
       "y": 0
     },
     "Agreement.dc.html": {
       "h": 844,
-      "title": "14 \u00b7 If Mark changed one thing (old Loveth pick)",
+      "title": "6 \u00b7 The pick: if Mark changed one thing",
       "w": 390,
-      "x": 0,
-      "y": 3900
+      "x": 2820,
+      "y": 0
     },
     "AreaHome.dc.html": {
       "h": 844,
-      "title": "15 \u00b7 Pro: your area of growth",
+      "title": "16 \u00b7 Pro home: counter, both one things",
       "w": 390,
       "x": 470,
-      "y": 3900
+      "y": 2600
     },
     "Checkin.dc.html": {
       "h": 844,
-      "title": "16 \u00b7 Pro: nightly check (21:30)",
+      "title": "15 \u00b7 Nightly check from Day 1\u20132",
       "w": 390,
-      "x": 940,
-      "y": 3900
+      "x": 0,
+      "y": 2600
     },
     "Gift.dc.html": {
       "h": 844,
-      "title": "8 \u00b7 One-time gift (on close)",
+      "title": "9 \u00b7 Gift on close \u2192 or Loveth Free",
       "w": 390,
-      "x": 1410,
-      "y": 1300
+      "x": 4230,
+      "y": 0
     },
     "Growth.dc.html": {
       "h": 844,
-      "title": "13 \u00b7 Day 12: your fight loop is ready \u2192 see the loop \u2192 pick",
+      "title": "18 \u00b7 Day 12: results + honest reminder",
       "w": 390,
-      "x": 1880,
+      "x": 1410,
       "y": 2600
     },
     "Home.dc.html": {
       "h": 844,
-      "title": "12 \u00b7 Home (trial: everything unlocked)",
+      "title": "11 \u00b7 Home in trial, waiting for Mark",
       "w": 390,
-      "x": 1410,
-      "y": 2600
+      "x": 470,
+      "y": 1300
     },
     "Landing.dc.html": {
       "h": 2420,
       "title": "L1 \u00b7 Landing page (fake-door test, loveth.app/try)",
       "w": 390,
       "x": 0,
-      "y": 5200
+      "y": 5500
     },
     "LandingThanks.dc.html": {
       "h": 844,
       "title": "L2 \u00b7 After tapping Start my 14 days free",
       "w": 390,
       "x": 470,
-      "y": 5200
+      "y": 5500
     },
     "Loop.dc.html": {
       "h": 844,
-      "title": "11 \u00b7 Your fight loop (seen before picking)",
+      "title": "17 \u00b7 Found your fight loop (after 3 vents)",
       "w": 390,
       "x": 940,
       "y": 2600
     },
     "Main.dc.html": {
       "h": 844,
-      "title": "1 \u00b7 Welcome: think of your last fight",
+      "title": "1 \u00b7 Welcome: two front doors",
       "w": 390,
       "x": 0,
       "y": 0
     },
     "PartnerWeb.dc.html": {
       "h": 844,
-      "title": "10 \u00b7 Mark opens it (web, no app)",
-      "w": 390,
-      "x": 470,
-      "y": 2600
-    },
-    "Paywall.dc.html": {
-      "h": 844,
-      "title": "7 \u00b7 Paywall: translator free for 14 days",
+      "title": "12 \u00b7 Mark's link (web, no app)",
       "w": 390,
       "x": 940,
       "y": 1300
     },
+    "Paywall.dc.html": {
+      "h": 844,
+      "title": "8 \u00b7 Paywall: stop having the same fight",
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    },
     "Pledge.dc.html": {
       "h": 844,
-      "title": "6 \u00b7 Hold to commit",
+      "title": "7 \u00b7 Hold to commit",
       "w": 390,
-      "x": 470,
-      "y": 1300
+      "x": 3290,
+      "y": 0
     },
     "Send.dc.html": {
       "h": 844,
-      "title": "9 \u00b7 Sent as a normal text",
+      "title": "10 \u00b7 Trial: one text to Mark (words + his question)",
       "w": 390,
       "x": 0,
-      "y": 2600
+      "y": 1300
     },
     "Stopped.dc.html": {
       "h": 844,
-      "title": "18 \u00b7 Pro: you've stopped the same fight",
+      "title": "20 \u00b7 Stopped \u2192 next one thing",
       "w": 390,
-      "x": 1880,
-      "y": 3900
+      "x": 2350,
+      "y": 2600
     },
     "TopicStress.dc.html": {
       "h": 1012,
       "title": "Stress test: topic names short to longest",
       "w": 1295,
-      "x": 935,
-      "y": 5200
+      "x": 940,
+      "y": 5500
     },
     "Translating.dc.html": {
       "h": 844,
@@ -130,52 +130,66 @@
     },
     "Translation.dc.html": {
       "h": 844,
-      "title": "5 \u00b7 What you meant (free aha)",
+      "title": "5 \u00b7 What you meant (free, nothing sent yet)",
       "w": 390,
-      "x": 0,
-      "y": 1300
+      "x": 1880,
+      "y": 0
     },
     "Vent.dc.html": {
       "h": 844,
-      "title": "3 \u00b7 The 60-second vent",
+      "title": "3 \u00b7 Fight route: vent",
       "w": 390,
       "x": 940,
       "y": 0
     },
     "Warning.dc.html": {
       "h": 844,
-      "title": "17 \u00b7 Pro: the loop is starting",
+      "title": "19 \u00b7 Early warning",
       "w": 390,
-      "x": 1410,
-      "y": 3900
+      "x": 1880,
+      "y": 2600
     },
     "PickWaiting.dc.html": {
       "x": 2350,
-      "y": 3900,
+      "y": 1300,
       "w": 390,
       "h": 844,
-      "title": "14b \u00b7 Waiting for Mark to pick"
+      "title": "11b \u00b7 Waiting for Mark (nudge, 48h self-pick)"
     },
     "PartnerPick.dc.html": {
-      "x": 2820,
-      "y": 3900,
+      "x": 1410,
+      "y": 1300,
       "w": 390,
       "h": 844,
-      "title": "14c \u00b7 Mark's phone: if Sarah changed one thing"
+      "title": "13 \u00b7 Mark picks for Sarah (web)"
     },
     "PickReveal.dc.html": {
-      "x": 3290,
-      "y": 3900,
+      "x": 1880,
+      "y": 1300,
       "w": 390,
       "h": 844,
-      "title": "14d \u00b7 Both picked: your one thing each"
+      "title": "14 \u00b7 Reveal on both phones"
     },
     "GrowPick.dc.html": {
       "x": 2350,
-      "y": 2600,
+      "y": 0,
       "w": 390,
       "h": 844,
-      "title": "13b \u00b7 Grow together (any time in the trial, or Day 12 with no fight loop)"
+      "title": "3g \u00b7 Grow route: what do you want to get better at?"
+    },
+    "HomeFree.dc.html": {
+      "w": 390,
+      "h": 844,
+      "x": 2820,
+      "y": 1300,
+      "title": "F \u00b7 Home on Loveth Free"
+    },
+    "Journey.dc.html": {
+      "x": 0,
+      "y": 3900,
+      "w": 2160,
+      "h": 740,
+      "title": "The journey on one page"
     }
   },
   "createdOnFiles": {
@@ -188,44 +202,39 @@
   },
   "notes": {
     "t1": {
-      "kind": "title1",
-      "maxW": 1800,
-      "text": "Onboarding is the first vent",
-      "w": 240,
       "x": 0,
-      "y": -300
+      "y": -300,
+      "text": "Day 1: two front doors, one pick, then the price",
+      "kind": "title1",
+      "maxW": 4620
     },
     "t2": {
-      "kind": "title1",
-      "maxW": 1800,
-      "text": "Show the value, then ask for money",
-      "w": 240,
       "x": 0,
-      "y": 1000
+      "y": 1000,
+      "text": "Day 1\u20132: Mark joins from a link, the habit starts",
+      "kind": "title1",
+      "maxW": 3230
     },
     "t3": {
-      "kind": "title1",
-      "maxW": 2270,
-      "text": "Bring him in, then break the loop",
-      "w": 240,
       "x": 0,
-      "y": 2300
+      "y": 2300,
+      "text": "Day 2\u201314 and beyond",
+      "kind": "title1",
+      "maxW": 2760
     },
     "t4": {
-      "kind": "title1",
-      "maxW": 2270,
-      "text": "Pro: one area of growth, until the fight stops",
-      "w": 240,
       "x": 0,
-      "y": 3600
+      "y": 3600,
+      "text": "The whole journey on one page",
+      "kind": "title1",
+      "maxW": 2160
     },
     "t5": {
-      "kind": "title1",
-      "maxW": 1800,
-      "text": "Landing page for the ad test",
-      "w": 240,
       "x": 0,
-      "y": 4900
+      "y": 5200,
+      "text": "Landing page and the topic stress test",
+      "kind": "title1",
+      "maxW": 2230
     }
   },
   "order": [
@@ -234,26 +243,28 @@
     "Vent.dc.html",
     "Translating.dc.html",
     "Translation.dc.html",
+    "GrowPick.dc.html",
+    "Agreement.dc.html",
     "Pledge.dc.html",
     "Paywall.dc.html",
     "Gift.dc.html",
     "Send.dc.html",
-    "PartnerWeb.dc.html",
-    "Loop.dc.html",
     "Home.dc.html",
-    "Growth.dc.html",
-    "Agreement.dc.html",
-    "AreaHome.dc.html",
-    "Checkin.dc.html",
-    "Warning.dc.html",
-    "Stopped.dc.html",
-    "Landing.dc.html",
-    "LandingThanks.dc.html",
-    "TopicStress.dc.html",
-    "PickWaiting.dc.html",
+    "PartnerWeb.dc.html",
     "PartnerPick.dc.html",
     "PickReveal.dc.html",
-    "GrowPick.dc.html"
+    "PickWaiting.dc.html",
+    "HomeFree.dc.html",
+    "Checkin.dc.html",
+    "AreaHome.dc.html",
+    "Loop.dc.html",
+    "Growth.dc.html",
+    "Warning.dc.html",
+    "Stopped.dc.html",
+    "Journey.dc.html",
+    "Landing.dc.html",
+    "LandingThanks.dc.html",
+    "TopicStress.dc.html"
   ],
   "pages": [],
   "title": "Loveth MVP \u2013 Post-fight translator"
