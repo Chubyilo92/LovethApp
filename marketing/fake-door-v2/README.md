@@ -1,0 +1,71 @@
+# Loveth fake-door test (v2)
+
+Goal: find out, for about £100, whether people will tap "Start my 14 days free" at £49.99 a year, before building the app.
+
+Nobody is charged. The button leads to an honest "We're not open yet, you're first in line" page that asks for an email.
+
+## What's here
+
+| File | What it is |
+|---|---|
+| `site/a/` | Landing page for ad A ("Fights don't happen in a therapist's office"), plus its thank-you and done pages |
+| `site/b/` | Landing page for ad B ("Same fight, new day?"), same pages |
+| `site/privacy.html` | Short privacy page |
+| `ads/ad-a.png`, `ads/ad-b.png` | The two ad images, 1080 × 1350 |
+| `build.py` | Rebuilds the pages if the copy changes |
+
+Each ad has its own landing page, so you can count each one's results separately without any tracking cookies.
+
+## Tonight: set-up (about 1 hour)
+
+### 1. Email form: Formspree (5 minutes, free)
+1. Sign up at formspree.io and create a new form called "Loveth waitlist".
+2. Copy the form ID (the part after `/f/` in the form's URL).
+3. In `site/a/thanks.html` and `site/b/thanks.html`, replace `FORMSPREE_ID` with it.
+4. In `site/privacy.html`, replace `CONTACT_EMAIL` with your email.
+
+### 2. Host the pages: Cloudflare Pages (10 minutes, free)
+1. Sign up at dash.cloudflare.com.
+2. Go to **Workers & Pages**, then **Create**, then **Pages**, then **Upload assets**.
+3. Name the project `loveth` and upload the `site` folder. You get `https://loveth.pages.dev`.
+4. In `site/a/thanks.html` and `site/b/thanks.html`, replace `REPLACE-WITH-YOUR-SITE` with `loveth.pages.dev`, then upload again as a new deployment.
+5. In the project's settings, turn on **Web Analytics**. It counts visits to each page without cookies.
+
+### 3. Reddit ads (30 minutes)
+1. Create an account at ads.reddit.com and add a card.
+2. Create one campaign with the **Traffic** objective.
+3. Create two ad groups with identical targeting, £25 a day each:
+   - **Location:** United Kingdom
+   - **Communities:** r/relationship_advice, r/relationships, r/Marriage, r/dating_advice, r/AskUK, r/CasualUK
+   - **Devices:** all
+4. Put one ad in each ad group:
+
+| | Ad A | Ad B |
+|---|---|---|
+| Image | `ads/ad-a.png` | `ads/ad-b.png` |
+| Headline | Fights don't happen in a therapist's office. They happen at 11pm. Loveth is there for both of you. | Same fight, new day? Loveth helps you both stop having it. |
+| Destination | `https://loveth.pages.dev/a/` | `https://loveth.pages.dev/b/` |
+| Button | Learn More | Learn More |
+
+5. Submit the ads. Reddit's review can take up to a day.
+
+## Reading the results (after 2–3 days, about £100 spent)
+
+For each ad:
+- **Spend** and **clicks** come from Reddit.
+- **Taps on "Start my 14 days free"** = visits to `/a/thanks.html` (or `/b/thanks.html`) in Cloudflare Web Analytics.
+- **Emails** come from Formspree. Each one is tagged `ad: a` or `ad: b`.
+
+Then work out **cost per tap** = spend ÷ taps.
+
+| Cost per tap | Decision |
+|---|---|
+| Under about £15 | Build |
+| £15–30 | Change the offer or the ad, then test again |
+| Over £30 | Rethink before spending on the app |
+
+The £15 line comes from the assumptions in the journey doc: £49.99 a year, less Apple's 15%, and about 35% of trials paying. Replace these with real numbers as soon as you have them.
+
+Also worth noting:
+- **Clicks under 0.3% of impressions:** the ad isn't landing.
+- **Many clicks but few taps:** the landing page or the price is the problem.
