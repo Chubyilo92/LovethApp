@@ -28,11 +28,41 @@ One job: **stop couples having the same fight.** The model in one line: **Gettin
 - **The lock screen never shows the topic.** Pushes say "Your fight loop…" and the topic only appears inside the app.
 - **Every screen that shows a topic is checked** against the stress-test board (`design/translator/TopicStress.dc.html`): "the house", "his ex" and "coming home late at night" must all fit without breaking the layout.
 
-## 1c. Wording rules (liability)
+## 1c. Why, how, what, and how close to therapy we go
 
-- **Say:** Loveth is a self-help tool for everyday relationship habits. "Grow together", "work on the small things before they become big ones".
-- **Never say or imply** that Loveth is therapy, replaces therapy or counselling, keeps couples out of therapy, treats anything, or guarantees results. No "clinically", no "therapist-approved" without real evidence.
-- **Where it shows:** on the Grow together screen (one line), in the landing-page FAQ, in the App Store description and in the Terms: "Loveth is a self-help tool, not therapy or professional advice." Safety links stay as in section 6.
+Every screen, ad and store listing starts from the why (Start With Why: why → how → what).
+
+- **Why (what we believe):** Couples rarely drift apart over one big thing. They wear each other down with the same small fight. We believe that fight can stop, and the best time to stop it is while it's still small.
+- **Mission:** help couples stop having the same fight.
+- **How:** built for two. Say what you need, not what they did wrong. Each of you does one small thing for the other, and you notice it every day.
+- **What:** the translator, the blind pick, the nightly check, the fight loop.
+
+**1. Confidence.** Loveth speaks like it knows it can help.
+- Say: "Loveth helps you get through tonight's fight, then helps you both stop having it again." "It works when you both do your one thing."
+- Never: "guaranteed", "proven", or any success rate we haven't measured. Once beta data exists, real numbers ("9 in 10 beta couples kept their one thing for a week") are allowed, with the sample size.
+
+**2. It works best with two.** Said on Main, the landing page (How it works and FAQ) and the paywall.
+- Say: "Built for two." "One of you can get through a disagreement alone. Stopping the fight takes both of you." "Works best with two. One plan covers you both."
+- Never shame a solo user. The solo path is honest: translations work alone; the rest needs the partner.
+
+**3. As close to therapy as we can go without liability.**
+- **Allowed** (true, and documented below):
+  - "Uses the same ideas couples therapists teach: say what you need, not what they did wrong; notice each other's effort every day; fix small things before they grow."
+  - "Most couples don't need therapy for the dishes. They need to stop having the same fight about them."
+  - "For the everyday fights most couples never take to a therapist."
+  - "Is this like couples therapy?" as an FAQ, answered with the line above plus the disclaimer.
+  - "Already seeing someone? Loveth works alongside it." "If a fight feels bigger than everyday, a counsellor is the right next step."
+  - Citing published research (Gottman Institute: 69% of conflicts are perpetual problems), without implying endorsement.
+- **Evidence file for "the same ideas couples therapists teach"** (keep it in the repo; it's what makes the claim defensible):
+  - the translation turns a complaint into a feeling and a need: the "gentle start-up" and "I feel… I need…" methods taught in couples therapy;
+  - the nightly check is noticing and acknowledging effort: "turning towards" and appreciation;
+  - the blind pick, one thing each, is mutual, specific behaviour change, rather than blaming one partner.
+- **Never:**
+  - that Loveth is therapy, treats anything, or replaces a therapist or counsellor;
+  - "you won't need therapy" or "keeps you out of therapy";
+  - "clinically proven";
+  - "therapist-designed", "therapist-approved" or any endorsement, **unless a named, accredited couples therapist has actually reviewed it**. Getting one review (BACP or COSRT accredited) is the single change that unlocks "Reviewed by [name], couples therapist". Worth doing before launch.
+- **The disclaimer** stays wherever the therapy comparison appears (GrowPick footer, landing FAQ, App Store description, Terms): "Loveth uses ideas couples therapists teach, as a self-help tool. It isn't therapy or professional advice." Safety links as in section 6.
 
 ## 2. Screens (design file → what it does)
 

@@ -155,5 +155,5 @@ Mark's reveal appears on the same link; Sarah can resend it with "Nudge Mark". I
 
 - **Free:** "Getting through a disagreement is free, twice a month." "2 disagreements a month are free." Never "translations" for the allowance: it sounds metered. "Fight" stays in the brand line and "fight loop".
 - **Pro:** "Not having it again is Loveth Pro." "Stop having the same fight."
-- **Never:** "therapy", "treatment", "guaranteed", "keeps you out of therapy".
-- **The line used everywhere:** "Loveth is a self-help tool for everyday relationship habits, not therapy or professional advice."
+- **Why first, confident, built for two, close to therapy without liability:** see spec section 1c. Never "is therapy", "replaces therapy", "keeps you out of therapy", "guaranteed", "clinically proven".
+- **The disclaimer, wherever therapy is compared:** "Loveth uses ideas couples therapists teach, as a self-help tool. It isn't therapy or professional advice."
