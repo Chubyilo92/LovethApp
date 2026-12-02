@@ -18,6 +18,26 @@ export default {
       const dest = ad === 'x' ? '/' : `/${ad}/done`;
       return Response.redirect(new URL(ok ? dest : `/${ad === 'x' ? 'b' : ad}/thanks`, url).toString(), 303);
     }
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    // Show the price in the visitor's own currency on the price screen.
+    if (/\/pay(\.html)?$/.test(url.pathname) && (res.headers.get('content-type') || '').includes('text/html')) {
+      const cc = (request.cf && request.cf.country) || '';
+      const p = (cc === '' || cc === 'GB') ? null : (PRICES[cc] || (EURO.has(cc) ? PRICES.EUR : PRICES.US));
+      if (p) {
+        const html = (await res.text()).split('£49.99').join(p.year).split('£0').join(p.zero);
+        const h = new Headers(res.headers); h.delete('content-length');
+        return new Response(html, { status: res.status, headers: h });
+      }
+    }
+    return res;
   }
 };
+const PRICES = {
+  US: { year: '$49.99', zero: '$0' },
+  CA: { year: 'CA$69.99', zero: 'CA$0' },
+  AU: { year: 'A$79.99', zero: 'A$0' },
+  NZ: { year: 'NZ$84.99', zero: 'NZ$0' },
+  IE: { year: '€54.99', zero: '€0' },
+  EUR: { year: '€54.99', zero: '€0' },
+};
+const EURO = new Set(['IE','FR','DE','NL','BE','ES','IT','PT','AT','FI','LU','GR','SK','SI','EE','LV','LT','MT','CY','HR']);
