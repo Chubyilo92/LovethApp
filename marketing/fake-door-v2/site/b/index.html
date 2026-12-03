@@ -43,51 +43,58 @@ input[type=email]{width:100%;height:56px;border-radius:16px;border:1.5px solid v
 <div class="wrap">
 <div class="logo"><span class="dots"><i style="left:0;background:var(--coral)"></i><i style="left:12px;background:var(--lilac);mix-blend-mode:multiply"></i></span><span class="display" style="font-weight:800;font-size:22px">loveth</span></div>
 <style>
+.hero{text-align:center}
+.hero h1{font-size:40px;margin-top:22px}
+.hero .lead{margin:12px auto 0;max-width:330px;font-size:18px}
+.two{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 14px 8px 8px;border-radius:999px;background:#fff;font-size:14px;font-weight:600;box-shadow:0 1px 0 rgba(29,26,43,.06)}
+.two i{display:flex}.two i span{width:22px;height:22px;border-radius:11px;border:2px solid #fff}
+.two i span+span{margin-left:-8px}
 .cap{margin:34px 0 0;text-align:center}
 .cap .k{margin:0;font-size:12px;font-weight:700;letter-spacing:.1em;color:#B8432A}
-.cap h2{margin:6px 0 0;font-size:26px}
+.cap h2{margin:6px 0 0;font-size:28px}
 .cap p{margin:6px auto 0;max-width:320px;font-size:15px;color:var(--muted);line-height:1.4}
-.phone{display:block;width:72%;max-width:280px;height:auto;margin:16px auto 0;filter:drop-shadow(0 18px 30px rgba(29,26,43,.18))}
-.price{margin-top:30px;display:flex;justify-content:space-between;gap:8px;text-align:center}
-.price div{flex:1;padding:12px 6px;border-radius:16px;background:#fff;font-size:13px;color:var(--soft);line-height:1.3}
+.phone{display:block;width:74%;max-width:290px;height:auto;margin:18px auto 0;filter:drop-shadow(0 20px 32px rgba(29,26,43,.20))}
+.cta{margin-top:30px;padding:22px 18px 18px;border-radius:26px;background:#fff;text-align:center;box-shadow:0 1px 0 rgba(29,26,43,.05)}
+.cta h2{font-size:27px}
+.cta .lead{font-size:15px;margin:8px auto 0;max-width:300px}
+.peace{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;letter-spacing:-.01em;color:#B8432A}
+.appl{margin:0 0 10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted)}
+.price{margin-top:16px;display:flex;justify-content:space-between;gap:8px;text-align:center}
+.price div{flex:1;padding:12px 6px;border-radius:16px;background:var(--cream);font-size:13px;color:var(--soft);line-height:1.3}
 .price div b{display:block;font-size:16px;color:var(--ink)}
-.peace{margin:14px 0 0;text-align:center;font-family:'Bricolage Grotesque',sans-serif;font-size:21px;font-weight:800;letter-spacing:-.01em;color:#B8432A}
-.appl{margin:16px 0 0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600}
+.cta .btn{margin-top:14px}
 </style>
-<h1 style="font-size:38px">Same fight, new day?</h1>
-<p class="lead" style="margin-top:10px">Loveth helps you both stop having it. We want you to try it free before you commit.</p>
-<p class="appl"><svg width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="#1D1A2B" stroke-width="1.8"><rect x="1" y="1" width="12" height="16" rx="3"/><path d="M5.5 14h3" stroke-linecap="round"/></svg>An app for iPhone and Android</p>
-<p class="peace">True peace for 96p a week</p>
-<div style="margin-top:10px"><a class="btn" href="thanks.html">Start my 14 days free</a>
-<p class="small">£0 today. £49.99 a year from Day 14. Cancel any time before.</p></div>
+<div class="hero">
+<h1>Same fight, new day?</h1>
+<p class="lead">Loveth helps you both stop having it.</p>
+<span class="two"><i><span style="background:var(--coral)"></span><span style="background:var(--lilac)"></span></i>Built for two. Works best together.</span>
+</div>
 
 <div class="cap"><p class="k">EVERY DAY</p><h2>One small thing each</h2><p id="hab">You each pick one daily habit for the other, matched to how you two fight.</p></div>
-<img class="phone" src="/img-pick.webp" width="554" height="1160" alt="Loveth screen: pick one daily habit for your partner" loading="lazy">
-
-<p class="peace" style="margin-top:26px">Less than £1 a week</p>
-<div style="margin-top:10px"><a class="btn" href="thanks.html">Start my 14 days free</a>
-<p class="small">£0 today. £49.99 a year from Day 14. Cancel in your phone's settings before.</p></div>
+<img class="phone" src="/img-pick.webp" width="554" height="1160" alt="Loveth screen: pick one daily habit for your partner">
 
 <div class="cap"><p class="k">AFTER A FIGHT</p><h2>You talk. We find the words.</h2><p>Loveth turns it into words they'll actually hear.</p></div>
 <img class="phone" src="/img-listen.webp" width="554" height="1160" alt="Loveth recording screen" loading="lazy">
 
-<h2 style="margin:40px 0 0;text-align:center;font-size:28px">Stop losing your nights to the same fight</h2>
-<p class="peace" style="margin-top:8px">Don't let 96p stop you</p>
-<div class="price">
-<div><b>£0</b>today</div>
-<div><b>Day 12</b>we remind you</div>
-<div><b>Day 14</b>£49.99 a year</div>
+<div class="cta">
+<p class="appl"><svg width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="#4A4458" stroke-width="1.8"><rect x="1" y="1" width="12" height="16" rx="3"/><path d="M5.5 14h3" stroke-linecap="round"/></svg>An app for iPhone and Android</p>
+<p class="peace">Less than £1 a week</p>
+<a class="btn" href="thanks.html">Start my 14 days free</a>
+<p class="small">£0 today. £49.99 a year from Day 14. Cancel any time before.</p>
 </div>
-<div style="margin-top:16px"><a class="btn" href="thanks.html">Start my 14 days free</a>
-<p class="small">Cancel in your phone's settings before Day 14 and pay nothing. One plan covers you both.</p></div>
-<script>
-var A={};try{A=JSON.parse(sessionStorage.getItem('lv')||'{}')}catch(e){}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var P=(A.partner||'').trim();P=P.charAt(0).toUpperCase()+P.slice(1);
-var FORP={crit:'once a day, ask for one thing with "Could you…", not "You never…"',down:'tell you one thing they appreciate, every day',def:'own one small thing a day, with no "but"',shut:'tell you how they feel once a day, even in one word',loud:'tell you what stressed them each day, before it builds'};
-var FORYOU={crit:'once a day, ask {P} for one thing with "Could you…", not "You never…"',down:'tell {P} one thing you appreciate, every day',def:'own one small thing a day, with no "but"',shut:'tell {P} how you feel once a day, even in one word',loud:'tell {P} what stressed you each day, before it builds'};
-if(A.hp&&A.hy&&P){document.getElementById('hab').innerHTML='For you two, maybe '+esc(P)+': '+FORP[A.hp]+'. You: '+esc(FORYOU[A.hy].replace('{P}',P))+'.'}
-</script>
+
+<div class="cta" style="margin-top:14px;background:var(--ink);color:var(--cream)">
+<h2>Stop losing your nights to the same fight</h2>
+<p class="lead" style="color:#C9C2D6">We want you to try it free before you commit.</p>
+<p class="peace" style="margin-top:12px;color:#FF8A6B">Don't let 96p stop you</p>
+<div class="price">
+<div style="background:#2C2840;color:#C9C2D6"><b style="color:var(--cream)">£0</b>today</div>
+<div style="background:#2C2840;color:#C9C2D6"><b style="color:var(--cream)">Day 12</b>we remind you</div>
+<div style="background:#2C2840;color:#C9C2D6"><b style="color:var(--cream)">Day 14</b>£49.99 a year</div>
+</div>
+<a class="btn" href="thanks.html" style="background:var(--coral);color:var(--ink)">Start my 14 days free</a>
+<p class="small" style="color:#C9C2D6">Cancel in your phone's settings before Day 14 and pay nothing. One plan covers you both.</p>
+</div>
 <footer>
 <p style="margin:0">A self-help tool, not therapy. If you ever feel unsafe, call 0808 2000 247 (National Domestic Abuse Helpline).</p>
 <p style="margin:10px 0 0"><a href="/privacy.html">Privacy</a> · © Loveth</p>

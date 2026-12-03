@@ -92,8 +92,8 @@ def esc(t): return t.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;'
 def quiz(v):
     b,sp=HOOK[v]; hook='<div class="hook"><b>'+esc(b)+'</b><span>'+esc(sp)+'</span></div>'
     return HEAD.format(title='Find your fight pattern · Loveth')+QUIZ.replace('{{HOOK}}',json.dumps(hook))+FOOT
-LANDCOPY={'a':("Fights don't happen in a therapist's office. They happen at 11pm.","Loveth is there for both of you. We want you to try it free before you commit."),
-          'b':("Same fight, new day?","Loveth helps you both stop having it. We want you to try it free before you commit.")}
+LANDCOPY={'a':("Fights don't happen in a therapist's office. They happen at 11pm.","Loveth is there for both of you, right when it happens."),
+          'b':("Same fight, new day?","Loveth helps you both stop having it.")}
 def landing(v):
     h,l=LANDCOPY[v]
     return HEAD.format(title='Loveth: stop having the same fight')+LAND.replace('{{H1}}',esc(h)).replace('{{LEAD}}',esc(l))+FOOT
