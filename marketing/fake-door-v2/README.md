@@ -78,3 +78,7 @@ Where people drop off tells you what to fix:
 - **Landed but few reach plan:** the quiz loses them.
 - **Plan to pay:** the result didn't make them want the fix.
 - **Pay to thanks:** the price or the offer is the problem.
+
+## Previewing without skewing the numbers
+
+Open the site through a deployment-specific address (for example `https://368a33ed.loveth-7pe.pages.dev/a/`) rather than `loveth-7pe.pages.dev`. Cloudflare records it under a different host, so when reading results filter Host = `loveth-7pe.pages.dev` and own visits drop out. Any test emails from Chris (chubyilo92@gmail.com) are excluded from the waitlist count.
