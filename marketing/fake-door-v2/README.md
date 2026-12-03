@@ -51,7 +51,9 @@ Each ad has its own landing page, so you can count each one's results separately
 
 ## The funnel
 
-Ad → `/a/` (the quiz itself; step 1 repeats the ad's headline) → `/a/plan` ("Chris, here's what I heard" and the pattern) → `/a/pay` (the plan, the price, "Start my 14 days free") → `/a/thanks` (email form; `_worker.js` saves each email to the `loveth-waitlist` Workers KV namespace in your Cloudflare account, bound to the Pages project as `WAITLIST`. To see them: Cloudflare → Storage & databases → Workers KV → loveth-waitlist → KV Pairs).
+From 3 Dec 2026 (~09:15): ad → `/a/` (one landing page: the ad's headline, the two app screens, the price, "Start my 14 days free" three times) → `/a/thanks` (email form, saved to Cloudflare KV `loveth-waitlist`). The quiz (`/a/quiz`, `/a/plan`, `/a/pay`) is still built but no longer linked from the ad.
+
+Before that (2 Dec 21:40 to 3 Dec ~09:15) the ad landed on the quiz first.
 
 ## Reading the results
 

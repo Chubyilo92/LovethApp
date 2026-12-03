@@ -87,17 +87,22 @@ PRIV=HEAD.format(title='Privacy · Loveth')+'''<h1 style="font-size:36px">Privac
 <p><b>Your rights:</b> email chubyilo92@gmail.com and we'll delete your details.</p>
 '''+FOOT
 
-QUIZ=open('quiz_tpl.html').read(); PLAN=open('plan_tpl.html').read(); PAY=open('pay_tpl.html').read()
+QUIZ=open('quiz_tpl.html').read(); LAND=open('landing_tpl.html').read(); PLAN=open('plan_tpl.html').read(); PAY=open('pay_tpl.html').read()
 def esc(t): return t.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')
 def quiz(v):
     b,sp=HOOK[v]; hook='<div class="hook"><b>'+esc(b)+'</b><span>'+esc(sp)+'</span></div>'
     return HEAD.format(title='Find your fight pattern · Loveth')+QUIZ.replace('{{HOOK}}',json.dumps(hook))+FOOT
+LANDCOPY={'a':("Fights don't happen in a therapist's office. They happen at 11pm.","Loveth is there for both of you. We want you to try it free before you commit."),
+          'b':("Same fight, new day?","Loveth helps you both stop having it. We want you to try it free before you commit.")}
+def landing(v):
+    h,l=LANDCOPY[v]
+    return HEAD.format(title='Loveth: stop having the same fight')+LAND.replace('{{H1}}',esc(h)).replace('{{LEAD}}',esc(l))+FOOT
 def plan(v): return HEAD.format(title='Your pattern · Loveth')+PLAN+FOOT
 def pay(v): return HEAD.format(title='Try Loveth free · Loveth')+PAY+FOOT
 def old(v): return '<!doctype html><meta http-equiv="refresh" content="0; url=./">'
 import os
 for v in 'ab':
-    for name,fn in (('index.html',quiz),('quiz.html',old),('plan.html',plan),('pay.html',pay),('thanks.html',thanks),('done.html',done)):
+    for name,fn in (('index.html',landing),('quiz.html',quiz),('plan.html',plan),('pay.html',pay),('thanks.html',thanks),('done.html',done)):
         open(f'site/{v}/{name}','w').write(fn(v))
 open('site/privacy.html','w').write(PRIV)
 import shutil

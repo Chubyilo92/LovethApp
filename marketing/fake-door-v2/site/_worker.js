@@ -20,7 +20,7 @@ export default {
     }
     const res = await env.ASSETS.fetch(request);
     // Show the price in the visitor's own currency on the price screen.
-    if (/\/pay(\.html)?$/.test(url.pathname) && (res.headers.get('content-type') || '').includes('text/html')) {
+    if (/(\/pay(\.html)?|^\/[ab]\/(index\.html)?)$/.test(url.pathname) && (res.headers.get('content-type') || '').includes('text/html')) {
       const cc = (request.cf && request.cf.country) || '';
       const p = (cc === '' || cc === 'GB') ? null : (PRICES[cc] || (EURO.has(cc) ? PRICES.EUR : PRICES.US));
       if (p) {
