@@ -24,7 +24,7 @@ export default {
       const cc = (request.cf && request.cf.country) || '';
       const p = (cc === '' || cc === 'GB') ? null : (PRICES[cc] || (EURO.has(cc) ? PRICES.EUR : PRICES.US));
       if (p) {
-        const html = (await res.text()).split('£0.96').join(p.week).split('£49.99').join(p.year).split('£0').join(p.zero);
+        const html = (await res.text()).split('£0.96').join(p.week).split('96p').join(p.week).split('Less than £1 a week').join('Less than ' + p.under + ' a week').split('£49.99').join(p.year).split('£0').join(p.zero);
         const h = new Headers(res.headers); h.delete('content-length');
         return new Response(html, { status: res.status, headers: h });
       }
@@ -33,11 +33,11 @@ export default {
   }
 };
 const PRICES = {
-  US: { week: '$0.96', year: '$49.99', zero: '$0' },
-  CA: { week: 'CA$1.34', year: 'CA$69.99', zero: 'CA$0' },
-  AU: { week: 'A$1.53', year: 'A$79.99', zero: 'A$0' },
-  NZ: { week: 'NZ$1.63', year: 'NZ$84.99', zero: 'NZ$0' },
-  IE: { week: '€1.06', year: '€54.99', zero: '€0' },
-  EUR: { week: '€1.06', year: '€54.99', zero: '€0' },
+  US: { under: '$1', week: '$0.96', year: '$49.99', zero: '$0' },
+  CA: { under: 'CA$1.50', week: 'CA$1.34', year: 'CA$69.99', zero: 'CA$0' },
+  AU: { under: 'A$1.60', week: 'A$1.53', year: 'A$79.99', zero: 'A$0' },
+  NZ: { under: 'NZ$1.70', week: 'NZ$1.63', year: 'NZ$84.99', zero: 'NZ$0' },
+  IE: { under: '€1.10', week: '€1.06', year: '€54.99', zero: '€0' },
+  EUR: { under: '€1.10', week: '€1.06', year: '€54.99', zero: '€0' },
 };
 const EURO = new Set(['IE','FR','DE','NL','BE','ES','IT','PT','AT','FI','LU','GR','SK','SI','EE','LV','LT','MT','CY','HR']);
